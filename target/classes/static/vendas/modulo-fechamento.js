@@ -206,10 +206,6 @@ async function abrirPainelFechamento() {
 }
 window.abrirPainelFechamento = abrirPainelFechamento;
 
-
-
-
-
 // =========================================================================
 // 🏢 FUNÇÃO: Carregar UF de Origem do Sistema
 // =========================================================================
@@ -723,46 +719,46 @@ window.calcularTotalNota = function() {
 };
 
 window.impostoFrete = window.abrirModalImpostos;
-
-window.carregarClientesNoModalImpostos = async function() {
-    const select = document.getElementById("selectClienteModalImpostos");
+async function carregarClientesNoModalImpostos() {
+    const select = document.getElementById("selectClienteModal")
+        || document.getElementById("selectClienteModalImpostos")
+        || document.getElementById("selectCliente")
+        || document.getElementById("clientePedido");
     if (!select) return;
 
+    const baseUrl = (typeof API_URL !== "undefined" && API_URL) ? API_URL : window.location.origin;
+    const rawToken = (typeof obterTokenPuro === "function")
+        ? obterTokenPuro()
+        : (localStorage.getItem("token") || "").replace(/^"|"$/g, "").replace(/^Bearer\s+/i, "").trim();
+
     try {
-        const tokenSeguro = typeof token !== "undefined" ? token : (typeof window.obterTokenSeguro === "function" ? window.obterTokenSeguro() : "");
-        const urlBase = typeof API_URL !== "undefined" ? API_URL : "";
-
-        console.log("🔍 Buscando lista de clientes locais no Spring Boot...");
-
-        const resposta = await fetch(`${urlBase}/api/clientes`, {
-            method: "GET",
+        const response = await fetch(`${baseUrl}/api/clientes`, {
             headers: {
-                "Authorization": `Bearer ${tokenSeguro}`,
+                "Authorization": `Bearer ${rawToken}`,
                 "Content-Type": "application/json"
             }
         });
+        if (!response.ok) return;
 
-        if (resposta.ok) {
-            const clientes = await resposta.json();
-            console.log(`👥 ${clientes.length} clientes encontrados no banco local.`);
+        const clientes = await response.json();
+        select.innerHTML = '<option value="">-- Escolha um Cliente --</option>';
 
-            select.innerHTML = '<option value="">-- Escolha um Cliente --</option>';
+        clientes.forEach(cli => {
+            const base = cli.cadastroBase || {};
+            const nome = base.nome || "Sem Nome";
+            const uf = base.uf || "--";
 
-            clientes.forEach(cli => {
-                const option = document.createElement("option");
-                option.value = cli.id;
-                const ufLimpa = cli.uf || "PR";
-                option.textContent = `${cli.nome} (${ufLimpa})`;
-                option.setAttribute("data-uf", ufLimpa);
-                select.appendChild(option);
-            });
-        } else {
-            console.warn(`⚠️ Erro ao listar clientes. Status HTTP: ${resposta.status}`);
-        }
-    } catch (erro) {
-        console.error("❌ Falha de comunicação ao carregar clientes do MySQL:", erro);
+            const option = document.createElement("option");
+            option.value = cli.id;
+            option.setAttribute("data-uf", uf);
+            option.textContent = `${nome} (${uf})`;
+            select.appendChild(option);
+        });
+    } catch (e) {
+        console.error("❌ Erro ao carregar clientes no modal de impostos:", e);
     }
-};
+}
+window.carregarClientesNoModalImpostos = carregarClientesNoModalImpostos;
 
 window.sincronizarClienteComFaturamento = function() {
     console.log("👉 [Função Nova] Sincronizando cliente selecionado...");
@@ -821,102 +817,43 @@ window.sincronizarClienteComFaturamento = function() {
 };
 
 async function carregarTransportadorasPDV() {
+    const selectTransp = document.getElementById("selectTransportadoraModalImpostos")
+        || document.getElementById("selectTransportadoraModal") 
+        || document.getElementById("selectTransportadora");
+    if (!selectTransp) return;
 
-    console.log("🔍 Buscando possíveis transportadores: clientes + fornecedores...");
-
-    const selectTransp =
-        document.getElementById("selectTransportadoraModalImpostos");
-
-    if (!selectTransp) {
-        console.warn("Aviso: #selectTransportadoraModalImpostos não localizado.");
-        return;
-    }
+    const baseUrl = (typeof API_URL !== "undefined" && API_URL) ? API_URL : window.location.origin;
+    const rawToken = (typeof obterTokenPuro === "function")
+        ? obterTokenPuro()
+        : (localStorage.getItem("token") || "").replace(/^"|"$/g, "").replace(/^Bearer\s+/i, "").trim();
 
     try {
+        const response = await fetch(`${baseUrl}/api/clientes`, {
+            headers: {
+                "Authorization": `Bearer ${rawToken}`,
+                "Content-Type": "application/json"
+            }
+        });
+        if (!response.ok) return;
 
-        const urlBase =
-            typeof API_URL !== "undefined" ? API_URL : "";
+        const lista = await response.json();
+        selectTransp.innerHTML = '<option value="">-- Sem Frete / Retirada no Balcão --</option>';
 
-        const tokenSeguro =
-            typeof token !== "undefined"
-                ? token
-                : (
-                    typeof window.obterTokenSeguro === "function"
-                        ? window.obterTokenSeguro()
-                        : ""
-                  );
-
-        const headers = {
-            "Authorization": `Bearer ${tokenSeguro}`,
-            "Content-Type": "application/json"
-        };
-
-        selectTransp.innerHTML =
-            '<option value="">-- Escolha uma Transportadora --</option>';
-
-        const respostaClientes =
-            await fetch(`${urlBase}/api/clientes`, {
-                method: "GET",
-                headers: headers
-            });
-
-        if (respostaClientes.ok) {
-
-            const clientes =
-                await respostaClientes.json();
-
-            clientes.forEach(cli => {
-
-                const opcao =
-                    document.createElement("option");
-
-                opcao.value = `CLIENTE:${cli.id}`;
-
-                opcao.textContent =
-                    `${cli.nome} - Cliente (ID: ${cli.id})`;
-
-                selectTransp.appendChild(opcao);
-            });
-        }
-
-        const respostaFornecedores =
-            await fetch(`${urlBase}/api/fornecedores`, {
-                method: "GET",
-                headers: headers
-            });
-
-        if (respostaFornecedores.ok) {
-
-            const fornecedores =
-                await respostaFornecedores.json();
-
-            fornecedores.forEach(forn => {
-
-                const opcao =
-                    document.createElement("option");
-
-                opcao.value = `FORNECEDOR:${forn.id}`;
-
-                opcao.textContent =
-                    `${forn.nome} - Fornecedor (ID: ${forn.id})`;
-
-                selectTransp.appendChild(opcao);
-            });
-        }
-
-    } catch (erro) {
-
-        console.error(
-            "❌ Falha ao carregar transportadoras:",
-            erro
-        );
+        lista.forEach(item => {
+            const base = item.cadastroBase || {};
+            const nome = base.nome || "Sem Nome";
+            const uf = base.uf || "BR";
+            const option = document.createElement("option");
+            option.value = item.id;
+            option.setAttribute("data-uf-transp", uf);
+            option.textContent = `${nome} - Cliente (ID: ${item.id})`;
+            selectTransp.appendChild(option);
+        });
+    } catch (e) {
+        console.error("❌ Erro ao carregar transportadoras no modal:", e);
     }
 }
-
-window.carregarTransportadorasPDV =
-    carregarTransportadorasPDV;
-
-
+window.carregarTransportadorasPDV = carregarTransportadorasPDV;
 // ==========================================================
 // 🚚 MODALIDADE DO FRETE - SAÍDA
 // ==========================================================
