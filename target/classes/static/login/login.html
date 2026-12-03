@@ -184,8 +184,62 @@
 			<button type="button" class="btn-sair" onclick="sair()">Limpar / Sair</button>
 		</form>
 	</div>
+	
+	</div>
 
-	<footer>Sistema Controle Híbrido</footer>
+		
+		<!-- ℹ️ BOTÃO SOBRE O SISTEMA (Fora do modal, visível no canto superior direito) -->
+			<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='flex'"
+				style="position: fixed; top: 18px; right: 20px; width: auto !important; min-width: unset !important; z-index: 9998; background: rgba(15, 25, 38, 0.92); color: #e2e8f0; border: 1px solid #38bdf8; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6);">
+				ℹ️ Sobre o Sistema
+			</button>
+
+			<!-- 🏛️ JANELA MODAL SOBRE O SISTEMA -->
+			<div id="modalSobreSistema" onclick="if(event.target === this) this.style.display='none'"
+				style="display: none; position: fixed; inset: 0; background: rgba(10, 18, 28, 0.85); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
+				<div style="background: #162638; color: #e2e8f0; border: 2px solid #38bdf8; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); font-family: Arial, sans-serif; line-height: 1.5; text-align: left;">
+					
+					<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(56, 189, 248, 0.3); padding-bottom: 10px; margin-bottom: 14px;">
+						<h3 style="margin: 0; color: #38bdf8; font-size: 18px;">🏛️ Sistema Controle Híbrido</h3>
+						<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
+							style="width: auto !important; background: #c0392b; color: #f8fafc; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer;">X</button>
+					</div>
+
+					<p style="margin: 0 0 12px 0; font-size: 14px; color: #cbd5e1;">
+						Plataforma corporativa modular desenvolvida em arquitetura <strong>MVC Híbrida</strong> para gestão integrada de cadastros unificados, estoque, lotes, perfumaria, materiais, balcão de vendas e apuração fiscal.
+					</p>
+
+					<div style="background: rgba(15, 23, 42, 0.65); border-left: 3px solid #38bdf8; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13px;">
+						<strong style="color: #7dd3fc;">⚙️ Stack & Infraestrutura Tecnológica:</strong>
+						<ul style="margin: 6px 0 0 18px; padding: 0; color: #cbd5e1;">
+							<li><strong>Back-end:</strong> Java, Spring Boot, Spring Security (JWT) & Project Lombok</li>
+							<li><strong>Banco de Dados:</strong> MySQL 8 / 9 & Spring Data JPA / Hibernate</li>
+							<li><strong>Front-end:</strong> HTML5, CSS3 Responsivo (PC & Mobile) e JavaScript ES6+</li>
+							<li><strong>Ambiente & Nuvem:</strong> Linux Fedora, GitHub & Deploy Contínuo Railway</li>
+						</ul>
+					</div>
+
+					<div style="background: rgba(15, 23, 42, 0.65); border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 13px;">
+						<div style="margin-bottom: 6px;">
+							<strong style="color: #fbbf24;">👨‍💻 Equipe Técnica & Idealização:</strong><br>
+							<span style="color: #e2e8f0;">José Gouvêa de Paula, Luna e Judia</span>
+						</div>
+						<div>
+							<strong style="color: #4ade80;">✨ Inteligência Artificial & Auditoria de Código:</strong><br>
+							<span style="color: #cbd5e1;">
+								<strong>Magia Absoluta IA (Google Gemini)</strong> — Co-arquitetura, auditoria linha a linha, refatoração de regras de negócio, sincronização de banco de dados e otimização contínua em parceria com a equipe técnica.
+							</span>
+						</div>
+					</div>
+
+					<div style="text-align: right; margin-top: 16px;">
+						<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
+							style="width: auto !important; background: #2980b9; color: #f8fafc; border: none; border-radius: 6px; padding: 8px 18px; font-weight: bold; cursor: pointer;">Fechar</button>
+					</div>
+				</div>
+			</div>
+
+			<footer>Sistema Controle Híbrido</footer>
 
 	<script src="appLogin.js"></script>
 	<script>
