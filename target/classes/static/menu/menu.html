@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Menu - Controle Híbrido</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: Arial, sans-serif;
+			color: #ffffff;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background:
+				radial-gradient(circle at top left, rgba(76, 175, 80, 0.12), transparent 30%),
+				radial-gradient(circle at bottom right, rgba(255, 152, 0, 0.10), transparent 25%),
+				linear-gradient(135deg, #17202a, #273746, #1f3a2f);
+			padding: 15px;
+		}
+
+		.box {
+			width: 100%;
+			max-width: 380px;
+			background: rgba(0, 0, 0, 0.75);
+			border-radius: 12px;
+			padding: 16px 16px 14px;
+			box-shadow:
+				0 10px 25px rgba(0, 0, 0, 0.55),
+				0 0 0 1px rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(6px);
+			position: relative;
+			overflow: visible;
+		}
+
+		.box::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 14px;
+			right: 14px;
+			height: 3px;
+			border-radius: 10px;
+			background: linear-gradient(90deg, #4caf50, #ff9800, #03a9f4);
+			box-shadow: 0 0 10px rgba(255, 152, 0, 0.4);
+		}
+
+		.cabecalho {
+			text-align: center;
+			margin-bottom: 12px;
+		}
+
+		.cabecalho h2 {
+			margin: 2px 0 2px;
+			font-size: 16px;
+			color: #4caf50;
+			text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+		}
+
+		.cabecalho .subtitulo {
+			font-size: 10px;
+			color: #b8c7d0;
+			letter-spacing: 0.2px;
+		}
+
+		/* Cartões / Blocos de Seção */
+		.card-secao {
+			background-color: #e8f5e9;
+			/* Verde pastel bem claro */
+			border: 2px solid #a5d6a7;
+			/* Borda verde clara suave */
+			border-radius: 8px;
+			padding: 10px;
+			margin-bottom: 12px;
+		}
+
+		.card-titulo {
+			background-color: #1b5e20;
+			color: #e8f5e9;
+			font-size: 12px;
+			font-weight: bold;
+			text-transform: uppercase;
+			letter-spacing: 0.6px;
+			padding: 6px 10px;
+			border-rairVendasdius: 5px;
+			margin: 0 0 8px 0;
+		}
+
+		.grid-buttons {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 6px;
+		}
+
+		.full-width {
+			grid-column: span 2;
+		}
+
+		/* Padrão Geral dos Botões */
+		button {
+			width: 100%;
+			border-radius: 6px;
+			padding: 8px 8px;
+			font-size: 12px;
+			font-weight: bold;
+			color: #ffffff;
+			cursor: pointer;
+			transition: all 0.22s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 5px;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+		}
+
+		button:hover {
+			transform: translateY(-1px);
+			filter: brightness(1.1);
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.28);
+		}
+
+		button:active {
+			transform: translateY(0);
+		}
+
+		/* Botões Padrão das Seções */
+		/* Botões Padrão das Seções (fundo suave + texto escuro confortável) */
+		.btn-menu {
+			background: linear-gradient(135deg, #a5d6a7, #81c784);
+			border: 1px solid #4caf50;
+			color: #0b2e13;
+		}
+
+		/* Destaque para Operação Principal (PDV) */
+		.btn-principal {
+			backgrounirVendasd: linear-gradient(135deg, #81c784, #66bb6a);
+			border: 1px solid #388e3c;
+			font-size: 13px;
+			color: #051f0a;
+		}
+
+		/* Botão Sair do Sistema (vermelho mais fechado para não ofuscar) */
+		.btn-sair {
+			background: linear-gradient(135deg, #c62828, #8e0000);
+			border: 1px solid #5c0000;
+			color: #ffebee;
+			margin-top: 2px;
+		}
+
+		.info {
+			margin-top: 10px;
+			padding-top: 8px;
+			font-size: 10px;
+			color: #9fb0ba;
+			text-align: center;
+			border-top: 1px solid rgba(255, 255, 255, 0.06);
+		}
+
+		/* Submenu Relatórios */
+		.relatorios-wrapper {
+			position: relative;
+		}
+
+		.submenu-relatorios {
+			display: none;
+			position: fixed;
+			top: 38%;
+			left: calc(50% - 120px);
+			width: 240px;
+			background: rgba(15, 25, 35, 0.98);
+			border: 2px solid #3498db;
+			border-radius: 10px;
+			padding: 12px;
+			box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+			z-index: 9999;
+		}
+
+		.submenu-header {
+			cursor: move;
+			font-weight: bold;
+			padding-bottom: 8px;
+			margin-bottom: 10px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+			user-select: none;
+		}
+
+		.submenu-relatorios .lista-gerencial {
+			display: flex !important;
+			flex-direction: column !important;
+			gap: 8px !important;
+			background-color: #ffffff !important;
+			padding: 8px !important;
+			border-radius: 7px !important;
+		}
+
+		.submenu-relatorios .lista-gerencial button {
+			margin: 0 !important;
+			display: flex !important;
+			align-items: center !important;
+			justify-content: flex-start !important;
+			gap: 8px !important;
+			padding: 7px 10px !important;
+		}
+
+		.lista-gerencial .btn-gerencial.cor-1 {
+			background-color: #a7f3d0 !important;
+			color: #064e3b !important;
+		}
+
+		.lista-gerencial .btn-gerencial.cor-2 {
+			background-color: #34d399 !important;
+			color: #022c22 !important;
+		}
+
+		.lista-gerencial .btn-gerencial.cor-3 {
+			background-color: #059669 !important;
+			color: #ffffff !important;
+		}
+
+		.submenu-relatorios button {
+			width: 100%;
+
+			padding: 10px;
+
+			margin: 0;
+
+			border: none;
+			border-radius: 5px;
+
+			background: #5f6b7a;
+			color: white;
+
+			font-weight: bold;
+			font-size: 12px;
+
+			cursor: pointer;
+		}
+
+		.submenu-relatorios button:hover {
+			filter: brightness(1.15);
+		}
+
+		/* =========================================================
+				   📱 AJUSTE MOBILE CIRÚRGICO (Menu Principal - Galaxy A11)
+				   ========================================================= */
+				@media (max-width: 768px) {
+					body {
+						padding: 10px !important;
+						align-items: flex-start !important;
+					}
+
+					.box {
+						max-width: 100% !important;
+						width: 100% !important;
+						padding: 16px 12px !important;
+					}
+
+					.cabecalho h2 {
+						font-size: 19px !important;
+					}
+
+					.cabecalho .subtitulo {
+						font-size: 12px !important;
+					}
+
+					.card-titulo {
+						font-size: 13px !important;
+						padding: 8px 10px !important;
+					}
+
+					.grid-buttons {
+						gap: 8px !important;
+					}
+
+					button {
+						min-height: 46px !important;
+						font-size: 13px !important;
+						padding: 10px 8px !important;
+					}
+
+					.btn-principal {
+						font-size: 15px !important;
+					}
+
+					/* Centraliza o modal de Relatórios independente de usar class ou id */
+					.submenu-relatorios,
+					#submenuRelatorios {
+						position: fixed !important;
+						top: 50% !important;
+						left: 50% !important;
+						right: auto !important;
+						bottom: auto !important;
+						transform: translate(-50%, -50%) !important;
+						width: 92% !important;
+						max-width: 340px !important;
+						z-index: 9999 !important;
+					}
+				}
+		
+		
+	</style>
+</head>
+
+<body>
+
+	<div class="box">
+
+		<div class="cabecalho">
+			<h2>🚀 Controle Híbrido</h2>
+			<div class="subtitulo">Painel Central do Sistema</div>
+		</div>
+
+		<!-- BLOCO 1: OPERAÇÃO PRINCIPAL -->
+		<div class="card-secao"
+			style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+			<div class="card-titulo"
+				style="background: #2e7d32; color: #ffffff; font-size: 14px; font-weight: bold; padding: 6px 10px; border-radius: 5px; margin: 0 0 10px 0;">
+				Operação Principal
+			</div>
+			<div class="grid-buttons">
+				<button class="btn-menu btn-principal full-width"
+					style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+					onclick="irVendas()">
+					⚡ Lançar Venda - Ordem A - Z (PDV)
+				</button>
+				<button class="btn-menu btn-principal full-width"
+					style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+					onclick="irCategoria()">
+					⚡ Lançar Venda - por Categoria (PDV)
+				</button>
+			</div>
+		</div>
+
+		<!-- BLOCO 2: CADASTROS E MOVIMENTO -->
+		<div class="card-secao"
+			style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+			<div class="card-titulo"
+				style="background: #2e7d32; color: #ffffff; font-size: 14px; font-weight: bold; padding: 6px 10px; border-radius: 5px; margin: 0 0 10px 0;">
+				Cadastros e Movimento
+			</div>
+			<div class="grid-buttons">
+				<button class="btn-menu"
+					style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+					onclick="irProdutos()">📦 Produtos</button>
+				<button class="btn-menu"
+					style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+					onclick="irEntradas()">📥 Entradas (NF)</button>
+				<button class="btn-menu"
+					style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+					onclick="irClientes()">👥 Clientes</button>
+				<button class="btn-menu"
+					style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+					onclick="irfornecedores()">🚚 Fornecedores</button>
+			</div>
+		</div>
+
+		<!-- BLOCO 3: FINANCEIRO -->
+				<div class="card-secao"
+					style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+					<div class="card-titulo"
+						style="background: #2e7d32; color: #ffffff; font-size: 14px; font-weight: bold; padding: 6px 10px; border-radius: 5px; margin: 0 0 10px 0;">
+						Financeiro
+					</div>
+					<div class="grid-buttons">
+						<button class="btn-menu"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="irContasReceber()">💰 Contas a Receber</button>
+						<button class="btn-menu"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="irContasPagar()">🧾 Contas a Pagar</button>
+					</div>
+				</div>
+
+				<!-- BLOCO 4: GERENCIAL -->
+				<div class="card-secao"
+					style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+					<div class="card-titulo"
+						style="background: #2e7d32; color: #ffffff; font-size: 14px; font-weight: bold; padding: 6px 10px; border-radius: 5px; margin: 0 0 10px 0;">
+						Gerencial
+					</div>
+					<div class="grid-buttons">
+						<button class="btn-menu full-width"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="toggleRelatorios()">
+							📊 Relatórios Gerenciais (PDF)
+						</button>
+
+						<div id="submenuRelatorios" class="submenu-relatorios">
+							<div id="submenuRelatoriosHeader" class="submenu-header"
+								style="display: flex; justify-content: space-between; align-items: center;">
+								<span>📊 Relatórios Gerenciais</span>
+								<span onclick="toggleRelatorios()" title="Fechar"
+									style="cursor: pointer; color: #ff6b6b; font-size: 15px; padding: 0 4px;">✖</span>
+							</div>
+
+							<button onclick="gerencialProdutos()">
+								📦 1. Gerencial Produtos (MIM / MGC)
+							</button>
+
+							<button onclick="gerencialEntradas()">
+								📥 2. Gerencial Entradas Produtos
+							</button>
+
+							<button onclick="gerencialSaidas()">
+								🛒 3. Faturamento Saídas (Em Revisão)
+							</button>
+
+							<button onclick="irEscrituracao()">
+								🧾 4. Escrituração Fiscal
+							</button>
+						</div>
+
+						<button class="btn-menu"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="irOrigemSistema()">🛠️ Origem do Sistema</button>
+						<button id="btnMenuUsuario" class="btn-menu"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="irUsuario()">👤 Cadastro Usuário</button>
+						<button id="btnMenuLog" class="btn-menu"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="irLogSistema()">📝 Log do Sistema</button>
+						<button class="btn-menu"
+							style="background: #2e7d32; color: #ffffff; border: 1px solid #1b5e20; font-weight: bold;"
+							onclick="irImagens()">🖼️ Upload de Imagens</button>
+						<button class="btn-sair full-width" onclick="sair()">❌ Sair do Sistema</button>
+					</div>
+				</div>
+
+			</div> <!
+		</div>
+		<script>
+			// 🔑 PROTEÇÃO DE ACESSO
+			const token = localStorage.getItem("token");
+			if (!token) {
+				window.location.href = "/login/login.html";
+			}
+
+			// Exibe dados reais da sessão e oculta botões exclusivos de Admin (tipo = 0)
+			const usuarioId = sessionStorage.getItem("usuarioId") || "-";
+			const loginUser = sessionStorage.getItem("login") || "-";
+			const perfilUser = sessionStorage.getItem("perfil") || "-";
+			const tipoUser = parseInt(sessionStorage.getItem("tipo") || "1");
+
+			const rodape = document.getElementById("rodapeUsuario");
+			if (rodape) {
+				rodape.textContent = `ID: ${usuarioId} | login: ${loginUser} | Perfil: ${perfilUser} | Tipo: ${tipoUser}`;
+			}
+
+			if (tipoUser !== 0) {
+				const btnUser = document.getElementById("btnMenuUsuario");
+				const btnLog = document.getElementById("btnMenuLog");
+				if (btnUser) btnUser.style.display = "none";
+				if (btnLog) btnLog.style.display = "none";
+			}
+
+			// 🚀 NAVEGAÇÃO
+		
+			
+				function irUsuario() {window.location.href = "/menu/crudUsuario.html";}
+	
+	
+			
+				function irVendas() {window.location.href = "/vendas/vendas.html?modo=produto";}
+							function irCategoria() {window.location.href = "/vendas/vendas.html?modo=categoria";}
+							function irLogSistema() {window.location.href = "/login/log.html";} // Padronizado em minúsculo
+							function irProdutos() {window.location.href = "/produto/crudProduto.html";}
+							function irEntradas() {window.location.href = "/entradas/entradaProduto.html";}
+							function irClientes() {window.location.href = "/clientes/crudCliente.html";}
+							function irfornecedores() {window.location.href = "/fornecedores/crudFornecedor.html";}
+							function irOrigemSistema() {window.location.href = "/origemSistema/crudOrigemSistema.html";}
+							function irImagens() {window.location.href = "/menu/upload-imagens.html";}
+							function irContasReceber() {window.location.href = "/vendas/financeiro/contasReceber.html";}
+							function irContasPagar() {window.location.href = "/entradas/contasPagar/contasPagar.html";}
+							function irEscrituracao() {window.location.href = "/relatorios/escrituracao.html";}
+			function sair() {
+				localStorage.removeItem("token");
+				sessionStorage.clear();
+				window.location.href = "/login/login.html";
+			}
+		</script>
+		<script src="/menu/menu.js"></script>
+
+
+</body>
+
+</html>

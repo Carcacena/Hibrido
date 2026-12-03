@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sistema Controle Híbrido - Acesso</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			height: 100vh;
+			overflow: hidden;
+			color: white;
+			background-color: #1e3a5f;
+			background-repeat: no-repeat;
+			background-position: center center;
+			background-attachment: fixed;
+			background-size: cover;
+			transition: background-image 0.8s ease-in-out;
+		}
+
+		footer {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			text-align: center;
+			background-color: #cbd5e1;
+			color: #0f172a;
+			font-weight: bold;
+			padding: 8px 0;
+			font-size: 0.8rem;
+			z-index: 4;
+		}
+
+		/* 🔐 LOGIN */
+		.login-box {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background: rgba(15, 23, 42, 0.82);
+			padding: 25px;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+			text-align: center;
+			width: 240px;
+			backdrop-filter: blur(6px);
+			z-index: 5;
+		}
+
+		.login-box h3 {
+			margin: 0 0 12px 0;
+			font-size: 15px;
+			color: #4af37a;
+			letter-spacing: 0.5px;
+		}
+
+		input {
+			width: 100%;
+			padding: 9px;
+			margin: 6px 0;
+			border: 1px solid rgba(255, 255, 255, 0.15);
+			border-radius: 6px;
+			background: #1e293b;
+			color: #ffffff;
+		}
+
+		input::placeholder {
+			color: #94a3b8;
+		}
+
+		button {
+			width: 100%;
+			padding: 10px;
+			border: none;
+			border-radius: 6px;
+			background: #4CAF50;
+			color: white;
+			font-weight: bold;
+			cursor: pointer;
+			margin-top: 6px;
+			transition: filter 0.2s;
+		}
+
+		button:hover {
+			filter: brightness(1.1);
+		}
+
+		/* 🔦 SPOTLIGHT */
+		.spotlight {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			pointer-events: none;
+			z-index: 1;
+		}
+
+		/* 🖼️ SLIDESHOW (CANTO SUPERIOR ESQUERDO) */
+		.foto-frame {
+					position: fixed;
+					top: 15px;
+					left: 15px;
+					width: 260px;
+					height: 260px;
+					min-width: 180px;
+					min-height: 180px;
+					max-width: 85vw;
+					max-height: 85vh;
+					resize: both;
+					overflow: hidden;
+					border-radius: 12px;
+					z-index: 3;
+					display: none;
+				}
+
+		.foto-frame img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 12px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+			transition: opacity 0.5s ease;
+		}
+
+		#legenda {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			padding: 7px 6px;
+			font-size: 13px;
+			font-weight: bold;
+			color: #ffffff;
+			text-align: center;
+			background: rgba(0, 0, 0, 0.72);
+			border-radius: 0 0 12px 12px;
+		}
+
+		@media (max-width: 768px) {
+			.foto-frame {
+				width: 160px;
+				height: 160px;
+				top: 10px;
+				left: 10px;
+			}
+		}
+		
+		
+		.btn-sair {
+		    background: #ef4444; /* Vermelho moderno (Tailwind Red 500) */
+		}
+		
+		
+	</style>
+</head>
+
+<body>
+
+	<div class="spotlight"></div>
+
+	<!-- 🖼️ QUADRO DE IMAGENS -->
+	<div class="foto-frame" id="quadroSlideshow">
+		<img id="fotoAtiva" src="" alt="Destaque">
+		<div id="legenda">Carregando...</div>
+	</div>
+
+	<!-- 🔐 LOGIN -->
+	<div class="login-box" id="loginBox">
+		<h3>🔐 Acesso ao Sistema</h3>
+		<form id="formLogin" autocomplete="off" onsubmit="logar(event)">
+			<input type="text" id="login" placeholder="Login" autocomplete="off" required>
+			<input type="password" id="senha" placeholder="Senha" autocomplete="new-password" required>
+			<button type="submit">Entrar</button>
+			<button type="button" class="btn-sair" onclick="sair()">Limpar / Sair</button>
+		</form>
+	</div>
+
+	<footer>Sistema Controle Híbrido</footer>
+
+	<script src="appLogin.js"></script>
+	<script>
+		const spotlight = document.querySelector(".spotlight");
+		const isMobile = window.matchMedia("(max-width: 768px)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+		const raio = isMobile ? 420 : 280;
+		const escuro = isMobile ? 0.28 : 0.70;
+
+		function atualizarSpot(x, y) {
+			spotlight.style.background = `
+        radial-gradient(
+            circle ${raio}px at ${x}px ${y}px,
+            rgba(0,0,0,0) 0px,
+            rgba(0,0,0,0.10) 180px,
+            rgba(0,0,0,${escuro}) 360px,
+            rgba(0,0,0,0.92) 100%
+        )
+    `;
+		}
+
+		atualizarSpot(window.innerWidth / 2, window.innerHeight / 2);
+		document.addEventListener("mousemove", e => atualizarSpot(e.clientX, e.clientY));
+		document.addEventListener("touchmove", e => atualizarSpot(e.touches[0].clientX, e.touches[0].clientY));
+
+
+		let fotosMiniaturas = [];
+		let indiceAtual = 0;
+
+		async function iniciarSlideshowIntroducao() {
+			const apiUrl = window.location.origin;
+
+			try {
+				const resposta = await fetch(`${apiUrl}/api/midia/introducao`);
+				if (!resposta.ok) return;
+
+				const todasFotos = await resposta.json();
+				if (todasFotos.length === 0) return;
+
+				// 1. A primeira foto cadastrada (mais antiga = último item do array) fica FIXA no fundo
+				const fotoFundoFixa = todasFotos[todasFotos.length - 1];
+				document.body.style.backgroundImage = `url("${fotoFundoFixa.caminho}")`;
+
+				// 2. As demais fotos vão exclusivamente para o quadro de miniaturas
+				fotosMiniaturas = todasFotos.filter(f => f.id !== fotoFundoFixa.id);
+
+				const quadro = document.getElementById("quadroSlideshow");
+				const img = document.getElementById("fotoAtiva");
+				const leg = document.getElementById("legenda");
+
+				if (fotosMiniaturas.length > 0 && quadro && img && leg) {
+					img.src = fotosMiniaturas[0].caminho;
+					leg.innerText = fotosMiniaturas[0].titulo || fotosMiniaturas[0].nomeArquivo;
+					quadro.style.display = "block";
+
+					if (fotosMiniaturas.length > 1) {
+											let pausado = false;
+											let larguraAntes = 0;
+											let alturaAntes = 0;
+
+											quadro.style.cursor = "pointer";
+											quadro.title = "Clique: próxima | Duplo clique: expandir | Canto inferior direito: puxar";
+											img.style.transition = "opacity 0.4s ease, transform 0.3s ease";
+
+											const trocarFoto = () => {
+												img.style.opacity = 0;
+												setTimeout(() => {
+													indiceAtual = (indiceAtual + 1) % fotosMiniaturas.length;
+													img.src = fotosMiniaturas[indiceAtual].caminho;
+													leg.innerText = fotosMiniaturas[indiceAtual].titulo || fotosMiniaturas[indiceAtual].nomeArquivo;
+													img.style.opacity = 1;
+												}, 400);
+											};
+
+											let timer = setInterval(() => {
+												if (!pausado) trocarFoto();
+											}, 15000);
+
+											// Pausa e dá um leve zoom ao passar o mouse
+											quadro.addEventListener("mouseenter", () => {
+												pausado = true;
+												img.style.transform = "scale(1.04)";
+											});
+
+											// Volta a rodar ao tirar o mouse
+											quadro.addEventListener("mouseleave", () => {
+												pausado = false;
+												img.style.transform = "scale(1)";
+											});
+
+											// Guarda o tamanho antes de você segurar o clique para puxar
+											quadro.addEventListener("mousedown", () => {
+												larguraAntes = quadro.offsetWidth;
+												alturaAntes = quadro.offsetHeight;
+											});
+
+											// Avança na hora ao clicar (só se não tiver puxado a borda)
+											quadro.addEventListener("click", () => {
+												if (quadro.offsetWidth !== larguraAntes || quadro.offsetHeight !== alturaAntes) return;
+												trocarFoto();
+												clearInterval(timer);
+												timer = setInterval(() => {
+													if (!pausado) trocarFoto();
+												}, 15000);
+											});
+
+											// Duplo clique expande para 500x500 ou volta para 260x260
+											quadro.addEventListener("dblclick", () => {
+												if (quadro.offsetWidth < 400) {
+													quadro.style.width = "500px";
+													quadro.style.height = "500px";
+												} else {
+													quadro.style.width = "260px";
+													quadro.style.height = "260px";
+												}
+											});
+										}
+									}
+			} catch (erro) {
+				console.error("Erro ao carregar slideshow:", erro);
+			}
+		}
+
+		document.addEventListener("DOMContentLoaded", iniciarSlideshowIntroducao);
+
+
+
+	</script>
+</body>
+
+</html>

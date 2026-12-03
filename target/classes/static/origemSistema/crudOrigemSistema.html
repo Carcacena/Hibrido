@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Gerenciamento Origem do Sistema</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background: linear-gradient(135deg, #1a2a3a, #2980b9);
+			color: white;
+			min-height: 100vh;
+			padding: 30px 20px;
+			margin: 0;
+			user-select: none;
+		}
+
+		.container-sistema {
+			max-width: 1300px;
+			margin: 0 auto;
+			display: flex;
+			gap: 15px;
+			flex-wrap: nowrap;
+		}
+
+
+
+
+		.titulo-pagina {
+			width: 100%;
+			margin-bottom: 20px;
+		}
+
+		.coluna-formulario {
+			width: 420px;
+			min-width: 340px;
+			max-width: 750px;
+			resize: horizontal;
+			overflow: auto;
+		}
+
+		.divisor-arrastavel {
+			width: 8px;
+			cursor: col-resize;
+			background: rgba(52, 152, 219, 0.35);
+			border-radius: 4px;
+			transition: background 0.2s;
+		}
+
+		.divisor-arrastavel:hover {
+			background: #3498db;
+		}
+
+
+
+
+		.coluna-tabela {
+			flex: 2;
+			min-width: 220px;
+			overflow: hidden;
+		}
+
+
+
+		.box-custom {
+			background: rgba(0, 0, 0, 0.5);
+			padding: 25px;
+			border-radius: 8px;
+			box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+			box-sizing: border-box;
+		}
+
+		h2,
+		h4 {
+			color: white;
+			margin-top: 0;
+			margin-bottom: 15px;
+		}
+
+		.campo-grupo {
+			margin-bottom: 15px;
+		}
+
+		.linha-campos {
+			display: flex;
+			gap: 15px;
+		}
+
+		.linha-campos .campo-grupo {
+			flex: 1;
+		}
+
+		.form-label {
+			display: block;
+			margin-bottom: 5px;
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		.form-control {
+			width: 100%;
+			padding: 10px;
+			background: white;
+			color: black;
+			border: 1px solid #ccc;
+			border-radius: 6px;
+			box-sizing: border-box;
+			font-size: 14px;
+		}
+
+		.form-control:focus {
+			outline: none;
+			border-color: #2980b9;
+			box-shadow: 0 0 5px rgba(41, 128, 185, 0.5);
+		}
+
+		.form-control:disabled {
+			background: #e0e0e0;
+			color: #666;
+			cursor: not-allowed;
+		}
+
+		.btn-salvar-form {
+			width: 100%;
+			background: #27ae60;
+			border: none;
+			padding: 12px;
+			font-weight: bold;
+			border-radius: 6px;
+			color: white;
+			cursor: pointer;
+			transition: 0.2s;
+			text-transform: uppercase;
+			font-size: 13px;
+			margin-top: 10px;
+		}
+
+		.btn-salvar-form:hover {
+			filter: brightness(1.1);
+		}
+
+		.table-custom td {
+			padding: 12px 10px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			font-size: 14px;
+			user-select: text;
+			/* Permite copiar CNPJ/dados da tabela */
+		}
+
+		.table-custom {
+			width: 100%;
+			border-collapse: collapse;
+			color: white;
+			text-align: left;
+		}
+
+		.table-custom th {
+			background: rgba(0, 0, 0, 0.4);
+			color: #3498db;
+			padding: 12px 10px;
+			border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+			font-size: 14px;
+			white-space: nowrap;
+		}
+
+		.table-custom td {
+			padding: 12px 10px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			font-size: 14px;
+		}
+
+		.table-custom tbody tr:hover {
+			background: rgba(255, 255, 255, 0.05);
+			cursor: pointer;
+		}
+
+		.table-custom tr.selecionado td {
+			background: rgba(52, 152, 219, 0.3) !important;
+			color: white !important;
+			font-weight: bold;
+			border-top: 1px solid #3498db;
+			border-bottom: 1px solid #3498db;
+		}
+
+		/* 👑 QUADRO VERTICAL FLUTUANTE ARRASTÁVEL */
+		.painel-flutuante {
+			position: fixed;
+			top: 220px;
+			right: 40px;
+			width: 145px;
+			background: rgba(15, 25, 35, 0.95);
+			border: 2px solid #3498db;
+			border-radius: 8px;
+			padding: 12px;
+			box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+			z-index: 2000;
+			box-sizing: border-box;
+		}
+
+		.painel-header {
+			padding-bottom: 8px;
+			cursor: move;
+			text-align: center;
+			color: #3498db;
+			border-bottom: 1px dashed rgba(52, 152, 219, 0.4);
+			margin-bottom: 12px;
+			font-size: 11px;
+			font-weight: bold;
+			text-transform: uppercase;
+			letter-spacing: 1.5px;
+		}
+
+		.painel-corpo {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.btn-menu-vertical {
+			width: 100%;
+			padding: 9px 0;
+			border: none;
+			border-radius: 4px;
+			color: white;
+			font-weight: bold;
+			font-size: 12px;
+			text-transform: uppercase;
+			text-align: center;
+			transition: 0.15s ease-in-out;
+			cursor: pointer;
+		}
+
+		.btn-menu-vertical:hover {
+			transform: scale(1.03);
+			filter: brightness(1.15);
+		}
+
+		.btn-incluir {
+			background: #27ae60;
+		}
+
+		.btn-alterar {
+			background: #2980b9;
+		}
+
+		.btn-excluir {
+			background: #c0392b;
+		}
+
+		.btn-voltar {
+			background: #7f8c8d;
+		}
+
+		/* =========================================================
+					   📱 AJUSTE MOBILE CIRÚRGICO (Cadastro com Divisor + Menu Móvel)
+				   ========================================================= */
+			@media (max-width: 768px) {
+
+				html,
+				body {
+					max-width: 100%;
+					overflow-x: hidden;
+					padding: 10px 8px !important;
+					box-sizing: border-box;
+				}
+
+				.container-sistema {
+					flex-direction: column !important;
+					flex-wrap: wrap !important;
+					gap: 15px !important;
+					width: 100% !important;
+				}
+
+				.divisor-arrastavel {
+					display: none !important;
+				}
+
+				.coluna-formulario,
+				.coluna-tabela {
+					width: 100% !important;
+					min-width: 0 !important;
+					max-width: 100% !important;
+					resize: none !important;
+					flex: none !important;
+				}
+
+				.box-custom {
+					padding: 15px !important;
+					width: 100% !important;
+				}
+
+				/* Libera o menu flutuante para ser arrastado com o dedo no celular */
+				.painel-flutuante {
+					position: fixed !important;
+					top: auto;
+					bottom: 15px;
+					right: 15px;
+					left: auto;
+					width: 135px !important;
+					z-index: 2000 !important;
+				}
+
+				.painel-header {
+					touch-action: none;
+					/* Trava a rolagem da tela ao arrastar o menu */
+					padding: 10px 0 !important;
+					/* Área maior para encostar o dedo */
+				}
+
+				.painel-corpo {
+					display: flex !important;
+					flex-direction: column !important;
+					gap: 6px !important;
+				}
+
+				.btn-menu-vertical {
+					padding: 10px 4px !important;
+					font-size: 12px !important;
+				}
+
+				.linha-campos {
+					flex-direction: column !important;
+					gap: 0 !important;
+				}
+
+				.form-control {
+					font-size: 16px !important;
+					min-height: 44px !important;
+				}
+
+				.btn-salvar-form {
+					padding: 14px !important;
+					font-size: 15px !important;
+				}
+
+				.tabela-container-scroll {
+					width: 100% !important;
+					overflow-x: auto !important;
+				}
+
+				.table-custom {
+					min-width: 550px !important;
+				}
+			}
+		</style>
+</head>
+
+<body>
+
+	<div class="titulo-pagina" style="max-width: 1300px; margin: 0 auto 15px auto;">
+		<h2 style="margin: 0;">👥 Gerenciamento do Sistema</h2>
+	</div>
+
+	<div class="container-sistema">
+		<div class="coluna-formulario">
+			<div class="box-custom">
+				<h4 id="tituloFormulario">Cadastrar Origem</h4>
+				<form id="formFornecedor">
+					<input type="hidden" id="id">
+					<div class="campo-grupo">
+						<label for="nome" class="form-label">Nome / Razão Social</label>
+						<input type="text" class="form-control" id="nome" required maxlength="150"
+							placeholder="Ex: João da Silva">
+					</div>
+
+					<div class="campo-grupo">
+						<label class="form-label">Tipo de Origem :</label>
+						<div style="display: flex; gap: 15px; margin-bottom: 10px;">
+							<label>
+								<input type="radio" name="tipoPessoa" value="CPF" checked
+									onclick="ajustarTipoFormulario()">
+								Física (CPF)
+							</label>
+							<label>
+								<input type="radio" name="tipoPessoa" value="CNPJ" onclick="ajustarTipoFormulario()">
+								Jurídica (CNPJ)
+							</label>
+						</div>
+					</div>
+					<!-- Linha: CPF/CNPJ e Inscrição Estadual lado a lado -->
+					<div class="linha-campos">
+						<div class="campo-grupo">
+							<label id="label-documento" for="documento" class="form-label">CPF (Apenas números)</label>
+							<input type="text" class="form-control" id="documento" required maxlength="14"
+								placeholder="Ex: 000.000.000-00" oninput="aplicarMascaraDocumento(this)">
+						</div>
+
+						<div class="campo-grupo">
+							<label for="inscricaoEstadual" class="form-label">Insc. Estadual</label>
+							<input type="text" class="form-control" id="inscricaoEstadual" maxlength="15"
+								placeholder="Ex: 90819736-41">
+						</div>
+					</div>
+
+
+
+					<div class="campo-grupo">
+						<label for="email" class="form-label">E-mail</label>
+						<input type="email" class="form-control" id="email" maxlength="100"
+							placeholder="Ex: origem@email.com">
+					</div>
+
+					<div class="linha-campos">
+						<div class="campo-grupo" style="flex: 2;">
+							<label for="telefone" class="form-label">Telefone</label>
+							<input type="text" class="form-control" id="telefone" maxlength="20"
+								placeholder="Ex: (41) 99999-9999">
+						</div>
+
+						<div class="campo-grupo" style="flex: 1.5;">
+							<label for="cep" class="form-label">CEP</label>
+							<input type="text" class="form-control" id="cep" required maxlength="10"
+								placeholder="Ex: 80.000-000" oninput="aplicarMascaraCEP(this)">
+						</div>
+
+						<div class="campo-grupo" style="flex: 1;">
+							<label for="uf" class="form-label" style="color: red;">UF</label>
+							<select class="form-control" id="uf" required style="color: red; font-weight: bold;">
+								<option value="">--</option>
+								<option value="AC">AC</option>
+								<option value="AL">AL</option>
+								<option value="AM">AM</option>
+								<option value="AP">AP</option>
+								<option value="BA">BA</option>
+								<option value="CE">CE</option>
+								<option value="DF">DF</option>
+								<option value="ES">ES</option>
+								<option value="GO">GO</option>
+								<option value="MA">MA</option>
+								<option value="MG">MG</option>
+								<option value="MS">MS</option>
+								<option value="MT">MT</option>
+								<option value="PA">PA</option>
+								<option value="PB">PB</option>
+								<option value="PE">PE</option>
+								<option value="PI">PI</option>
+								<option value="PR">PR</option>
+								<option value="RJ">RJ</option>
+								<option value="RN">RN</option>
+								<option value="RO">RO</option>
+								<option value="RR">RR</option>
+								<option value="RS">RS</option>
+								<option value="SC">SC</option>
+								<option value="SE">SE</option>
+								<option value="SP">SP</option>
+								<option value="TO">TO</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="linha-campos">
+						<div class="campo-grupo" style="flex: 3;">
+							<label for="logradouro" class="form-label">Logradouro / Rua</label>
+							<input type="text" class="form-control" id="logradouro" required maxlength="150"
+								placeholder="Ex: Rua das Flores">
+						</div>
+						<div class="campo-grupo" style="flex: 1;">
+							<label for="numero" class="form-label">Número</label>
+							<input type="text" class="form-control" id="numero" required maxlength="20"
+								placeholder="Ex: 100">
+						</div>
+					</div>
+
+					<div class="campo-grupo">
+						<label for="complemento" class="form-label">Complemento</label>
+						<input type="text" class="form-control" id="complemento" maxlength="100"
+							placeholder="Ex: Apto 301">
+					</div>
+
+					<!-- Linha 1: Bairro e Cidade -->
+					<div class="linha-campos">
+						<div class="campo-grupo">
+							<label for="bairro" class="form-label">Bairro</label>
+							<input type="text" class="form-control" id="bairro" required maxlength="80"
+								placeholder="Ex: Batel">
+						</div>
+						<div class="campo-grupo">
+							<label for="cidade" class="form-label">Cidade</label>
+							<input type="text" class="form-control" id="cidade" required maxlength="100"
+								placeholder="Ex: Curitiba">
+						</div>
+					</div>
+
+					<!-- Linha 2: Nota Fiscal, Série NF e Origem Ativa -->
+					<div class="linha-campos">
+						<div class="campo-grupo">
+							<label for="notafiscal" class="form-label">Nota Fiscal</label>
+							<input type="text" class="form-control" id="notafiscal" required maxlength="20"
+								placeholder="Ex: 00000100">
+						</div>
+						<div class="campo-grupo">
+							<label for="serie" class="form-label">Série NF</label>
+							<input type="text" class="form-control" id="serie" required maxlength="10"
+								placeholder="Ex: 1, UN">
+						</div>
+						<div class="campo-grupo">
+							<label for="origemSistema" class="form-label">Origem Ativa</label>
+							<select class="form-control" id="origemSistema" name="origemSistema" required>
+								<option value="">Selecione...</option>
+								<option value="true">S - Sim</option>
+								<option value="false">N - Não</option>
+							</select>
+						</div>
+					</div>
+					<button type="submit" class="btn-salvar-form" id="btnSalvar">Salvar Origem</button>
+				</form>
+			</div>
+		</div>
+		<div id="divisorTela" class="divisor-arrastavel" title="Arraste para redimensionar"></div>
+
+
+
+		<!-- Listagem de Origens -->
+		<div class="coluna-tabela">
+			<div class="box-custom">
+				<h4>Origem Cadastradas</h4>
+				<div class="tabela-container-scroll">
+					<table class="table-custom">
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Nome / Razão Social</th>
+								<th>CPF / CNPJ</th>
+								<th>Telefone</th>
+								<th>E-mail</th>
+								<th>CEP</th>
+								<th>UF</th>
+								<th>Logradouro</th>
+								<th>Número</th>
+								<th>Bairro</th>
+								<th>Cidade</th>
+								<th>Origem</th>
+							</tr>
+						</thead>
+						<tbody id="tabelaFornecedores"></tbody>
+					</table>
+				</div>
+			</div>
+
+			<!-- 🏛️ CAIXA HORIZONTAL DE DESTAQUE: UNIDADE ORIGEM ATIVA -->
+			<div id="painelOrigemAtiva"
+				style="margin-top: 15px; width: 100%; background: rgba(15, 35, 25, 0.92); border: 2px solid #27ae60; border-radius: 8px; padding: 15px 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.4); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-sizing: border-box;">
+				<div>
+					<div
+						style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #4af37a; font-weight: bold; margin-bottom: 4px;">
+						📍 Unidade Definida como Origem Atual deste Terminal
+					</div>
+					<div id="resumoOrigemAtiva" style="font-size: 15px; color: #ffffff;">
+						Carregando unidade principal...
+					</div>
+				</div>
+				<div id="badgeUfAtiva"
+					style="background: #27ae60; color: white; font-weight: bold; font-size: 18px; padding: 10px 18px; border-radius: 6px; letter-spacing: 1px;">
+					UF: --
+				</div>
+			</div>
+		</div>
+
+
+		<!-- 👑 QUADRO VERTICAL FLUTUANTE ARRASTÁVEL -->
+		<div id="meuPainelFlutuante" class="painel-flutuante">
+			<div id="meuPainelHeader" class="painel-header">::: MENU :::</div>
+			<div class="painel-corpo">
+				<button class="btn-menu-vertical btn-incluir" onclick="acionarIncluir()"><u>I</u>ncluir</button>
+				<button class="btn-menu-vertical btn-alterar" onclick="acionarAlterar()"><u>A</u>lterar</button>
+				<button class="btn-menu-vertical btn-excluir" onclick="acionarExcluir()"><u>E</u>xcluir</button>
+				<button class="btn-menu-vertical btn-voltar"
+					onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
+			</div>
+		</div>
+
+		<!-- Código do comportamento de arrastar o painel -->
+		<!-- Código do comportamento de arrastar o painel (PC + Celular) -->
+			<script>
+				const painel = document.getElementById("meuPainelFlutuante");
+				const header = document.getElementById("meuPainelHeader");
+				let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+				if (header && painel) {
+					header.onmousedown = iniciarArrasto;
+					header.addEventListener("touchstart", iniciarArrasto, { passive: false });
+				}
+
+				function obterCoords(e) {
+					if (e.touches && e.touches.length > 0) {
+						return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+					}
+					return { x: e.clientX, y: e.clientY };
+				}
+
+				function iniciarArrasto(e) {
+					e = e || window.event;
+					if (e.cancelable) e.preventDefault();
+					const c = obterCoords(e);
+					pos3 = c.x;
+					pos4 = c.y;
+
+					document.onmouseup = pararArrasto;
+					document.onmousemove = arrastandoPainel;
+					document.addEventListener("touchend", pararArrasto);
+					document.addEventListener("touchmove", arrastandoPainel, { passive: false });
+				}
+
+				function arrastandoPainel(e) {
+					e = e || window.event;
+					if (e.cancelable) e.preventDefault();
+					const c = obterCoords(e);
+					pos1 = pos3 - c.x;
+					pos2 = pos4 - c.y;
+					pos3 = c.x;
+					pos4 = c.y;
+
+					const novoTop = Math.max(0, Math.min(window.innerHeight - painel.offsetHeight, painel.offsetTop - pos2));
+					const novoLeft = Math.max(0, Math.min(window.innerWidth - painel.offsetWidth, painel.offsetLeft - pos1));
+
+					painel.style.setProperty("top", novoTop + "px", "important");
+					painel.style.setProperty("left", novoLeft + "px", "important");
+					painel.style.setProperty("right", "auto", "important");
+					painel.style.setProperty("bottom", "auto", "important");
+				}
+
+				function pararArrasto() {
+					document.onmouseup = null;
+					document.onmousemove = null;
+					document.removeEventListener("touchend", pararArrasto);
+					document.removeEventListener("touchmove", arrastandoPainel);
+				}
+			</script>
+
+
+		<script>
+			const divisor = document.getElementById("divisorTela");
+			const colEsq = document.querySelector(".coluna-formulario");
+			let arrastandoDivisor = false;
+
+			if (divisor && colEsq) {
+				divisor.addEventListener("mousedown", () => {arrastandoDivisor = true; document.body.style.cursor = "col-resize";});
+				document.addEventListener("mousemove", (e) => {
+					if (!arrastandoDivisor) return;
+					const novaLargura = e.clientX - colEsq.getBoundingClientRect().left;
+					if (novaLargura >= 320 && novaLargura <= 800) {
+						colEsq.style.flex = "none";
+						colEsq.style.width = novaLargura + "px";
+					}
+				});
+				document.addEventListener("mouseup", () => {arrastandoDivisor = false; document.body.style.cursor = "default";});
+			}
+		</script>
+
+		<!-- 🚀 Bastidores 100% afinados, limpos e corrigidos -->
+		<script src="/origemSistema/appOrigemSistema.js"></script>
+
+</body>
