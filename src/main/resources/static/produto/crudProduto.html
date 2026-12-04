@@ -187,6 +187,7 @@
 				overflow-x: hidden;
 			}
 
+			
 			/* Empilha formulário e Vitrine do Produto em coluna única no celular */
 			.container,
 			.row,
@@ -374,11 +375,10 @@
 			</div>
 			<!-- COLUNA 2: Vitrine / Foto do Produto (Perfume no Balcão) -->
 			<!-- VITRINE FLUTUANTE ARRASTÁVEL COM MINIMIZAR/MAXIMIZAR -->
+			
+			<!-- VITRINE FLUTUANTE ARRASTÁVEL COM MINIMIZAR/MAXIMIZAR (Inicia oculta) -->
 			<div id="painelVitrineProduto"
-				style="position: fixed; top: 295px; right: 25px; width: 320px; z-index: 1800;">
-				<div class="box-custom"
-					style="text-align: center; border: 1px solid #4a6b53; box-shadow: 0 10px 28px rgba(0,0,0,0.65);">
-
+			    style="display: none; position: fixed; top: 295px; right: 25px; width: 320px; z-index: 1800;">
 					<!-- Barra de Título Arrastável + Botão Minimizar/Maximizar -->
 					<div id="headerVitrineProduto"
 						style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.2); cursor: move;"
@@ -632,42 +632,58 @@
 
 	<!-- ⚙️ BOTÃO FIXO NA TELA -->
 	<button id="btnAbrirPainelProduto" type="button" onclick="togglePainelProdutoDirect()"
-		style="position: fixed; top: 90px; right: 25px; z-index: 1999; background: #ff9800; color: #111; border: none; border-radius: 6px; padding: 8px 13px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
-		⚙️ AÇÕES
+	    style="position: fixed; top: 30px; right: 25px; z-index: 1999; background: #ff9800; color: #111; border: none; border-radius: 6px; padding: 8px 13px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+	    ⚙️ AÇÕES
 	</button>
-
 	<div id="painelProduto" class="painel-flutuante" style="display: none;">
-		<div id="painelProdutoHeader" class="painel-header">
-			<span style="color: #ff9800; font-weight: bold; font-family: monospace;">::: CRUD PRODUTO :::</span>
-			<button type="button" onclick="togglePainelProdutoDirect()"
-				style="background: #e74c3c; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; padding: 4px 8px; line-height: 1;">
-				X
-			</button>
+			<div id="painelProdutoHeader" class="painel-header">
+				<span style="color: #ff9800; font-weight: bold; font-family: monospace;">::: CRUD PRODUTO :::</span>
+				<button type="button" onclick="togglePainelProdutoDirect()"
+					style="background: #e74c3c; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; padding: 4px 8px; line-height: 1;">
+					X
+				</button>
+			</div>
+
+			<div class="painel-corpo">
+				<button type="button" id="btnMenuIncluir" class="btn-menu-vertical"
+					onclick="acionarIncluir(); fecharPainelAcoes();">Incluir (F2)</button>
+				
+				<button type="button" id="btnMenuAlterar" class="btn-menu-vertical"
+					onclick="acionarAlterar(); fecharPainelAcoes();">Alterar (F3)</button>
+				
+				<button type="button" id="btnMenuExcluir" class="btn-menu-vertical"
+					onclick="acionarExcluir(); fecharPainelAcoes();">Excluir (Del)</button>
+				
+				<button type="button" id="btnMenuGravar" class="btn-menu-vertical"
+					onclick="document.getElementById('btnSalvar').click(); fecharPainelAcoes();">Gravar Produto (F10)</button>
+
+				<button type="button" id="btnMenuCancelar" class="btn-menu-vertical"
+					onclick="acionarCancelar(); fecharPainelAcoes();">Cancelar (Esc)</button>
+
+				<!-- 📂 SUBMENU DE FOTOS -->
+				<button type="button" id="btnMenuFotos" class="btn-menu-vertical"
+					style="background: #2980b9; color: white;" onclick="alternarSubmenuFotos()">
+					📷 Fotos ▾
+				</button>
+				<div id="submenuFotosProduto" style="display: none; flex-direction: column; gap: 5px; background: rgba(0,0,0,0.35); padding: 6px; border-radius: 6px; border-left: 3px solid #38bdf8;">
+					<button type="button" class="btn-menu-vertical" style="background: #27ae60; font-size: 11px; padding: 7px;"
+						onclick="acaoFotoProduto('incluir')">➕ Incluir Foto</button>
+					<button type="button" class="btn-menu-vertical" style="background: #d97706; font-size: 11px; padding: 7px;"
+						onclick="acaoFotoProduto('alterar')">🔄 Alterar Foto</button>
+					<button type="button" class="btn-menu-vertical" style="background: #c0392b; font-size: 11px; padding: 7px;"
+						onclick="acaoFotoProduto('remover')">🗑️ Remover Foto</button>
+				</div>
+
+				<button type="button" id="btnMenuConsulta" class="btn-menu-vertical"
+					style="background: #00897b; color: white;" onclick="abrirConsultaVitrine(); fecharPainelAcoes();">Consulta (F4)</button>
+
+				<button type="button" id="btnMenuApv" class="btn-menu-vertical"
+					style="background: #f59e0b; color: #111; font-weight: bold;" onclick="abrirModalApv(); fecharPainelAcoes();">APV - Preço Venda</button>
+
+				<button type="button" id="btnMenuVoltar" class="btn-menu-vertical"
+					onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
+			</div>
 		</div>
-
-		<div class="painel-corpo">
-			<button type="button" id="btnMenuIncluir" class="btn-menu-vertical" onclick="acionarIncluir()">Incluir
-				(F2)</button>
-			<button type="button" id="btnMenuAlterar" class="btn-menu-vertical" onclick="acionarAlterar()">Alterar
-				(F3)</button>
-			<button type="button" id="btnMenuExcluir" class="btn-menu-vertical" onclick="acionarExcluir()">Excluir
-				(Del)</button>
-			<button type="button" id="btnMenuGravar" class="btn-menu-vertical"
-				onclick="document.getElementById('btnSalvar').click()">Gravar Produto (F10)</button>
-
-			<button type="button" id="btnMenuCancelar" class="btn-menu-vertical" onclick="acionarCancelar()">Cancelar
-				(Esc)</button>
-			<button type="button" id="btnMenuConsulta" class="btn-menu-vertical"
-				style="background: #00897b; color: white;" onclick="abrirConsultaVitrine()">Consulta (F4)</button>
-
-			<button type="button" id="btnMenuApv" class="btn-menu-vertical"
-				style="background: #f59e0b; color: #111; font-weight: bold;" onclick="abrirModalApv()">APV - Preço
-				Venda</button>
-
-			<button type="button" id="btnMenuVoltar" class="btn-menu-vertical"
-				onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
-		</div>
-	</div>
 
 	<!-- Script de Arrasto do Menu Flutuante -->
 	<script>
@@ -780,37 +796,94 @@
 				btn.title = "Maximizar Vitrine";
 			}
 		}
+		// 1. Arrasto da Vitrine (PC + Celular)
+				(function iniciarArrasteVitrine() {
+					const vitrine = document.getElementById("painelVitrineProduto");
+					const alca = document.getElementById("headerVitrineProduto");
+					if (!vitrine || !alca) return;
 
-		(function iniciarArrasteVitrine() {
-			const vitrine = document.getElementById("painelVitrineProduto");
-			const alca = document.getElementById("headerVitrineProduto");
-			if (!vitrine || !alca) return;
+					let arrastando = false, offsetX = 0, offsetY = 0;
+					alca.style.touchAction = "none";
 
-			let arrastando = false, offsetX = 0, offsetY = 0;
+					function obterCoords(e) {
+						if (e.touches && e.touches.length > 0) {
+							return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+						}
+						return { x: e.clientX, y: e.clientY };
+					}
 
-			alca.onmousedown = function (e) {
-				if (e.target.tagName === "BUTTON") return;
-				e.preventDefault();
-				arrastando = true;
-				const rect = vitrine.getBoundingClientRect();
-				vitrine.style.right = "auto";
-				vitrine.style.left = rect.left + "px";
-				vitrine.style.top = rect.top + "px";
-				offsetX = e.clientX - rect.left;
-				offsetY = e.clientY - rect.top;
-			};
+					function iniciar(e) {
+						if (e.target.tagName === "BUTTON") return;
+						if (e.cancelable) e.preventDefault();
+						const c = obterCoords(e);
+						arrastando = true;
+						const rect = vitrine.getBoundingClientRect();
+						vitrine.style.right = "auto";
+						vitrine.style.left = rect.left + "px";
+						vitrine.style.top = rect.top + "px";
+						offsetX = c.x - rect.left;
+						offsetY = c.y - rect.top;
+					}
 
-			document.addEventListener("mousemove", function (e) {
-				if (!arrastando) return;
-				vitrine.style.left = (e.clientX - offsetX) + "px";
-				vitrine.style.top = (e.clientY - offsetY) + "px";
-			});
+					function mover(e) {
+						if (!arrastando) return;
+						if (e.cancelable) e.preventDefault();
+						const c = obterCoords(e);
+						const novoLeft = Math.max(0, Math.min(window.innerWidth - vitrine.offsetWidth, c.x - offsetX));
+						const novoTop = Math.max(0, Math.min(window.innerHeight - vitrine.offsetHeight, c.y - offsetY));
+						vitrine.style.left = novoLeft + "px";
+						vitrine.style.top = novoTop + "px";
+					}
 
-			document.addEventListener("mouseup", function () {
-				arrastando = false;
-			});
-		})();
-	</script>
+					function parar() {
+						arrastando = false;
+					}
+
+					alca.addEventListener("mousedown", iniciar);
+					document.addEventListener("mousemove", mover);
+					document.addEventListener("mouseup", parar);
+
+					alca.addEventListener("touchstart", iniciar, { passive: false });
+					document.addEventListener("touchmove", mover, { passive: false });
+					document.addEventListener("touchend", parar);
+				})();
+
+				// 2. Controle do Submenu de Fotos e Auto-Fechamento do Painel AÇÕES
+				function fecharPainelAcoes() {
+					const painel = document.getElementById("painelProduto");
+					const submenu = document.getElementById("submenuFotosProduto");
+					if (submenu) submenu.style.display = "none";
+					if (painel) painel.style.display = "none";
+				}
+
+				function alternarSubmenuFotos() {
+					const submenu = document.getElementById("submenuFotosProduto");
+					if (!submenu) return;
+					submenu.style.display = (submenu.style.display === "none" || submenu.style.display === "") ? "flex" : "none";
+				}
+
+				function acaoFotoProduto(modo) {
+					fecharPainelAcoes();
+					const vitrine = document.getElementById("painelVitrineProduto");
+
+					if (modo === "incluir" || modo === "alterar") {
+						if (vitrine) vitrine.style.display = "block";
+						const inputFoto = document.querySelector("#painelVitrineProduto input[type='file']") 
+							|| document.getElementById("inputFotoProduto") 
+							|| document.querySelector("input[type='file']");
+						if (inputFoto) inputFoto.click();
+					} else if (modo === "remover") {
+						if (typeof limparFotoVitrine === "function") {
+							limparFotoVitrine();
+						}
+						if (vitrine) vitrine.style.display = "none";
+					}
+				}
+		
+		
+		
+		
+		</script>
 	<script>
 		function habilitarArrastoHibrido(elemento, alca, isBotaoClicavel = false) {
 			if (!elemento || !alca) return;

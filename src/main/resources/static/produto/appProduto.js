@@ -33,42 +33,48 @@ if (!token) {
     window.location.href = "/login/login.html";
 }
 
-
+// 🌐 DISPARA O CARREGAMENTO QUANDO A TELA ABRE
 // 🌐 DISPARA O CARREGAMENTO QUANDO A TELA ABRE
 document.addEventListener("DOMContentLoaded", () => {
-    carregarFornecedores();
-
-    carregarCategoriasNoSelect(); // 📂 INJETADO: Popula a lista de setores ao abrir
-    carregarProdutos();
-    document.getElementById("formProduto").addEventListener("submit", cadastrarProduto);
-
-    // 🧮 Regra COBOL de consistência: Se for inclusão, o estoque acompanha a entrada inicial
-    document.getElementById("qteEntrada").addEventListener("input", () => {
-        if (!produtoSelecionadoId) {
-            document.getElementById("estoqueAtual").value = document.getElementById("qteEntrada").value;
-        }
-
-        // Substitua pelo nome exato da sua função que bloqueia/preenche os zeros
-        if (typeof atualizarCamposOrigem === "function") {
-            atualizarCamposOrigem();
-        }
-
-    });
-
-
-    // 🔌 Captura o Enter automático do leitor de código de barras no input dedicado
-    const campoBarras = document.getElementById("codigoBarras");
-    if (campoBarras) {
-        campoBarras.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault(); // Evita submeter o formulário antes da hora
-                buscarPorCodigoBarras(e.target.value);
-            }
-        });
+    const btnAcoes = document.getElementById("btnAbrirPainelProduto");
+    if (typeof habilitarArrastoHibrido === "function") {
+        habilitarArrastoHibrido(btnAcoes, btnAcoes, true);
     }
 
-    bloquearFormulario(true);
-});
+    const painelProd = document.getElementById("painelProduto");
+    const headerProd = document.getElementById("painelProdutoHeader");
+    if (typeof habilitarArrastoHibrido === "function") {
+        habilitarArrastoHibrido(painelProd, headerProd, false);
+    }
+
+    // Carrega os dados iniciais da tela
+    if (typeof carregarFornecedores === "function") carregarFornecedores();
+    if (typeof carregarCategoriasNoSelect === "function") carregarCategoriasNoSelect();
+    if (typeof carregarProdutos === "function") carregarProdutos();
+
+	const campoBarras = document.getElementById("codigoBarras");
+
+	    if (campoBarras) {
+	        campoBarras.addEventListener("keydown", (e) => {
+
+	            if (e.key === "Enter") {
+	                e.preventDefault();
+	                buscarPorCodigoBarras(e.target.value);
+	            }
+
+	        });
+	    }
+
+	    const formProduto = document.getElementById("formProduto");
+
+	    if (formProduto) {
+	        formProduto.addEventListener("submit", cadastrarProduto);
+	    }
+
+	    bloquearFormulario(true);
+
+	});
+
 
 // ======================================================
 // 🛸 MÓDULO EMBUTIDO: GERENCIADOR EXPRESSO DE CATEGORIAS
