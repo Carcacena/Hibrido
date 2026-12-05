@@ -28,12 +28,170 @@ const cabecalhoRequisicao = {
 
 let produtoSelecionadoId = null;
 let listaProdutosGeral = []; // Cache local para busca instantânea do leitor USB
+let produtoArvoreSelecionado = null;
+
+function obterOuCriarPainelArvoreProduto() {
+    let painel = document.getElementById("painelProdutoArvore");
+    if (!painel) {
+        painel = document.createElement("div");
+        painel.id = "painelProdutoArvore";
+        painel.style.cssText = "display: none; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 3600;";
+        const btnStyle = "background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; cursor: pointer; line-height: 1.2;";
+        painel.innerHTML = `
+            <button type="button" onclick="acaoArvoreAlterar()" style="${btnStyle}">Alterar</button>
+            <button type="button" onclick="acaoArvoreExcluir()" style="${btnStyle} color: #b91c1c;">Excluir</button>
+            <button type="button" onclick="acaoArvoreFoto()" style="${btnStyle}">Foto</button>
+            <button type="button" onclick="fecharPainelArvoreProduto()" style="${btnStyle} background: #cbd5e1;">Voltar</button>
+        `;
+        document.body.appendChild(painel);
+    }
+    return painel;
+}
+
+function abrirPainelArvoreProduto(produto, el, ev) {
+    ev.stopPropagation();
+
+    produtoArvoreSelecionado = produto;
+    produtoSelecionadoId = produto.id;
+
+    const painel = obterOuCriarPainelArvoreProduto();
+    const linhaProduto = el.parentElement || el;
+    const containerLinha = linhaProduto.parentElement || linhaProduto;
+    containerLinha.after(painel);
+
+    painel.style.position = "static";
+    painel.style.display = "inline-flex";
+    painel.style.alignItems = "center";
+    painel.style.gap = "3px";
+    painel.style.padding = "2px 4px";
+    painel.style.margin = "3px 0 4px 42px";
+    painel.style.width = "fit-content";
+
+    painel.querySelectorAll("button").forEach(btn => {
+        btn.style.padding = "2px 6px";
+        btn.style.fontSize = "11px";
+        btn.style.lineHeight = "1.2";
+    });
+}
+
+function fecharPainelArvoreProduto() {
+    const painel = document.getElementById("painelProdutoArvore");
+    if (painel) {
+        painel.style.display = "none";
+        document.body.appendChild(painel);
+    }
+}
+
+
+// 🟡 BOTÃO ALTERAR DO MENU FLUTUANTE
+function acionarAlterar() {
+    if (!produtoSelecionadoId) {
+        alert("Selecione um produto na lista antes de alterar!");
+        return;
+    }
+
+    if (typeof fecharConsultaVitrine === "function") fecharConsultaVitrine();
+    if (typeof mostrarFormularioProduto === "function") mostrarFormularioProduto();
+
+    const produtoAtual = listaProdutosGeral.find(p => Number(p.id) === Number(produtoSelecionadoId));
+    const selectOrigem = document.getElementById("origemCadastro");
+    const blocoValores = document.getElementById("blocoValoresArtesanal");
+
+    const temPrecoCadastrado = produtoAtual && (Number(produtoAtual.precoCusto) > 0 || Number(produtoAtual.precoVenda) > 0);
+    if (selectOrigem && temPrecoCadastrado) {
+        selectOrigem.value = "SEM_NF";
+    }
+
+    const titulo = document.getElementById("tituloFormulario");
+    if (titulo) titulo.innerText = "Alterar Produto";
+
+    bloquearFormulario(false);
+
+    if (blocoValores && selectOrigem && selectOrigem.value === "SEM_NF") {
+        blocoValores.style.display = "block";
+    }
+
+    document.getElementById("nomeProduto").focus();
+}
+
+
+function acaoArvoreAlterar() {
+    if (!produtoArvoreSelecionado) return;
+
+    fecharPainelArvoreProduto();
+    if (typeof fecharConsultaVitrine === "function") fecharConsultaVitrine();
+    if (typeof mostrarFormularioProduto === "function") mostrarFormularioProduto();
+
+    carregarProdutoNoFormulario(produtoArvoreSelecionado);
+    acionarAlterar();
+}
+
+function acaoArvoreExcluir() {
+    if (!produtoArvoreSelecionado) return;
+
+    fecharPainelArvoreProduto();
+    produtoSelecionadoId = produtoArvoreSelecionado.id;
+    acionarExcluir();
+}
+
+
+async function acaoArvoreFoto() {
+    if (!produtoArvoreSelecionado) return;
+
+    fecharPainelArvoreProduto();
+    if (typeof fecharConsultaVitrine === "function") fecharConsultaVitrine();
+    if (typeof mostrarFormularioProduto === "function") mostrarFormularioProduto();
+
+    carregarProdutoNoFormulario(produtoArvoreSelecionado);
+
+    const vitrine = document.getElementById("painelVitrineProduto");
+    if (vitrine) {
+        vitrine.style.zIndex = "3200";
+        vitrine.style.display = "block";
+    }
+
+    if (typeof carregarFotoProduto === "function") {
+        await carregarFotoProduto(produtoArvoreSelecionado.id);
+    }
+}
+
+
+function acaoArvoreExcluir() {
+
+    if (!produtoArvoreSelecionado) return;
+
+    carregarProdutoNoFormulario(
+        produtoArvoreSelecionado
+    );
+
+    acionarExcluir();
+
+    fecharPainelArvoreProduto();
+}
+
+
+
+
+function fecharPainelArvoreProduto() {
+
+    const painel =
+        document.getElementById("painelProdutoArvore");
+
+    if (painel) {
+        painel.style.display = "none";
+    }
+}
+
+
+
+
+
 
 if (!token) {
     window.location.href = "/login/login.html";
 }
 
-// 🌐 DISPARA O CARREGAMENTO QUANDO A TELA ABRE
+
 // 🌐 DISPARA O CARREGAMENTO QUANDO A TELA ABRE
 document.addEventListener("DOMContentLoaded", () => {
     const btnAcoes = document.getElementById("btnAbrirPainelProduto");
@@ -213,6 +371,10 @@ window.salvarCategoriaInstantanea = function () {
     fecharModalRapidoCategoria();
 };
 
+
+
+
+
 window.excluirCategoriaSelecionada = async function () {
     const idEdicao = document.getElementById("categoriaEdicaoId")?.value;
     if (!idEdicao) return;
@@ -342,7 +504,6 @@ window.carregarCategoriasNoSelect = async function(categoriaIdSelecionada = null
 })();
 
 // 🛡️ MOTOR DE INTELIGÊNCIA: Controla a Interação Humana bloqueando ou liberando os campos financeiros
-// 🛡️ MOTOR DE INTELIGÊNCIA: Mostra a caixa horizontal apenas no modo Artesanal
 function alternarBloqueioCampos() {
     const origem = document.getElementById("origemCadastro").value;
     const blocoValores = document.getElementById("blocoValoresArtesanal");
@@ -355,8 +516,7 @@ function alternarBloqueioCampos() {
     ];
 
     if (origem === "COM_NF") {
-        // Esconde a caixa lateral horizontal e zera os valores nos bastidores
-        if (blocoValores) blocoValores.style.display = "none";
+        if (blocoValores) blocoValores.style.setProperty("display", "none", "important");
 
         camposFinanceiros.forEach(id => {
             const campo = document.getElementById(id);
@@ -367,19 +527,24 @@ function alternarBloqueioCampos() {
             }
         });
     } else {
-        // Exibe a caixa lateral horizontal ao lado da caixa escura principal
-        if (blocoValores) blocoValores.style.display = "block";
+        if (blocoValores) blocoValores.style.setProperty("display", "block", "important");
 
         camposFinanceiros.forEach(id => {
             const campo = document.getElementById(id);
             if (campo) {
                 campo.disabled = false;
-                campo.required = (id !== "estoqueAtual"); // Estoque atual acompanha qteEntrada
+                campo.required = (id !== "estoqueAtual");
+                if (id === "estoqueAtual") {
+                    campo.removeAttribute("required");
+                }
                 if (campo.value === "0.00" || campo.value === "0") campo.value = "";
             }
         });
     }
 }
+
+
+
 
 // 🎯 TRAVA DE SEGURANÇA ADICIONAL NO SUBMIT DO FORMULÁRIO
 document.getElementById("formProduto")?.addEventListener("submit", function(e) {
@@ -397,135 +562,425 @@ document.getElementById("formProduto")?.addEventListener("submit", function(e) {
         }
     }
 });
+// ======================================================
+// 🌳 ÁRVORE DE PRODUTOS - MODELO GENEALOGIA
+// RAIZ = FORNECEDOR
+// FILHO = PRODUTO
+// ======================================================
 
-// 📦 BUSCAR PRODUTOS E MONTAR OS BLOCOS COLAPSÁVEIS COM SUB-RAIZ DE DADOS DO LOTE
 async function carregarProdutos() {
+
     try {
+
         const response = await fetch(`${API_URL}/produtos`, {
             method: "GET",
-            headers: { "Authorization": `Bearer ${token}` }
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
         });
 
         if (!response.ok) return;
-        const produtos = await response.json();
-        listaProdutosGeral = produtos; // Cache local para buscas do leitor USB
 
-        const container = document.getElementById("containerFornecedoresProdutos");
+        const produtos = await response.json();
+
+        // Mantém o cache usado pelo restante do sistema
+        listaProdutosGeral = produtos;
+
+        const container =
+            document.getElementById("containerFornecedoresProdutos");
+
         if (!container) return;
+
         container.innerHTML = "";
 
+        // ===============================================
+        // AGRUPA PRODUTOS POR FORNECEDOR
+        // ===============================================
+
         const agrupadoPorFornecedor = {};
+
         produtos.forEach(prod => {
-            const fornecedorNome = (prod.fornecedor && prod.fornecedor.cadastroBase && prod.fornecedor.cadastroBase.nome)
-                ? prod.fornecedor.cadastroBase.nome.trim()
-                : "Sem Fornecedor";
-            if (!agrupadoPorFornecedor[fornecedorNome]) agrupadoPorFornecedor[fornecedorNome] = [];
+
+            const fornecedorNome =
+                (
+                    prod.fornecedor &&
+                    prod.fornecedor.cadastroBase &&
+                    prod.fornecedor.cadastroBase.nome
+                )
+                    ? prod.fornecedor.cadastroBase.nome.trim()
+                    : "Sem Fornecedor";
+
+            if (!agrupadoPorFornecedor[fornecedorNome]) {
+                agrupadoPorFornecedor[fornecedorNome] = [];
+            }
+
             agrupadoPorFornecedor[fornecedorNome].push(prod);
         });
 
-        const fornecedoresOrdenados = Object.keys(agrupadoPorFornecedor).sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+        const fornecedoresOrdenados =
+            Object.keys(agrupadoPorFornecedor)
+                .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+			
+
+        // ===============================================
+        // MONTA A ÁRVORE
+        // ===============================================
 
         fornecedoresOrdenados.forEach(fornecedorNome => {
-            const produtosFornecedor = agrupadoPorFornecedor[fornecedorNome];
-            const divGrupo = document.createElement("div");
-            divGrupo.style.marginBottom = "10px";
 
-            const btnHeader = document.createElement("button");
-            btnHeader.type = "button";
-            btnHeader.className = "fornecedor-header";
-            btnHeader.innerHTML = `📁 <strong>${fornecedorNome}</strong> (${produtosFornecedor.length})`;
+            const produtosFornecedor =
+                agrupadoPorFornecedor[fornecedorNome];
 
-            const divProdutosList = document.createElement("div");
-            divProdutosList.className = "produtos-lista";
-            divProdutosList.style.display = "none";
 
-            btnHeader.addEventListener("click", () => {
-                const estaFechado = divProdutosList.style.display === "none";
-                divProdutosList.style.display = estaFechado ? "block" : "none";
+            // -------------------------------------------
+            // BLOCO DA RAIZ - FORNECEDOR
+            // -------------------------------------------
+
+            const blocoFornecedor = document.createElement("div");
+
+            blocoFornecedor.style.marginBottom = "12px";
+
+
+            const linhaFornecedor = document.createElement("div");
+
+            linhaFornecedor.style.display = "flex";
+            linhaFornecedor.style.alignItems = "center";
+            linhaFornecedor.style.gap = "8px";
+            linhaFornecedor.style.padding = "7px 8px";
+            linhaFornecedor.style.cursor = "pointer";
+            linhaFornecedor.style.fontWeight = "bold";
+            linhaFornecedor.style.fontSize = "15px";
+            linhaFornecedor.style.color = "#ffffff";
+
+
+            const setaFornecedor =
+                document.createElement("span");
+
+            setaFornecedor.textContent = "▶";
+            setaFornecedor.style.color = "#ff9800";
+            setaFornecedor.style.fontSize = "11px";
+
+
+            const nomeFornecedor =
+                document.createElement("span");
+
+            nomeFornecedor.innerHTML =
+                `🏭 ${fornecedorNome} 
+                 <span style="
+                    color:#9eb3a4;
+                    font-size:11px;
+                    font-weight:normal;">
+                    (${produtosFornecedor.length})
+                 </span>`;
+
+
+            linhaFornecedor.appendChild(setaFornecedor);
+            linhaFornecedor.appendChild(nomeFornecedor);
+
+
+            // -------------------------------------------
+            // ÁREA DOS PRODUTOS
+            // -------------------------------------------
+
+            const areaProdutos =
+                document.createElement("div");
+
+            areaProdutos.style.display = "none";
+            areaProdutos.style.marginLeft = "27px";
+            areaProdutos.style.paddingLeft = "13px";
+            areaProdutos.style.borderLeft =
+                "1px dashed rgba(255,152,0,0.45)";
+
+
+            linhaFornecedor.addEventListener("click", () => {
+
+                const fechado =
+                    areaProdutos.style.display === "none";
+
+                areaProdutos.style.display =
+                    fechado ? "block" : "none";
+
+                setaFornecedor.textContent =
+                    fechado ? "▼" : "▶";
             });
+
+
+            // ===============================================
+            // PRODUTOS - FILHOS DA RAIZ
+            // ===============================================
 
             produtosFornecedor.forEach(p => {
-                const divProdutoContainer = document.createElement("div");
-                divProdutoContainer.style.borderBottom = "1px solid #1b2834";
 
-                const item = document.createElement("div");
-                item.className = "produto-item";
-                item.id = `prod-item-${p.id}`;
-                item.style.display = "flex";
-                item.style.width = "100%";
-                item.style.alignItems = "center";
-                item.style.padding = "10px 5px";
+                const blocoProduto =
+                    document.createElement("div");
 
-                const barrasText = p.codigoBarras ? ` [${p.codigoBarras}]` : ' [Sem Código]';
-                const vencimentoAlert = p.proximoVencimento ? `<span style="background:#c0392b; color:white; font-size:9px; padding:1px 3px; border-radius:3px; margin-left:4px; font-weight:bold;">⚠️</span>` : '';
+                blocoProduto.style.margin = "4px 0";
 
-                const custoFormated = p.precoCusto ? `R$ ${p.precoCusto.toFixed(2)}` : 'R$ 0.00';
-                const vendaFormated = p.precoVenda ? `R$ ${p.precoVenda.toFixed(2)}` : 'R$ 0.00';
-                const margemFormated = p.margemLucro ? `${p.margemLucro.toFixed(1)}%` : '0.0%';
 
-                item.innerHTML = `
-                    <div style="flex: 2.5; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                        <span>📦 <strong>${p.nome}</strong></span><span style="color:rgba(255,255,255,0.5); font-size:11px;">${barrasText}</span>${vencimentoAlert}
-                    </div>
-                    <div style="flex: 1; text-align: center; color: #ffaa66; font-size: 13px;">${custoFormated}</div>
-                    <div style="flex: 1; text-align: center; color: #5eff5e; font-size: 13px; font-weight: bold;">${vendaFormated}</div>
-                    <div style="flex: 1; text-align: center; color: #00ffff; font-size: 13px;">${margemFormated}</div>
-                    <div style="flex: 1; text-align: right; padding-right: 15px; font-weight: bold;">${p.estoqueAtual} Un.</div>
+                // -------------------------------------------
+                // LINHA PRINCIPAL DO PRODUTO
+                // -------------------------------------------
+
+                const linhaProduto =
+                    document.createElement("div");
+
+                linhaProduto.id = `prod-item-${p.id}`;
+                linhaProduto.className = "produto-item";
+
+                linhaProduto.style.display = "flex";
+                linhaProduto.style.alignItems = "center";
+				
+				
+					
+					
+					
+				linhaProduto.style.justifyContent = "flex-start";
+				linhaProduto.style.gap = "10px";
+                linhaProduto.style.padding = "6px 8px";
+                linhaProduto.style.borderRadius = "5px";
+                linhaProduto.style.cursor = "pointer";
+
+
+                const esquerda =
+                    document.createElement("div");
+
+                esquerda.style.display = "flex";
+                esquerda.style.alignItems = "center";
+                esquerda.style.gap = "7px";
+
+
+                const codigo =
+                    p.codigoBarras
+                        ? ` [${p.codigoBarras}]`
+                        : " [Sem Código]";
+
+
+                const alertaVencimento =
+                    p.proximoVencimento
+                        ? `<span style="
+                            background:#c0392b;
+                            color:white;
+                            font-size:9px;
+                            padding:1px 4px;
+                            border-radius:3px;">
+                            ⚠️
+                           </span>`
+                        : "";
+
+
+                esquerda.innerHTML = `
+
+                    <span style="
+                        color:#ff9800;
+                        font-size:12px;">
+                        └─
+                    </span>
+
+                    <span>
+                        📦 <strong>${p.nome}</strong>
+
+                        <span style="
+                            color:#9eb3a4;
+                            font-size:11px;">
+                            ${codigo}
+                        </span>
+
+                        ${alertaVencimento}
+
+                        <span style="
+                            color:#b7d5bd;
+                            font-size:11px;
+                            margin-left:8px;">
+                            Estoque: ${p.estoqueAtual ?? 0}
+                        </span>
+                    </span>
                 `;
-                const divSubRaizDetalhes = document.createElement("div");
-                divSubRaizDetalhes.id = `prod-detalhe-${p.id}`;
-                divSubRaizDetalhes.style.display = "none";
-                divSubRaizDetalhes.style.background = "rgba(0, 0, 0, 0.4)";
-                divSubRaizDetalhes.style.padding = "10px 15px";
-                divSubRaizDetalhes.style.marginLeft = "15px";
-                divSubRaizDetalhes.style.marginBottom = "5px";
-                divSubRaizDetalhes.style.borderRadius = "4px";
-                divSubRaizDetalhes.style.borderLeft = "2px dashed #00bc8c";
-                divSubRaizDetalhes.style.fontSize = "12px";
 
-                divSubRaizDetalhes.innerHTML = `
-							                   <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; color: #ffffff !important;">
-							                       <!-- Linha 1: Logística e Identificação -->
-							                       <div style="display: flex; flex-direction: row; gap: 20px; white-space: nowrap; align-items: center;">
-							                           <div>📌 <strong>ID Lote:</strong> ${p.id}</div>
-							                           <div>📥 <strong>Última Entrada:</strong> ${p.qteEntrada} Un.</div>
-							                           <div>📅 <strong>Validade:</strong> ${p.dataValidade || 'Não Informada'}</div>
-							                       </div>
-							                       <!-- Linha 2: Financeiro Aninhado (O Perfume para não estourar o vídeo) -->
-							                       <div style="display: flex; flex-direction: row; gap: 20px; white-space: nowrap; align-items: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 6px;">
-							                           <div style="color: #ffaa66 !important;">💰 <strong>Custo Lote:</strong> ${custoFormated}</div>
-							                           <div style="color: #5eff5e !important;">🏷️ <strong>Preço Venda:</strong> ${vendaFormated}</div>
-							                           <div style="color: #00ffff !important;">📈 <strong>Margem Real:</strong> ${margemFormated}</div>
-							                       </div>
-							                   </div>
-							               `;
 
-                item.addEventListener("click", (e) => {
+                // -------------------------------------------
+                // ENGRENAGEM DO PRODUTO
+                // -------------------------------------------
+
+                const btnAcoes =
+                    document.createElement("button");
+
+                btnAcoes.type = "button";
+                btnAcoes.textContent = "⚙";
+
+                btnAcoes.style.background = "transparent";
+                btnAcoes.style.border = "none";
+                btnAcoes.style.color = "#ffffff";
+                btnAcoes.style.cursor = "pointer";
+                btnAcoes.style.fontSize = "15px";
+                btnAcoes.style.padding = "2px 6px";
+
+
+                linhaProduto.appendChild(esquerda);
+                linhaProduto.appendChild(btnAcoes);
+
+
+                // -------------------------------------------
+                // DETALHES DO PRODUTO
+                // -------------------------------------------
+
+                const detalhes =
+                    document.createElement("div");
+
+                detalhes.id = `prod-detalhe-${p.id}`;
+                detalhes.style.display = "none";
+                detalhes.style.marginLeft = "25px";
+                detalhes.style.padding = "7px 10px";
+                detalhes.style.marginTop = "3px";
+                detalhes.style.marginBottom = "5px";
+                detalhes.style.borderLeft =
+                    "2px dashed #00bc8c";
+                detalhes.style.background =
+                    "rgba(0,0,0,0.25)";
+                detalhes.style.borderRadius = "4px";
+                detalhes.style.fontSize = "11px";
+
+
+                const custo =
+                    Number(p.precoCusto || 0).toFixed(2);
+
+                const venda =
+                    Number(p.precoVenda || 0).toFixed(2);
+
+                const margem =
+                    Number(p.margemLucro || 0).toFixed(1);
+
+
+                detalhes.innerHTML = `
+
+                    <div style="
+                        display:flex;
+                        gap:18px;
+                        flex-wrap:wrap;
+                        color:white;">
+
+                        <span>
+                            📌 ID:
+                            <strong>${p.id}</strong>
+                        </span>
+
+                        <span>
+                            📅 Validade:
+                            <strong>
+                                ${p.dataValidade || "Não Informada"}
+                            </strong>
+                        </span>
+
+                        <span>
+                            📥 Entrada:
+                            <strong>
+                                ${p.qteEntrada ?? 0}
+                            </strong>
+                        </span>
+
+                        <span style="color:#ffaa66;">
+                            💰 Custo:
+                            R$ ${custo}
+                        </span>
+
+                        <span style="color:#5eff5e;">
+                            🏷️ Venda:
+                            R$ ${venda}
+                        </span>
+
+                        <span style="color:#00ffff;">
+                            📈 Margem:
+                            ${margem}%
+                        </span>
+
+                    </div>
+                `;
+
+
+                // -------------------------------------------
+                // MENU CONTEXTUAL - ESTILO GENEALOGIA
+                // -------------------------------------------
+
+              
+               
+
+             
+
+             
+                // -------------------------------------------
+                // CLIQUE NO PRODUTO
+                // -------------------------------------------
+
+                linhaProduto.addEventListener("click", e => {
+
                     e.stopPropagation();
-                    document.querySelectorAll("[id^='prod-detalhe-']").forEach(d => {
-                        if (d.id !== `prod-detalhe-${p.id}`) d.style.display = "none";
-                    });
-                    const estaOculta = divSubRaizDetalhes.style.display === "none";
-                    divSubRaizDetalhes.style.display = estaOculta ? "block" : "none";
+
+                    produtoSelecionadoId = p.id;
+
                     carregarProdutoNoFormulario(p);
+
+
+                    document
+                        .querySelectorAll("[id^='prod-detalhe-']")
+                        .forEach(d => {
+
+                            if (
+                                d.id !==
+                                `prod-detalhe-${p.id}`
+                            ) {
+                                d.style.display = "none";
+                            }
+
+                        });
+
+
+                    const fechado =
+                        detalhes.style.display === "none";
+
+                    detalhes.style.display =
+                        fechado ? "block" : "none";
                 });
 
-                divProdutoContainer.appendChild(item);
-                divProdutoContainer.appendChild(divSubRaizDetalhes);
-                divProdutosList.appendChild(divProdutoContainer);
+
+                // -------------------------------------------
+                // CLIQUE NA ENGRENAGEM
+                // -------------------------------------------
+
+				btnAcoes.addEventListener("click", e => {
+
+				    abrirPainelArvoreProduto(
+				        p,
+				        btnAcoes,
+				        e
+				    );
+
+				});
+
+
+				blocoProduto.appendChild(linhaProduto);
+				blocoProduto.appendChild(detalhes);
+                areaProdutos.appendChild(blocoProduto);
             });
 
-            divGrupo.appendChild(btnHeader);
-            divGrupo.appendChild(divProdutosList);
-            container.appendChild(divGrupo);
+
+            blocoFornecedor.appendChild(linhaFornecedor);
+            blocoFornecedor.appendChild(areaProdutos);
+
+            container.appendChild(blocoFornecedor);
         });
+
+
     } catch (e) {
-        console.error("Falha ao processar a grade comparativa:", e);
+
+        console.error(
+            "Falha ao montar árvore de produtos:",
+            e
+        );
     }
 }
 
-
-
+ 
 
 // 🛠️ AUXILIAR DE CONTROLE DOS CAMPOS (Afinado com o Código de Barras e novos estoques)
 function bloquearFormulario(status) {
@@ -771,6 +1226,11 @@ async function carregarFornecedores() {
         console.error("Erro ao carregar fornecedores no select:", erro);
     }
 }
+
+
+
+
+
 function carregarProdutoNoFormulario(p) {
     document.querySelectorAll(".produto-item").forEach(r => r.classList.remove("selecionado"));
     const elemento = document.getElementById(`prod-item-${p.id}`);
@@ -1106,6 +1566,10 @@ async function enviarArquivoFotoParaServidor(produtoId, arquivo) {
     }
 }
 
+
+
+
+
 function limparVitrineFoto(mensagem = "Selecione um produto no catálogo abaixo ou anexe uma foto") {
     arquivoFotoPendente = null;
     const img = document.getElementById("imgPreviewProduto");
@@ -1148,126 +1612,381 @@ window.filtrarArvoreVitrine = function () {
 };
 
 function renderizarArvoreVitrine(filtroTexto) {
+
     const corpo = document.getElementById("corpoArvoreVitrine");
+
     if (!corpo) return;
 
     const termo = filtroTexto.trim().toLowerCase();
-    const produtos = Array.isArray(listaProdutosGeral) ? listaProdutosGeral : [];
 
-    // Filtra por nome do produto ou nome da categoria
+    const produtos =
+        Array.isArray(listaProdutosGeral)
+            ? listaProdutosGeral
+            : [];
+
+
+    // ======================================================
+    // 🔍 FILTRO
+    // Produto + Fornecedor + Categoria
+    // ======================================================
+
     const filtrados = produtos.filter(p => {
-        const nomeProd = (p.nome || "").toLowerCase();
-        const nomeCat = (p.categoria && p.categoria.nome ? p.categoria.nome : "SEM CATEGORIA").toLowerCase();
-        return !termo || nomeProd.includes(termo) || nomeCat.includes(termo);
+
+        const nomeProduto =
+            (p.nome || "").toLowerCase();
+
+        const nomeFornecedor =
+            (
+                p.fornecedor &&
+                p.fornecedor.cadastroBase &&
+                p.fornecedor.cadastroBase.nome
+            )
+                ? p.fornecedor.cadastroBase.nome.toLowerCase()
+                : "sem fornecedor";
+
+        const nomeCategoria =
+            (
+                p.categoria &&
+                p.categoria.nome
+            )
+                ? p.categoria.nome.toLowerCase()
+                : "sem categoria";
+
+
+        return (
+            !termo ||
+            nomeProduto.includes(termo) ||
+            nomeFornecedor.includes(termo) ||
+            nomeCategoria.includes(termo)
+        );
     });
 
+
     if (filtrados.length === 0) {
-        corpo.innerHTML = `<p style="color: #9eb3a4; text-align: center; padding: 30px;">Nenhum produto encontrado para "${filtroTexto}".</p>`;
+
+        corpo.innerHTML = `
+            <p style="
+                color:#9eb3a4;
+                text-align:center;
+                padding:30px;">
+                Nenhum produto encontrado para
+                "${filtroTexto}".
+            </p>
+        `;
+
         return;
     }
 
-    // Agrupa por Categoria
-    const porCategoria = {};
-    filtrados.forEach(p => {
-        const catNome = (p.categoria && p.categoria.nome ? p.categoria.nome : "SEM CATEGORIA").toUpperCase();
-        if (!porCategoria[catNome]) porCategoria[catNome] = [];
-        porCategoria[catNome].push(p);
+
+    // ======================================================
+    // 🌳 RAIZ = FORNECEDOR
+    // ======================================================
+
+    const porFornecedor = {};
+
+
+    filtrados.forEach(prod => {
+
+        const fornecedorNome =
+            (
+                prod.fornecedor &&
+                prod.fornecedor.cadastroBase &&
+                prod.fornecedor.cadastroBase.nome
+            )
+                ? prod.fornecedor.cadastroBase.nome.trim()
+                : "Sem Fornecedor";
+
+
+        if (!porFornecedor[fornecedorNome]) {
+            porFornecedor[fornecedorNome] = [];
+        }
+
+
+        porFornecedor[fornecedorNome].push(prod);
     });
 
-    const categoriasOrdenadas = Object.keys(porCategoria).sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    const fornecedoresOrdenados =
+        Object.keys(porFornecedor)
+            .sort((a, b) =>
+                a.localeCompare(b, "pt-BR")
+            );
+
+
     corpo.innerHTML = "";
 
-    categoriasOrdenadas.forEach(catNome => {
-        const itens = porCategoria[catNome];
 
-        // Bloco da Categoria (Árvore)
-        const blocoCat = document.createElement("div");
-        blocoCat.style.marginBottom = "18px";
-        blocoCat.style.border = "1px solid #2c4a36";
-        blocoCat.style.borderRadius = "8px";
-        blocoCat.style.overflow = "hidden";
+    // ======================================================
+    // 🏭 MONTA CADA FORNECEDOR
+    // ======================================================
 
-        const headerCat = document.createElement("div");
-        headerCat.style.background = "#1e3525";
-        headerCat.style.padding = "10px 15px";
-        headerCat.style.cursor = "pointer";
-        headerCat.style.display = "flex";
-        headerCat.style.justifyContent = "space-between";
-        headerCat.style.alignItems = "center";
-        headerCat.innerHTML = `
-            <span style="color: #facc15; font-weight: bold; font-size: 15px;">📁 ${catNome}</span>
-            <span style="color: #4af37a; font-size: 13px;">(${itens.length} ${itens.length === 1 ? "item" : "itens"})</span>
+    fornecedoresOrdenados.forEach(fornecedorNome => {
+
+        const itens =
+            porFornecedor[fornecedorNome];
+
+
+        const blocoFornecedor =
+            document.createElement("div");
+
+        blocoFornecedor.style.marginBottom = "10px";
+
+
+        // --------------------------------------------------
+        // RAIZ
+        // --------------------------------------------------
+
+        const linhaFornecedor =
+            document.createElement("div");
+
+        linhaFornecedor.style.display = "flex";
+        linhaFornecedor.style.alignItems = "center";
+        linhaFornecedor.style.gap = "8px";
+        linhaFornecedor.style.cursor = "pointer";
+        linhaFornecedor.style.padding = "8px 10px";
+        linhaFornecedor.style.fontWeight = "bold";
+        linhaFornecedor.style.fontSize = "15px";
+        linhaFornecedor.style.color = "#facc15";
+
+
+        const seta =
+            document.createElement("span");
+
+        seta.textContent = "▼";
+        seta.style.fontSize = "11px";
+
+
+        const tituloFornecedor =
+            document.createElement("span");
+
+        tituloFornecedor.innerHTML = `
+            🏭 ${fornecedorNome}
+
+            <span style="
+                color:#9eb3a4;
+                font-size:11px;
+                font-weight:normal;">
+                (${itens.length})
+            </span>
         `;
 
-        // Grade de Cards com Foto
-        const gradeCards = document.createElement("div");
-        gradeCards.style.display = "grid";
-        gradeCards.style.gridTemplateColumns = "repeat(auto-fill, minmax(220px, 1fr))";
-        gradeCards.style.gap = "14px";
-        gradeCards.style.padding = "14px";
-        gradeCards.style.background = "#101c15";
-        // Se digitou filtro, já abre expandido; se não, abre CICLISMO ou deixa clicável
-        gradeCards.style.display = (termo || categoriasOrdenadas.length === 1) ? "grid" : "grid";
 
-        headerCat.addEventListener("click", () => {
-            gradeCards.style.display = gradeCards.style.display === "none" ? "grid" : "none";
+        linhaFornecedor.appendChild(seta);
+        linhaFornecedor.appendChild(tituloFornecedor);
+
+
+        // --------------------------------------------------
+        // FILHOS
+        // --------------------------------------------------
+
+        const areaProdutos =
+            document.createElement("div");
+
+        areaProdutos.style.display = "block";
+        areaProdutos.style.marginLeft = "23px";
+        areaProdutos.style.paddingLeft = "15px";
+
+        areaProdutos.style.borderLeft =
+            "1px dashed rgba(250,204,21,.45)";
+
+
+        linhaFornecedor.addEventListener("click", () => {
+
+            const aberto =
+                areaProdutos.style.display !== "none";
+
+            areaProdutos.style.display =
+                aberto ? "none" : "block";
+
+            seta.textContent =
+                aberto ? "▶" : "▼";
         });
 
-        itens.forEach(prod => {
-            const precoVenda = prod.precoVenda ? `R$ ${Number(prod.precoVenda).toFixed(2)}` : "R$ 0,00";
-            const card = document.createElement("div");
-            card.style.background = "#18291f";
-            card.style.border = "1px solid #2e4d39";
-            card.style.borderRadius = "8px";
-            card.style.padding = "10px";
-            card.style.display = "flex";
-            card.style.flexDirection = "column";
-            card.style.alignItems = "center";
-            card.style.textAlign = "center";
 
-            card.innerHTML = `
-                <div style="width: 100%; height: 150px; background: #0c140f; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px;">
-                    <img id="vitrine-img-${prod.id}" src="" alt="${prod.nome}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;">
-                    <span id="vitrine-semfoto-${prod.id}" style="color: #6c8575; font-size: 12px;">Sem foto</span>
-                </div>
-                <div style="color: #ffffff; font-weight: bold; font-size: 14px; margin-bottom: 6px; min-height: 36px;">
-                    ${prod.nome}
-                </div>
-                <div style="color: #4af37a; font-weight: bold; font-size: 18px; margin-bottom: 4px;">
-                    ${precoVenda}
-                </div>
-                <div style="color: #9eb3a4; font-size: 12px;">
-                    Disponível: <strong style="color: #38bdf8;">${prod.estoqueAtual} Un.</strong>
-                </div>
+        // ==================================================
+        // 📦 PRODUTOS DO FORNECEDOR
+        // ==================================================
+
+        itens.forEach(prod => {
+
+            const linhaProduto =
+                document.createElement("div");
+
+            linhaProduto.style.display = "flex";
+            linhaProduto.style.alignItems = "center";
+            linhaProduto.style.justifyContent =
+                "space-between";
+
+            linhaProduto.style.padding = "7px 6px";
+            linhaProduto.style.margin = "3px 0";
+            linhaProduto.style.borderRadius = "4px";
+
+            linhaProduto.style.color = "#ffffff";
+
+
+            // ------------------------------------------------
+            // LADO ESQUERDO
+            // ------------------------------------------------
+
+            const areaNome =
+                document.createElement("div");
+
+            areaNome.style.display = "flex";
+            areaNome.style.alignItems = "center";
+            areaNome.style.gap = "8px";
+
+
+            // Miniatura da foto
+
+            const miniatura =
+                document.createElement("div");
+
+            miniatura.style.width = "32px";
+            miniatura.style.height = "32px";
+            miniatura.style.borderRadius = "50%";
+            miniatura.style.overflow = "hidden";
+            miniatura.style.flexShrink = "0";
+
+            miniatura.style.background =
+                "rgba(0,0,0,.35)";
+
+            miniatura.style.display = "flex";
+            miniatura.style.alignItems = "center";
+            miniatura.style.justifyContent = "center";
+
+            miniatura.innerHTML = `
+                <span style="
+                    font-size:14px;
+                    color:#6c8575;">
+                    📦
+                </span>
             `;
 
-            gradeCards.appendChild(card);
 
-            // Busca a foto do produto de forma assíncrona
-            fetch(`${API_URL}/api/midia/produto/${prod.id}`, {
-                headers: { "Authorization": `Bearer ${token}` }
-            })
-            .then(r => r.ok ? r.json() : null)
-            .then(dados => {
-                if (dados && dados.url) {
-                    const imgEl = document.getElementById(`vitrine-img-${prod.id}`);
-                    const txtEl = document.getElementById(`vitrine-semfoto-${prod.id}`);
-                    if (imgEl) {
-                        imgEl.src = `${API_URL}${dados.url}`;
-                        imgEl.style.display = "block";
+            const textoProduto =
+                document.createElement("span");
+
+            textoProduto.innerHTML = `
+                <span style="color:#ff9800;">└─</span>
+
+                <strong>${prod.nome}</strong>
+
+                <span style="
+                    color:#9eb3a4;
+                    font-size:11px;">
+                    ${prod.codigoBarras
+                        ? `[${prod.codigoBarras}]`
+                        : "[Sem Código]"}
+                </span>
+
+                <span style="
+                    color:#4af37a;
+                    font-size:11px;
+                    margin-left:8px;">
+                    Estoque:
+                    ${prod.estoqueAtual ?? 0}
+                </span>
+            `;
+
+		
+            // ------------------------------------------------
+            // ⚙ ENGRENAGEM
+            // ------------------------------------------------
+
+			areaNome.appendChild(miniatura);
+
+			areaNome.appendChild(textoProduto);
+
+			// ------------------------------------------------
+			// ⚙ ENGRENAGEM
+			// ------------------------------------------------
+			const btnAcoes = document.createElement("button");
+
+			btnAcoes.type = "button";
+			btnAcoes.textContent = "⚙";
+
+			btnAcoes.style.background = "transparent";
+			btnAcoes.style.border = "none";
+			btnAcoes.style.color = "#ffffff";
+			btnAcoes.style.cursor = "pointer";
+			btnAcoes.style.fontSize = "15px";
+			btnAcoes.style.padding = "2px 6px";
+			btnAcoes.style.marginLeft = "4px";
+			btnAcoes.style.transform = "translateY(2px)";
+
+			areaNome.appendChild(btnAcoes);
+			linhaProduto.appendChild(areaNome);
+
+			btnAcoes.addEventListener("click", e => {
+
+			    e.stopPropagation();
+
+			    if (typeof abrirPainelArvoreProduto === "function") {
+			        abrirPainelArvoreProduto(
+			            prod,
+			            btnAcoes,
+			            e
+			        );
+			    }
+
+			});
+
+			areaProdutos.appendChild(linhaProduto);
+	
+            // ==================================================
+            // 📷 FOTO DO PRODUTO
+            // Mantém exatamente a API já existente
+            // ==================================================
+
+            fetch(
+                `${API_URL}/api/midia/produto/${prod.id}`,
+                {
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`
                     }
-                    if (txtEl) txtEl.style.display = "none";
                 }
+            )
+            .then(r =>
+                r.ok ? r.json() : null
+            )
+            .then(dados => {
+
+                if (!dados || !dados.url) return;
+
+                miniatura.innerHTML = "";
+
+                const img =
+                    document.createElement("img");
+
+                img.src =
+                    `${API_URL}${dados.url}`;
+
+                img.alt = prod.nome;
+
+                img.style.width = "100%";
+                img.style.height = "100%";
+                img.style.objectFit = "cover";
+
+                miniatura.appendChild(img);
             })
             .catch(() => {});
         });
 
-        blocoCat.appendChild(headerCat);
-        blocoCat.appendChild(gradeCards);
-        corpo.appendChild(blocoCat);
+
+        blocoFornecedor.appendChild(
+            linhaFornecedor
+        );
+
+        blocoFornecedor.appendChild(
+            areaProdutos
+        );
+
+        corpo.appendChild(
+            blocoFornecedor
+        );
     });
 }
-
 
 
 
@@ -1467,18 +2186,24 @@ function fecharVitrineProduto() {
 }
 
 function limparFotoVitrine() {
-    const img = document.getElementById("previewImagemProduto") || document.querySelector("#corpoVitrineProduto img");
-    const placeholder = document.getElementById("placeholderVitrine");
+    arquivoFotoPendente = null;
+    const img = document.getElementById("imgPreviewProduto");
+    const textoSemFoto = document.getElementById("textoSemFoto");
+    const status = document.getElementById("statusFotoProduto");
+
     if (img) {
         img.src = "";
         img.style.display = "none";
     }
-    if (placeholder) {
-        placeholder.style.display = "block";
+    if (textoSemFoto) {
+        textoSemFoto.textContent = "Selecione um produto ou anexe uma foto";
+        textoSemFoto.style.display = "block";
+    }
+    if (status) {
+        status.textContent = "";
     }
 
-    const header = document.getElementById("headerVitrineProduto");
-    const painelVitrine = header ? header.parentElement.parentElement : null;
+    const painelVitrine = document.getElementById("painelVitrineProduto");
     if (painelVitrine) {
         painelVitrine.style.display = "none";
     }
