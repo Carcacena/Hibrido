@@ -231,6 +231,29 @@
 				flex-direction: row !important;
 				width: auto !important;
 			}
+			/* 📱 Mantém a árvore da Vitrine Rápida alinhada no celular (foto redonda + nome + ⚙) */
+			#corpoArvoreVitrine [style*="display: flex"] {
+				flex-direction: row !important;
+				width: auto !important;
+			}
+
+			#corpoArvoreVitrine img {
+				width: 34px !important;
+				height: 34px !important;
+				min-width: 34px !important;
+				border-radius: 50% !important;
+				object-fit: cover !important;
+			}
+
+			#headerConsultaVitrine {
+				flex-direction: row !important;
+				justify-content: space-between !important;
+			}
+
+			#painelProdutoArvore {
+				flex-direction: row !important;
+				width: fit-content !important;
+			}
 
 		}
 	</style>
