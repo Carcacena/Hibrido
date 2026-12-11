@@ -45,9 +45,6 @@ async function carregarLixeira() {
             { codigo: "CONTAS_PAGAR",   titulo: "📁 CONTAS A PAGAR" },
             { codigo: "ENTRADA",        titulo: "📁 ENTRADAS DE MERCADORIA" },
             { codigo: "SAIDA",          titulo: "📁 SAÍDAS / CARRINHO" },
-            { codigo: "PRODUTO",        titulo: "📁 PRODUTOS" },
-            { codigo: "CLIENTE",        titulo: "📁 CLIENTES" },
-            { codigo: "FORNECEDOR",     titulo: "📁 FORNECEDORES" }
         ];
 
         modulosConfig.forEach(mod => {
