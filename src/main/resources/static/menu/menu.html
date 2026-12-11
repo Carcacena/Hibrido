@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Menu - Controle Híbrido</title>
+
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		:root {
+			--bg-1: #101820;
+			--bg-2: #1b2b34;
+			--bg-3: #183426;
+			--painel: rgba(10, 16, 20, 0.88);
+			--linha: rgba(255, 255, 255, .08);
+			--texto: #f4f7f5;
+			--muted: #9fb0aa;
+
+			--verde: #2e7d32;
+			--verde-2: #43a047;
+			--azul: #1565c0;
+			--azul-2: #1e88e5;
+			--laranja: #ef8f00;
+			--laranja-2: #ffa726;
+			--cinza: #455a64;
+			--cinza-2: #607d8b;
+			--vermelho: #b71c1c;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: Arial, sans-serif;
+			color: var(--texto);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			padding: 18px;
+			background:
+				radial-gradient(circle at top left, rgba(76, 175, 80, .16), transparent 30%),
+				radial-gradient(circle at bottom right, rgba(255, 152, 0, .10), transparent 28%),
+				linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+		}
+
+		.menu-shell {
+			width: 100%;
+			max-width: 330px;
+			/* Reduzido de 430px para 330px */
+			padding: 16px;
+			border-radius: 16px;
+			background: var(--painel);
+			border: 1px solid rgba(255, 255, 255, .07);
+			box-shadow:
+				0 22px 55px rgba(0, 0, 0, .55),
+				inset 0 1px 0 rgba(255, 255, 255, .04);
+			backdrop-filter: blur(8px);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.menu-shell::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 0;
+			height: 3px;
+			background: linear-gradient(90deg, #43a047, #ff9800, #2196f3);
+			box-shadow: 0 0 14px rgba(76, 175, 80, .35);
+		}
+
+		.cabecalho {
+			text-align: center;
+			padding: 4px 0 14px;
+		}
+
+		.cabecalho h1 {
+			margin: 0;
+			font-size: 20px;
+			letter-spacing: .3px;
+			color: #7ee787;
+		}
+
+		.cabecalho p {
+			margin: 5px 0 0;
+			font-size: 11px;
+			color: var(--muted);
+			letter-spacing: .5px;
+		}
+
+		.grupo {
+			margin-bottom: 9px;
+		}
+
+		.btn-principal,
+		.btn-sub,
+		.btn-voltar-sub,
+		.btn-sair {
+			width: 100%;
+			border: 0;
+			border-radius: 8px;
+			cursor: pointer;
+			font-weight: 700;
+			transition: .18s ease;
+		}
+
+		.btn-principal {
+			position: relative;
+			min-height: 46px;
+			padding: 10px 32px;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			box-shadow: 0 3px 9px rgba(0, 0, 0, .25);
+		}
+
+		.btn-principal:hover,
+		.btn-sub:hover,
+		.btn-voltar-sub:hover,
+		.btn-sair:hover {
+			filter: brightness(1.12);
+			transform: translateY(-1px);
+		}
+
+		.btn-principal .lado-esquerdo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 9px;
+		}
+
+		.seta {
+			position: absolute;
+			right: 14px;
+			font-size: 11px;
+			opacity: .8;
+			transition: transform .18s ease;
+		}
+
+		.grupo.aberto .seta {
+			transform: rotate(90deg);
+		}
+
+		.cor-vendas {
+			background: linear-gradient(135deg, #2e7d32, #388e3c);
+		}
+
+		.cor-entrada {
+			background: linear-gradient(135deg, #33691e, #558b2f);
+		}
+
+		.cor-cadastro {
+			background: linear-gradient(135deg, #00695c, #00897b);
+		}
+
+		.cor-financeiro {
+			background: linear-gradient(135deg, #e67e00, #f39c12);
+		}
+
+		.cor-relatorio {
+			background: linear-gradient(135deg, #1565c0, #1976d2);
+		}
+
+		.cor-admin {
+			background: linear-gradient(135deg, #455a64, #546e7a);
+		}
+
+		.submenu {
+			display: none;
+			margin-top: 6px;
+			padding: 8px;
+			border-radius: 8px;
+			background: rgba(255, 255, 255, .055);
+			border: 1px solid var(--linha);
+			animation: abrir .16s ease;
+		}
+
+		.grupo.aberto>.submenu {
+			display: grid;
+			gap: 6px;
+		}
+
+		@keyframes abrir {
+			from {
+				opacity: 0;
+				transform: translateY(-4px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.btn-sub {
+			position: relative;
+			min-height: 38px;
+			padding: 9px 28px;
+			color: #eaf2ec;
+			background: rgba(255, 255, 255, .09);
+			border: 1px solid rgba(255, 255, 255, .08);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			text-align: center;
+			font-size: 12px;
+		}
+
+		.btn-sub.relatorio span {
+			position: absolute;
+			right: 12px;
+		}
+
+		.btn-sub.destaque {
+			background: rgba(76, 175, 80, .22);
+			border-color: rgba(76, 175, 80, .38);
+		}
+
+		.btn-sub.relatorio {
+			background: rgba(33, 150, 243, .17);
+			border-color: rgba(33, 150, 243, .30);
+		}
+
+		.btn-sub.financeiro {
+			background: rgba(255, 152, 0, .17);
+			border-color: rgba(255, 152, 0, .30);
+		}
+
+		.btn-sub.lixeira {
+			background-color: rgba(239, 68, 68, 0.15);
+			color: #fca5a5;
+			border: 1px solid rgba(239, 68, 68, 0.4);
+		}
+
+		.submenu-interno {
+			display: none;
+			margin-top: 4px;
+			padding: 7px;
+			border-radius: 7px;
+			background: rgba(0, 0, 0, .23);
+			border-left: 2px solid #42a5f5;
+			gap: 5px;
+		}
+
+		.submenu-interno.aberto {
+			display: grid;
+		}
+
+		.btn-voltar-sub {
+			min-height: 34px;
+			padding: 8px 10px;
+			color: #d7e2dc;
+			background: rgba(255, 255, 255, .06);
+			border: 1px dashed rgba(255, 255, 255, .14);
+			text-align: center;
+			font-size: 11px;
+		}
+
+		.btn-sair {
+			margin-top: 12px;
+			min-height: 43px;
+			color: #fff0f0;
+			background: linear-gradient(135deg, #c62828, #8e0000);
+			border: 1px solid #6d0000;
+			box-shadow: 0 3px 9px rgba(0, 0, 0, .24);
+		}
+
+		.rodape {
+			margin-top: 12px;
+			padding-top: 9px;
+			border-top: 1px solid rgba(255, 255, 255, .07);
+			text-align: center;
+			font-size: 9px;
+			color: #81938a;
+		}
+
+		@media (max-width: 600px) {
+			body {
+				padding: 10px;
+				align-items: flex-start;
+			}
+
+			.menu-shell {
+				max-width: 100%;
+				margin-top: 8px;
+				padding: 15px 12px;
+			}
+
+			.btn-principal {
+				min-height: 50px;
+				font-size: 14px;
+			}
+
+			.btn-sub {
+				min-height: 44px;
+				font-size: 13px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="menu-shell" style="overflow: hidden;">
+
+		<div class="cabecalho">
+			<h1>🚀 Controle Híbrido</h1>
+			<p>PAINEL CENTRAL DO SISTEMA</p>
+		</div>
+
+		<!-- OPERAÇÃO PRINCIPAL: VENDAS -->
+		<div class="grupo" id="grupoVendas">
+			<button class="btn-principal cor-vendas" type="button" onclick="toggleGrupo('grupoVendas')">
+				<span class="lado-esquerdo">⚡ Lançamentos de Vendas</span>
+				<span class="seta">▶</span>
+			</button>
+
+			<div class="submenu">
+				<button class="btn-sub destaque" type="button" onclick="irVendas()">
+					🔤 Venda - Ordem A → Z (PDV)
+				</button>
+
+				<button class="btn-sub destaque" type="button" onclick="irCategoria()">
+					🧩 Venda - por Categoria (PDV)
+				</button>
+			</div>
+		</div>
+
+		<!-- ENTRADAS / NF -->
+		<div class="grupo">
+			<button class="btn-principal cor-entrada" type="button" onclick="irEntradas()">
+				<span class="lado-esquerdo">📥 Entradas / Nota Fiscal</span>
+				<span class="seta">▶</span>
+			</button>
+		</div>
+
+		<!-- CADASTROS -->
+		<div class="grupo" id="grupoCadastros">
+			<button class="btn-principal cor-cadastro" type="button" onclick="toggleGrupo('grupoCadastros')">
+				<span class="lado-esquerdo">📦 Cadastros do Sistema</span>
+				<span class="seta">▶</span>
+			</button>
+
+			<div class="submenu">
+				<button class="btn-sub" type="button" onclick="irProdutos()">📦 Produtos</button>
+				<button class="btn-sub" type="button" onclick="irClientes()">👥 Clientes</button>
+				<button class="btn-sub" type="button" onclick="irfornecedores()">🚚 Fornecedores</button>
+				<button class="btn-sub" type="button" onclick="irOrigemSistema()">🛠️ Origem do Sistema</button>
+				<button id="btnMenuUsuario" class="btn-sub" type="button" onclick="irUsuario()">👤 Cadastro de
+					Usuário</button>
+			</div>
+		</div>
+
+		<!-- FINANCEIRO -->
+		<div class="grupo" id="grupoFinanceiro">
+			<button class="btn-principal cor-financeiro" type="button" onclick="toggleGrupo('grupoFinanceiro')">
+				<span class="lado-esquerdo">💰 Financeiro</span>
+				<span class="seta">▶</span>
+			</button>
+
+			<div class="submenu">
+				<button class="btn-sub financeiro" type="button" onclick="irContasReceber()">
+					💰 Contas a Receber
+				</button>
+				<button class="btn-sub financeiro" type="button" onclick="irContasPagar()">
+					🧾 Contas a Pagar
+				</button>
+			</div>
+		</div>
+
+		<!-- RELATÓRIOS -->
+		<div class="grupo" id="grupoRelatorios">
+			<button class="btn-principal cor-relatorio" type="button" onclick="toggleGrupo('grupoRelatorios')">
+				<span class="lado-esquerdo">📊 Relatórios</span>
+				<span class="seta">▶</span>
+			</button>
+
+			<div class="submenu">
+				<button class="btn-sub relatorio" type="button" onclick="toggleSubmenuRelatorios()">
+					📈 Relatórios Gerenciais
+					<span style="margin-left:auto;">▾</span>
+				</button>
+
+				<div id="submenuRelatorios" class="submenu-interno">
+					<button class="btn-sub" type="button" onclick="gerencialProdutos()">
+						📦 Gerencial Produtos (MIM / MGC)
+					</button>
+
+					<button class="btn-sub" type="button" onclick="gerencialEntradas()">
+						📥 Gerencial Entradas Produtos
+					</button>
+
+					<button class="btn-sub" type="button" onclick="gerencialSaidas()">
+						🛒 Faturamento Saídas
+					</button>
+
+					<button class="btn-sub" type="button" onclick="irEscrituracao()">
+						🧾 Escrituração Fiscal
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- ADMINISTRAÇÃO -->
+		<div class="grupo" id="grupoAdministracao">
+			<button class="btn-principal cor-admin" type="button" onclick="toggleGrupo('grupoAdministracao')">
+				<span class="lado-esquerdo">🛠️ Administração</span>
+				<span class="seta">▶</span>
+			</button>
+
+			<div class="submenu">
+				<button id="btnMenuLog" class="btn-sub" type="button" onclick="irLogSistema()">
+					📝 Log do Sistema
+				</button>
+
+				<button class="btn-sub" type="button" onclick="irImagens()">
+					⬆️ Upload de Imagens
+				</button>
+
+				<button class="btn-sub" type="button" onclick="irLixeira()"
+					style="background-color: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);">
+					🗑️ Lixeira
+				</button>
+			</div>
+		</div>
+
+		<button class="btn-sair" type="button" onclick="sair()">
+			❌ Sair do Sistema
+		</button>
+
+		<div class="rodape" id="rodapeUsuario">
+			Sessão carregando...
+		</div>
+
+	</div>
+	<script>
+		// 🔑 PROTEÇÃO DE ACESSO
+		const token = localStorage.getItem("token");
+
+		if (!token) {
+			window.location.href = "/login/login.html";
+		}
+
+		// Dados da sessão
+		const usuarioId = sessionStorage.getItem("usuarioId") || "-";
+		const loginUser = sessionStorage.getItem("login") || "-";
+		const perfilUser = sessionStorage.getItem("perfil") || "-";
+		const tipoUser = parseInt(sessionStorage.getItem("tipo") || "1");
+
+		const rodape = document.getElementById("rodapeUsuario");
+
+		if (rodape) {
+			rodape.textContent =
+				`ID: ${usuarioId} | login: ${loginUser} | Perfil: ${perfilUser} | Tipo: ${tipoUser}`;
+		}
+
+		// Mantém a regra já existente:
+		// somente admin (tipo = 0) vê Cadastro de Usuário e Log do Sistema.
+		if (tipoUser !== 0) {
+			const btnUser = document.getElementById("btnMenuUsuario");
+			const btnLog = document.getElementById("btnMenuLog");
+
+			if (btnUser) btnUser.style.display = "none";
+			if (btnLog) btnLog.style.display = "none";
+		}
+
+		// Um submenu principal aberto por vez
+		function toggleGrupo(idGrupo) {
+			const alvo = document.getElementById(idGrupo);
+			if (!alvo) return;
+
+			const vaiAbrir = !alvo.classList.contains("aberto");
+
+			document.querySelectorAll(".grupo.aberto").forEach(grupo => {
+				grupo.classList.remove("aberto");
+			});
+
+			document.querySelectorAll(".submenu-interno.aberto").forEach(sub => {
+				sub.classList.remove("aberto");
+			});
+
+			if (vaiAbrir) {
+				alvo.classList.add("aberto");
+			}
+		}
+
+		function toggleSubmenuRelatorios() {
+			const submenu = document.getElementById("submenuRelatorios");
+			if (!submenu) return;
+
+			submenu.classList.toggle("aberto");
+		}
+
+		// 🚀 NAVEGAÇÃO - ROTAS PRESERVADAS
+		function irUsuario() {
+			window.location.href = "/menu/crudUsuario.html";
+		}
+
+		function irVendas() {
+			window.location.href = "/vendas/vendas.html?modo=produto";
+		}
+
+		function irCategoria() {
+			window.location.href = "/vendas/vendas.html?modo=categoria";
+		}
+
+		function irLogSistema() {
+			window.location.href = "/login/log.html";
+		}
+
+		function irProdutos() {
+			window.location.href = "/produto/crudProduto.html";
+		}
+
+		function irEntradas() {
+			window.location.href = "/entradas/entradaProduto.html";
+		}
+
+		function irClientes() {
+			window.location.href = "/clientes/crudCliente.html";
+		}
+
+		function irfornecedores() {
+			window.location.href = "/fornecedores/crudFornecedor.html";
+		}
+
+		function irOrigemSistema() {
+			window.location.href = "/origemSistema/crudOrigemSistema.html";
+		}
+
+		function irImagens() {
+			window.location.href = "/menu/upload-imagens.html";
+		}
+
+		function irContasReceber() {
+			window.location.href = "/vendas/financeiro/contasReceber.html";
+		}
+
+		function irContasPagar() {
+			window.location.href = "/entradas/contasPagar/contasPagar.html";
+		}
+
+		function irEscrituracao() {
+			window.location.href = "/relatorios/escrituracao.html";
+		}
+		function irLixeira() {
+		    window.location.href = "/lixeira/lixeira.html";
+		}
+
+		function sair() {
+			localStorage.removeItem("token");
+			sessionStorage.clear();
+			window.location.href = "/login/login.html";
+		}
+	</script>
+
+	<!-- Mantém as funções gerencialProdutos(), gerencialEntradas() e gerencialSaidas() já existentes -->
+	<script src="/menu/menu.js"></script>
+
+</body>
+
+</html>

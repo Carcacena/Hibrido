@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lixeira Geral - Sistema Magia</title>
+
+	<style>
+	     * {
+	         box-sizing: border-box;
+	     }
+
+	     body {
+	         margin: 0;
+	         min-height: 100vh;
+	         font-family: Arial, sans-serif;
+	         color: #ffffff;
+	         background: linear-gradient(135deg, #17202a, #273746, #1f3a2f);
+	         padding: 30px;
+	     }
+
+	     .container {
+	         max-width: 1150px;
+	         margin: auto;
+	     }
+
+	     .topo {
+	         display: flex;
+	         justify-content: space-between;
+	         align-items: center;
+	         margin-bottom: 20px;
+	         gap: 12px;
+	     }
+
+	     .topo h2 {
+	         margin: 0;
+	         color: #ff9800;
+	     }
+
+	     button {
+	         border: none;
+	         border-radius: 6px;
+	         padding: 8px 14px;
+	         font-weight: bold;
+	         cursor: pointer;
+	         transition: opacity 0.2s;
+	     }
+
+	     button:hover {
+	         opacity: 0.9;
+	     }
+
+	     .btn-voltar {
+	         background: #455a64;
+	         color: white;
+	         padding: 9px 14px;
+	         white-space: nowrap;
+	     }
+
+	     /* Barra de Filtro entre Datas */
+	     .barra-filtro {
+	         background: rgba(0, 0, 0, 0.35);
+	         border: 1px solid rgba(255, 255, 255, 0.08);
+	         padding: 14px 18px;
+	         border-radius: 8px;
+	         margin-bottom: 20px;
+	         display: flex;
+	         gap: 15px;
+	         align-items: flex-end;
+	         flex-wrap: wrap;
+	     }
+
+	     .barra-filtro label {
+	         display: block;
+	         font-size: 0.8rem;
+	         color: #ffb74d;
+	         margin-bottom: 4px;
+	         font-weight: bold;
+	     }
+
+	     .barra-filtro input[type="date"] {
+	         padding: 8px 10px;
+	         border-radius: 5px;
+	         border: 1px solid #546e7a;
+	         background: #1c2833;
+	         color: #ffffff;
+	         min-width: 150px;
+	     }
+
+	     .btn-filtrar {
+	         background: #ff9800;
+	         color: #17202a;
+	     }
+
+	     .btn-limpar {
+	         background: #546e7a;
+	         color: #ffffff;
+	     }
+
+	     /* Estilo Pasta/Categoria */
+	     details.raiz-pasta {
+	         background: rgba(18, 25, 33, 0.85);
+	         border: 1px solid rgba(255, 255, 255, 0.1);
+	         border-left: 5px solid #ff9800;
+	         border-radius: 8px;
+	         margin-bottom: 14px;
+	         overflow: hidden;
+	         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	     }
+
+	     summary.raiz-cabecalho {
+	         padding: 15px 18px;
+	         font-size: 0.95rem;
+	         font-weight: bold;
+	         letter-spacing: 0.5px;
+	         color: #f5f6fa;
+	         cursor: pointer;
+	         list-style: none;
+	         display: flex;
+	         justify-content: space-between;
+	         align-items: center;
+	         user-select: none;
+	         text-transform: uppercase;
+	         gap: 10px;
+	     }
+
+	     summary.raiz-cabecalho::-webkit-details-marker {
+	         display: none;
+	     }
+
+	     summary.raiz-cabecalho:hover {
+	         background: rgba(255, 255, 255, 0.05);
+	     }
+
+	     .contador-itens {
+	         color: #4fc3f7;
+	         font-size: 0.85rem;
+	         font-weight: bold;
+	         text-transform: none;
+	         white-space: nowrap;
+	     }
+
+	     /* Sub-raiz com Fundo Branco Zebrado */
+	     .sub-raiz-lista {
+	         background: #ffffff;
+	         color: #1e293b;
+	         padding: 0;
+	         border-top: 2px solid #ff9800;
+	     }
+
+	     .item-lixeira {
+	         display: flex;
+	         justify-content: space-between;
+	         align-items: center;
+	         padding: 13px 20px;
+	         border-bottom: 1px solid #e2e8f0;
+	         gap: 15px;
+	         background: #ffffff;
+	     }
+
+	     .item-lixeira:nth-child(even) {
+	         background: #f1f5f9; /* Zebrado suave */
+	     }
+
+	     .item-lixeira:hover {
+	         background: #e0f2fe; /* Destaque sutil ao passar o mouse */
+	     }
+
+	     .item-lixeira:last-child {
+	         border-bottom: none;
+	     }
+
+	     .item-titulo {
+	         color: #0284c7;
+	         font-weight: bold;
+	         font-size: 0.96rem;
+	         margin-bottom: 4px;
+	     }
+
+	     .item-titulo::before {
+	         content: "• ";
+	         color: #f59e0b;
+	         font-weight: bold;
+	     }
+
+	     .item-detalhes {
+	         font-size: 0.85rem;
+	         color: #475569;
+	         line-height: 1.4;
+	     }
+
+	     .item-valor {
+	         color: #15803d;
+	         font-weight: bold;
+	     }
+
+	     .item-data {
+	         color: #b45309;
+	         font-weight: 500;
+	     }
+
+	     .item-acoes {
+	         display: flex;
+	         gap: 8px;
+	         flex-shrink: 0;
+	     }
+
+	     .btn-restaurar {
+	         background: #2e7d32;
+	         color: white;
+	     }
+
+	     .btn-excluir {
+	         background: #c62828;
+	         color: white;
+	     }
+
+	     .vazio-categoria {
+	         color: #64748b;
+	         background: #f8fafc;
+	         font-size: 0.88rem;
+	         font-style: italic;
+	         padding: 14px 20px;
+	     }
+
+	     /* 📱 Responsividade Completa para Celular */
+	     @media (max-width: 768px) {
+	         body {
+	             padding: 12px !important;
+	             overflow-x: hidden;
+	         }
+
+	         .container {
+	             width: 100% !important;
+	             max-width: 100% !important;
+	         }
+
+	         .topo h2 {
+	             font-size: 1.25rem;
+	         }
+
+	         .barra-filtro {
+	             flex-direction: column;
+	             align-items: stretch;
+	             padding: 12px;
+	             gap: 10px;
+	         }
+
+	         .barra-filtro > div,
+	         .barra-filtro input[type="date"],
+	         .barra-filtro button {
+	             width: 100% !important;
+	         }
+
+	         summary.raiz-cabecalho {
+	             padding: 13px 14px;
+	             font-size: 0.85rem;
+	         }
+
+	         .item-lixeira {
+	             flex-direction: column;
+	             align-items: flex-start;
+	             padding: 12px 14px;
+	             gap: 10px;
+	         }
+
+	         .item-acoes {
+	             width: 100%;
+	             display: grid;
+	             grid-template-columns: 1fr 1fr;
+	             gap: 8px;
+	         }
+
+	         .item-acoes button {
+	             width: 100%;
+	             padding: 10px;
+	             text-align: center;
+	         }
+	     }
+	 </style>
+	
+	
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topo">
+        <div>
+            <h2>🗑 Lixeira Geral</h2>
+            <small>Registros removidos organizados por módulo do sistema</small>
+        </div>
+
+        <button class="btn-voltar" onclick="voltarMenu()">
+            ← Voltar
+        </button>
+    </div>
+
+    <div class="barra-filtro">
+        <div>
+            <label for="filtroInicio">Excluído de:</label>
+            <input type="date" id="filtroInicio">
+        </div>
+        <div>
+            <label for="filtroFim">Até:</label>
+            <input type="date" id="filtroFim">
+        </div>
+        <button class="btn-filtrar" onclick="carregarLixeira()">🔍 Filtrar</button>
+        <button class="btn-limpar" onclick="limparFiltro()">Limpar</button>
+    </div>
+
+    <div id="arvoreLixeira"></div>
+
+</div>
+
+<script src="/componentes-js/utils.js"></script>
+<script src="/lixeira/lixeira.js"></script>
+
+</body>
+</html>
