@@ -482,5 +482,23 @@ document.addEventListener("DOMContentLoaded", function () {
         document.removeEventListener("mouseup", onMouseUp);
     }
 });
+window.alternarFinanceiro = function() {
+    const modal = document.getElementById('modalFecharPedido');
+    const btn = document.getElementById('btnMinMaxFinanceiro');
+    const corpo = modal ? modal.querySelector('.modal-body') : null;
 
+    if (!corpo || !btn) return;
+
+    const estaMinimizado = corpo.style.display === 'none';
+
+    if (estaMinimizado) {
+        corpo.style.display = 'block';
+        btn.textContent = '➖';
+        btn.title = 'Minimizar';
+    } else {
+        corpo.style.display = 'none';
+        btn.textContent = '➕';
+        btn.title = 'Maximizar';
+    }
+};
 

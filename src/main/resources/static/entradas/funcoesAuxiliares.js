@@ -67,15 +67,19 @@ function adicionarItem() {
 // 🎛️ CONTROLE DOS IMPOSTOS E TELA FLUTUANTE
 // ----------------------------------------------------
 function abrirModalImpostos() {
+    // 🛡️ Trava: bloqueia se não houver itens na nota fiscal
+    if (typeof itensNota === 'undefined' || !Array.isArray(itensNota) || itensNota.length === 0) {
+        alert("⚠️ Selecione itens da nota fiscal!");
+        const selectProduto = document.getElementById('selectProduto');
+        if (selectProduto) selectProduto.focus();
+        return;
+    }
 
     const modal = document.getElementById("modalImpostos");
-
     if (modal) modal.style.display = "block";
 
     atualizarTotalProdutosDoModal();
-   
-   }
- 
+}
 // Corrigido o nome para manter consistência com as chamadas nativas do seu menu
 function fecharModalImpostos() {
     const modal = document.getElementById("modalImpostos");

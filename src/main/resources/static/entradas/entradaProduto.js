@@ -530,29 +530,39 @@ function adicionarItem() {
         total: Number((qtd * precoCustoItem).toFixed(2))
     };
 
-    // Inicializa a lista global caso ela não tenha sido instanciada
-    if (typeof itensNota === 'undefined') window.itensNota = [];
-    itensNota.push(novoItem);
-    console.log("📦 Item adicionado ao grid provisório:", novoItem);
+	 // Inicializa a lista global caso ela não tenha sido instanciada
+	    if (typeof itensNota === 'undefined') window.itensNota = [];
+	    itensNota.push(novoItem);
+	    console.log("📦 Item adicionado ao grid provisório:", novoItem);
 
-	  // Renderiza a nova linha na tabela do HTML e reseta os inputs locais de itens
-	    if (typeof atualizarGrid === 'function') {
-	        atualizarGrid();
+	    // 💰 Atualiza o TOTAL DA NF ATUAL na hora do clique em + Add
+	    if (typeof atualizarTotalProdutosDoModal === 'function') {
+	        atualizarTotalProdutosDoModal();
 	    } else {
-			// Fallback nativo formatado para valores altos
-			      const tbody = document.getElementById('tabelaItens')?.getElementsByTagName('tbody')[0];
-			      if (tbody) {
-			          const fmtMoeda = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-			          const novaLinha = tbody.insertRow();
-			          novaLinha.innerHTML = `
-			              <td style="text-align: left; padding: 6px 8px;">${novoItem.nome}</td>
-			              <td style="text-align: center; padding: 6px 8px;">${novoItem.quantidade.toLocaleString('pt-BR')}</td>
-			              <td style="text-align: right; padding: 6px 8px;">${fmtMoeda(novoItem.precoCusto)}</td>
-			              <td style="text-align: right; padding: 6px 8px;">${fmtMoeda(novoItem.total)}</td>
-			          `;
-			      }
-			  }
-	    // 👁️ Exibe o painel da tabela de itens fora do else (funciona com ou sem atualizarGrid)
+	        const somaTotal = itensNota.reduce((acc, item) => acc + item.total, 0);
+	        const elTotal = document.getElementById('txtTotalNotaGeral');
+	        if (elTotal) {
+	            elTotal.textContent = somaTotal.toLocaleString('pt-BR', {
+	                minimumFractionDigits: 2,
+	                maximumFractionDigits: 2
+	            });
+	        }
+	    }
+
+	    // 📋 Desenha a linha na tabela de itens com o alinhamento correto
+	    const tbody = document.getElementById('tabelaItens')?.getElementsByTagName('tbody')[0];
+	    if (tbody) {
+	        const fmtMoeda = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+	        const novaLinha = tbody.insertRow();
+	        novaLinha.innerHTML = `
+	            <td style="text-align: left; padding: 6px 8px;">${novoItem.nome}</td>
+	            <td style="text-align: center; padding: 6px 8px;">${novoItem.quantidade.toLocaleString('pt-BR')}</td>
+	            <td style="text-align: right; padding: 6px 8px;">${fmtMoeda(novoItem.precoCusto)}</td>
+	            <td style="text-align: right; padding: 6px 8px;">${fmtMoeda(novoItem.total)}</td>
+	        `;
+	    }
+
+	    // 👁️ Torna o painel da tabela visível na tela
 	    const painelItens = document.getElementById('painelItensNota');
 	    if (painelItens) {
 	        painelItens.style.display = 'block';
@@ -561,7 +571,7 @@ function adicionarItem() {
 	    // Limpa apenas os inputs do produto que acabou de entrar, deixando o cursor pronto para o próximo bipe
 	    if (document.getElementById('precoCusto')) document.getElementById('precoCusto').value = "";
 	    if (elPrecoVenda) elPrecoVenda.value = "";
-	    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "0";
+	    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "";
 	    if (selectProduto) {
 	        selectProduto.value = "";
 	        selectProduto.focus();
@@ -595,7 +605,7 @@ function limparTelaEntradaCompleta() {
         document.getElementById("fornecedorId").value = "";
         document.getElementById('dataRecebimento').valueAsDate = new Date();
         document.getElementById("selectProduto").innerHTML = '<option value="">Selecione o Fornecedor primeiro...</option>';
-        document.getElementById("qtdEntrada").value = "1";
+        document.getElementById("qtdEntrada").value = "0";
         document.getElementById("precoCusto").value = "";
 
         // Limpa os campos ocultos do quadro de impostos
