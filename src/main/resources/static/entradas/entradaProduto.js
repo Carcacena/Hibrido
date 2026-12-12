@@ -493,7 +493,7 @@ function adicionarItem() {
     // 🏷️ Captura o valor digitado no novo campo do HTML
     const elPrecoVenda = document.getElementById('precoVendaItem');
     const precoVendaItem = elPrecoVenda ? limparNumero(elPrecoVenda.value) : 0;
-
+	
     // ==========================================
     // 🛡️ TRAVAS DE SEGURANÇA E VALIDAÇÃO (IH)
     // ==========================================
@@ -535,37 +535,40 @@ function adicionarItem() {
     itensNota.push(novoItem);
     console.log("📦 Item adicionado ao grid provisório:", novoItem);
 
-    // Renderiza a nova linha na tabela do HTML e reseta os inputs locais de itens
-    if (typeof atualizarGrid === 'function') {
-        atualizarGrid();
-    } else {
-        // Fallback nativo formatado para valores altos
-        const tbody = document.getElementById('tabelaItens')?.getElementsByTagName('tbody')[0];
-        if (tbody) {
-            const fmtMoeda = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-            const novaLinha = tbody.insertRow();
-            novaLinha.innerHTML = `
-                <td>${novoItem.nome}</td>
-                <td style="text-align: right;">${novoItem.quantidade.toLocaleString('pt-BR')}</td>
-                <td style="text-align: right;">${fmtMoeda(novoItem.precoCusto)}</td>
-                <td style="text-align: right;">${fmtMoeda(novoItem.total)}</td>
-            `;
-        }
-    }
+	  // Renderiza a nova linha na tabela do HTML e reseta os inputs locais de itens
+	    if (typeof atualizarGrid === 'function') {
+	        atualizarGrid();
+	    } else {
+	        // Fallback nativo formatado para valores altos
+	        const tbody = document.getElementById('tabelaItens')?.getElementsByTagName('tbody')[0];
+	        if (tbody) {
+	            const fmtMoeda = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+	            const novaLinha = tbody.insertRow();
+	            novaLinha.innerHTML = `
+	                <td>${novoItem.nome}</td>
+	                <td style="text-align: right;">${novoItem.quantidade.toLocaleString('pt-BR')}</td>
+	                <td style="text-align: right;">${fmtMoeda(novoItem.precoCusto)}</td>
+	                <td style="text-align: right;">${fmtMoeda(novoItem.total)}</td>
+	            `;
+	        }
+	    }
 
-    // Limpa apenas os inputs do produto que acabou de entrar, deixando o cursor pronto para o próximo bipe
-    if (document.getElementById('precoCusto')) document.getElementById('precoCusto').value = "";
-    if (elPrecoVenda) elPrecoVenda.value = "";
-    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "1";
-    if (selectProduto) {
-        selectProduto.value = "";
-        selectProduto.focus();
-    }
-}
+	    // 👁️ Exibe o painel da tabela de itens fora do else (funciona com ou sem atualizarGrid)
+	    const painelItens = document.getElementById('painelItensNota');
+	    if (painelItens) {
+	        painelItens.style.display = 'block';
+	    }
 
-
-
-
+	    // Limpa apenas os inputs do produto que acabou de entrar, deixando o cursor pronto para o próximo bipe
+	    if (document.getElementById('precoCusto')) document.getElementById('precoCusto').value = "";
+	    if (elPrecoVenda) elPrecoVenda.value = "";
+	    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "1";
+	    if (selectProduto) {
+	        selectProduto.value = "";
+	        selectProduto.focus();
+	    }
+	}
+ 
 // CONTROLE DO MENU: Abre ou fecha ao clicar
 function alternarMenuSuspenso() {
     const menu = document.getElementById("menuSuspensoAcoes");

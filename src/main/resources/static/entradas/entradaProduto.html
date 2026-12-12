@@ -23,181 +23,157 @@
 		}
 
 		h2 {
-			border-bottom: 2px solid #e67e22;
-			padding-bottom: 10px;
-			color: #4af37a;
-			margin-top: 0;
-		}
+					border-bottom: 2px solid #ecf0f1;
+					padding-bottom: 10px;
+					color: #4af37a;
+					margin-top: 0;
+				}
 
-		.row {
-			display: flex;
-			gap: 15px;
-			margin-bottom: 15px;
-		}
+				label {
+					font-weight: bold;
+					margin-bottom: 5px;
+					color: #ecf0f1; /* Branco suave sobre o fundo verde escuro */
+					font-size: 14px;
+				}
 
-		.col {
-			flex: 1;
-			display: flex;
-			flex-direction: column;
-		}
+				.btn-salvar {
+					background: #ecf0f1;
+					color: #000000;
+					padding: 12px;
+					border: none;
+					border-radius: 4px;
+					cursor: pointer;
+					font-weight: bold;
+					margin-top: 15px;
+					width: 100%;
+					font-size: 16px;
+				}
 
-		label {
-			font-weight: bold;
-			margin-bottom: 5px;
-			color: #e67e22;
-			font-size: 14px;
-		}
+				.btn-salvar:hover {
+					background: #d0d7de;
+				}
 
-		input,
-		select {
-			padding: 8px;
-			border-radius: 4px;
-			border: none;
-			font-size: 14px;
-			color: #333;
-			background: #fff;
-		}
+				th {
+					background: #ecf0f1;
+					color: #000000;
+				}
 
-		.btn-salvar {
-			background: #e67e22;
-			color: white;
-			padding: 12px;
-			border: none;
-			border-radius: 4px;
-			cursor: pointer;
-			font-weight: bold;
-			margin-top: 15px;
-			width: 100%;
-			font-size: 16px;
-		}
+				.painel-itens-nota {
+					max-height: 220px;
+					overflow-y: auto;
+					overflow-x: auto;
+					margin-top: 15px;
+					border: 1px solid #bdc3c7;
+					border-radius: 4px;
+				}
 
-		.btn-salvar:hover {
-			background: #d35400;
-		}
+				.botao-flutuante-nota {
+					position: fixed;
+					bottom: 20px;
+					right: 20px;
+					background: #ecf0f1;
+					color: #000000;
+					padding: 14px 18px;
+					border-radius: 12px;
+					font-weight: bold;
+					cursor: pointer;
+					box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+					z-index: 9999;
+					border: 2px solid #bdc3c7;
+					transition: 0.3s;
+				}
 
-		table {
-			width: 100%;
-			border-collapse: collapse;
-			margin-top: 15px;
-			background: #25422e;
-		}
+				.botao-flutuante-nota:hover {
+					transform: scale(1.05);
+					background: #ffffff;
+				}
 
-		th,
-		td {
-			padding: 10px;
-			border: 1px solid #1e3525;
-			text-align: left;
-		}
+				.menu-flutuante-nota {
+					position: fixed;
+					bottom: 75px;
+					right: 20px;
+					width: 280px;
+					background: #1c2b22;
+					border: 2px solid #ecf0f1;
+					border-radius: 14px;
+					padding: 12px;
+					box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+					z-index: 9999;
+					display: none;
+				}
 
-		th {
-			background: #e67e22;
-			color: white;
-		}
+				.menu-header-nota {
+					text-align: center;
+					color: #ecf0f1;
+					font-weight: bold;
+					margin-bottom: 10px;
+					border-bottom: 1px dashed #ecf0f1;
+					padding-bottom: 8px;
+					font-size: 15px;
+				}
 
-		.painel-itens-nota {
-			max-height: 220px;
-			overflow-y: auto;
-			overflow-x: auto;
-			/* Garante que a tabela não quebre para os lados se tiver muitas colunas */
-			margin-top: 15px;
-			border: 1px solid #e67e22;
-			border-radius: 4px;
-		}
+				.btn-menu-nota {
+					width: 100%;
+					margin: 8px 0;
+					padding: 12px;
+					border: none;
+					border-radius: 8px;
+					color: #000000; /* Fonte preta nos botões do menu flutuante */
+					font-size: 15px;
+					font-weight: bold;
+					cursor: pointer;
+					transition: 0.3s;
+				}
 
-		.botao-flutuante-nota {
-			position: fixed;
-			bottom: 20px;
-			right: 20px;
-			background: #e67e22;
-			color: white;
-			padding: 14px 18px;
-			border-radius: 12px;
-			font-weight: bold;
-			cursor: pointer;
-			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-			z-index: 9999;
-			border: 2px solid #ffb347;
-			transition: 0.3s;
-		}
+				/* Classes de cores suaves com fonte preta */
+				.btn-verde {
+					background: #66bb6a;
+				}
 
-		.botao-flutuante-nota:hover {
-			transform: scale(1.05);
-			background: #ff9800;
-		}
+				.btn-vermelho {
+					background: #e57373;
+				}
 
-		.menu-flutuante-nota {
-			position: fixed;
-			bottom: 75px;
-			right: 20px;
-			width: 280px;
-			background: #1c2b22;
-			border: 2px solid #f39c12;
-			border-radius: 14px;
-			padding: 12px;
-			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-			z-index: 9999;
-			display: none;
-		}
+				.btn-azul {
+					background: #64b5f6;
+				}
 
-		.menu-header-nota {
-			text-align: center;
-			color: #f39c12;
-			font-weight: bold;
-			margin-bottom: 10px;
-			border-bottom: 1px dashed #f39c12;
-			padding-bottom: 8px;
-			font-size: 15px;
-		}
+				.btn-cinza {
+					background: #b0bec5;
+				}
 
-		.btn-menu-nota {
-			width: 100%;
-			margin: 8px 0;
-			padding: 12px;
-			border: none;
-			border-radius: 8px;
-			color: white;
-			font-size: 15px;
-			font-weight: bold;
-			cursor: pointer;
-			transition: 0.3s;
-		}
+				.btn-roxo {
+					background: #ba68c8;
+				}
 
-		.btn-menu-nota:hover {
-			transform: scale(1.02);
-		}
+				.btn-marrom {
+					background: #a1887f;
+				}
 
-		/* Classes de cores mantidas conforme seu envio */
-		.btn-verde {
-			background: #2ecc71;
-		}
+				.btn-gelo {
+					background: #ecf0f1;
+				}
+				
+				/* Linha compacta estilo terminal (Rótulo ao lado do campo no PC) */
+				.linha-compacta {
+				    display: flex;
+				    align-items: center;
+				    gap: 15px;
+				    margin-bottom: 12px;
+				    flex-wrap: wrap;
+				}
 
-		.btn-vermelho {
-			background: #e74c3c;
-		}
+				.campo-inline {
+				    display: flex;
+				    align-items: center;
+				    gap: 6px;
+				}
 
-		.btn-azul {
-			background: #3b5998;
-		}
-
-		.btn-cinza {
-			background: #7f8c8d;
-		}
-
-		.btn-roxo {
-			background: #9b59b6;
-		}
-
-		.btn-marrom {
-			background: #795548;
-		}
-
-		.btn-verde {
-			background: #2ecc71;
-		}
-
-		.btn-gelo {
-			background: #ecf0f1;
-		}
+				.campo-inline label {
+				    margin-bottom: 0;
+				    white-space: nowrap;
+				}
+			
 		/* ==========================================================
 			   📱 RESPONSIVIDADE - CELULAR VERTICAL
 			   ========================================================== */
@@ -226,17 +202,13 @@
 				}
 
 				/* Campos ficam um embaixo do outro */
-				.row {
-					flex-direction: column;
-					width: 100%;
-					gap: 10px;
-				}
+				
 
 				.col {
-					width: 100%;
-					min-width: 0 !important;
-					box-sizing: border-box;
-				}
+							flex: 1;
+							display: flex;
+							flex-direction: column;
+						}
 
 				input,
 				select,
@@ -311,103 +283,99 @@
 			}	
 	</style>
 </head> <!-- Fechamento correto da tag head -->
-
-<body> <!-- Abertura correta do corpo da página -->
+<body>
 
 	<div class="container">
 		<h2>📦 Registrar Entrada de Mercadoria (Manual)</h2>
 
-		<!-- Dados Gerais da Nota -->
-		<div class="row">
-			<div class="col">
-				<label>Número da Nota Fiscal</label>
-				<input type="text" id="numeroNota" placeholder="Ex: 019995">
+		<!-- Dados Gerais da Nota (Linha estilo terminal) -->
+		<div class="linha-compacta">
+			<div class="campo-inline">
+				<label>Número Nota Fiscal:</label>
+				<input type="text" id="numeroNota" placeholder="Ex: 019995" style="width: 110px;">
 			</div>
-			<div class="col">
-				<label>Série</label>
-				<input type="text" id="serie" placeholder="Ex: 001">
+			<div class="campo-inline">
+				<label>Série:</label>
+				<input type="text" id="serie" placeholder="Ex: 001" style="width: 65px;">
 			</div>
-			<div class="col">
-				<label>Chave de Acesso (44 dígitos)</label>
-				<input type="text" id="chaveAcesso" maxlength="44" placeholder="Digite os 44 números do DANFE">
+			<div class="campo-inline" style="flex: 1;">
+				<label>Chave:</label>
+				<input type="text" id="chaveAcesso" maxlength="44" placeholder="44 números do DANFE" style="width: 100%;">
 			</div>
 		</div>
 
-		<div class="row">
-			<div class="col">
-				<label>Fornecedor</label>
-				<select id="fornecedorId" onchange="carregarProdutosPorFornecedor()">
-					<option value="">Carregando fornecedores...</option>
-				</select>
-			</div>
-			<div class="col">
-				<label>Data de Recebimento</label>
-				<input type="date" id="dataRecebimento">
-			</div>
+		<div class="linha-compacta">
+					<div class="campo-inline">
+						<label>Fornecedor:</label>
+						<select id="fornecedorId" onchange="carregarProdutosPorFornecedor()" style="width: 340px; max-width: 100%;">
+							<option value="">Carregando fornecedores...</option>
+						</select>
+					</div>
+					<div class="campo-inline">
+						<label>Recebimento:</label>
+						<input type="date" id="dataRecebimento">
+					</div>
+				</div>
 		</div>
 
 		<h2>🛒 Itens da Nota</h2>
 
-		<!-- Seção de Adição de Itens -->
-		<!-- Seção de Adição de Itens -->
-		<div class="row" style="background: #25422e; padding: 10px; border-radius: 4px;">
-			<div class="col" style="flex: 2; min-width: 0;">
-				<label>Produto</label>
-				<select id="selectProduto" style="width: 100%; max-width: 100%; box-sizing: border-box;">
+		<!-- Seção de Adição de Itens (Produto largo + campos numéricos alinhados) -->
+		<div class="linha-compacta" style="background: #25422e; padding: 10px; border-radius: 4px;">
+			<div class="campo-inline" style="flex: 3; min-width: 220px;">
+				<label>Produto:</label>
+				<select id="selectProduto" style="width: 100%;">
 					<option value="">Selecione o Fornecedor primeiro...</option>
 				</select>
 			</div>
-			<div class="col">
-				<label>Qtd. Entrada</label>
-				<input type="number" id="qtdEntrada" value="1" min="1">
+			<div class="campo-inline">
+				<label>Qtd:</label>
+				<input type="number" id="qtdEntrada" value="1" min="1" style="width: 65px;">
 			</div>
-			<div class="col">
-				<label>Preço Custo (R$)</label>
-				<input type="number" id="precoCusto" step="0.01" placeholder="0.00">
+			<div class="campo-inline">
+				<label>Custo (R$):</label>
+				<input type="number" id="precoCusto" step="0.01" placeholder="0.00" style="width: 95px;">
 			</div>
-			
-			<div class="col">
-							<label style="color: #4af37a;">Preço Venda (R$)</label>
-							<input type="number" id="precoVendaItem" step="0.01" placeholder="0.00">
-						</div>
-			<div class="col" style="display: flex; justify-content: flex-end; align-items: flex-end;">
+			<div class="campo-inline">
+				<label style="color: #4af37a;">Venda (R$):</label>
+				<input type="number" id="precoVendaItem" step="0.01" placeholder="0.00" style="width: 95px;">
+			</div>
+			<div class="campo-inline">
 				<button type="button" onclick="adicionarItem()"
-					style="background: #4af37a; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer; color: #1e3525;">
+					style="background: #4af37a; border: none; padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; color: #000000; white-space: nowrap;">
 					+ Add
 				</button>
 			</div>
 		</div>
 
 		<!-- Tabela de Itens Adicionados -->
-		<div class="painel-itens-nota">
-			<table id="tabelaItens">
-				<thead>
-					<tr>
-						<th>Produto</th>
-						<th>Qtd</th>
-						<th>Preço Custo Unit.</th>
-						<th>Total</th>
-					</tr>
-				</thead>
-				<tbody>
-				</tbody>
-			</table>
-		</div>
+		<!-- Tabela de Itens Adicionados (Oculta até clicar em + Add) -->
+				<div id="painelItensNota" class="painel-itens-nota" style="display: none;">
+					<table id="tabelaItens">
+						<thead>
+							<tr>
+								<th>Produto</th>
+								<th>Qtd</th>
+								<th>Preço Custo Unit.</th>
+								<th>Total</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
 
-		<!-- Botão Adicional de Custos -->
+		<!-- Botão Adicional de Custos (Padrão gelo com fonte preta) -->
 		<button type="button" class="btn-salvar" id="btnImpostos" onclick="abrirModalImpostos()"
-			style="background: #7f8c8d; cursor: pointer; margin-top: 10px;">
+			style="background: #ecf0f1; color: #000000; cursor: pointer; margin-top: 10px;">
 			Impostos + Frete
 		</button>
-	</div> <!-- Fim da div class="container" (Apenas 1 fechamento necessário aqui) -->
-
-	<!-- 🟩 MODELAGEM HORIZONTAL E FLUTUANTE DAS AÇÕES (Removida de dentro do container para corrigir posicionamento) -->
+	</div>
 
 	<!-- BOTÃO FLUTUANTE -->
 	<div id="botaoMenuNota" class="botao-flutuante-nota" onclick="toggleMenuNota()">
 		⚙ AÇÕES
 	</div>
-
 
 
 	<!-- ========================================== -->
@@ -502,17 +470,15 @@
 			               ">
 				</div>
 
-
 				<button type="button" onclick="filtrarNotasDevolucao()" style="
-			                padding:8px 14px;
-			                background:#e67e22;
-			                color:white;
-			                border:none;
-			                border-radius:4px;
-			                cursor:pointer;
-			                font-weight:bold;
-			            ">
-
+							                padding:8px 14px;
+							                background:#ecf0f1;
+							                color:#000000;
+							                border:none;
+							                border-radius:4px;
+							                cursor:pointer;
+							                font-weight:bold;
+							            ">
 					🔎 Buscar
 
 				</button>
@@ -534,8 +500,8 @@
 				<h4 style="margin-bottom: 8px; color: #1e293b;">Produtos desta Nota:</h4>
 				<table class="table" style="width:100%; border-collapse:collapse; table-layout: fixed;">
 					<thead>
-						<tr style="background:#e67e22; color:#ffffff; text-align:left;">
-							<th style="padding:10px 8px; width: 40px; text-align: center;">
+						<tr style="background:#ecf0f1; color:#000000; text-align:left;">
+										<th style="padding:10px 8px; width: 40px; text-align: center;">
 								<input type="checkbox" id="checkTodosProdutos" onclick="marcarTodosProdutos(this)">
 							</th>
 							<th style="padding:10px 8px; width: auto;">Produto</th>
@@ -568,12 +534,15 @@
 	<div id="modalImpostos" class="modal-flutuante"
 		style="display: none; position: fixed; top: 15%; left: 35%; width: 340px;
 		
-		 max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid #e67e22; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+		 max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 		<div id="modalImpostosHeader"
 			style="padding: 15px 20px 5px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e;">
-			<h2 style="margin:0; font-size: 18px; color: #e67e22;">🧾 Impostos e Encargos (Arraste-me)</h2>
-		</div>
+		
+			
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;">🧾 Impostos e Encargos (Arraste-me)</h2>
+		
+			</div>
 
 		<div style="padding: 20px;">
 			<div class="col" style="margin-bottom:10px;">
@@ -731,24 +700,17 @@
 		</div>
 	</div>
 	
-	
-	
-	
-	
-	
-	
-	
-	
 
 	<!-- 🌟 2. PAINEL GERENCIAL FLUTUANTE E ARRASTÁVEL -->
 	<div id="modalPainelGerencial" class="modal-flutuante"
-		style="display: none; position: fixed; top: 10%; left: 25%; width: 650px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid #e67e22; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+		style="display: none; position: fixed; top: 10%; left: 25%; width: 650px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 		<!-- Cabeçalho do Painel -->
 		<div id="modalPainelHeader"
 			style="padding: 15px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e; display: flex; justify-content: space-between; align-items: center;">
-			<h2 style="margin:0; font-size: 18px; color: #e67e22;">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>
-			<button type="button" onclick="fecharPainelGerencialFlutuante()"
+
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>
+								<button type="button" onclick="fecharPainelGerencialFlutuante()"
 				style="background: #ff4a4a; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-weight: bold;">X</button>
 		</div>
 
@@ -779,7 +741,7 @@
 				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Selecione a Nota
 					Fiscal no Período:</label>
 				<select id="selectNotaGerencial"
-					style="width: 100%; padding: 10px; border: 2px solid #e67e22; border-radius: 4px; font-weight: bold; color:#333; background:#fff;">
+					style="width: 100%; padding: 10px; border: 2px solid ; border-radius: 4px; font-weight: bold; color:#333; background:#fff;">
 					<option value="">-- Selecione uma Nota Fiscal --</option>
 				</select>
 			</div>
@@ -796,11 +758,11 @@
 					<table style="width: 100%; border-collapse: collapse; font-size: 14px; color: white;">
 						<thead>
 							<tr style="background: #25422e; text-align: left;">
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Produto</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22; text-align: center;">Qtd
+								<th style="padding: 10px; border-bottom: 2px solid ;">Produto</th>
+								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;">Qtd
 								</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Custo Unit.</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Total</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Custo Unit.</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Total</th>
 							</tr>
 						</thead>
 						<tbody id="tbodyItensNota"></tbody>
@@ -823,7 +785,7 @@
 
 	<!-- Rodapé Externo com Totalizador Geral da Tela Atual -->
 	<div
-		style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; border-top: 2px solid #e67e22; padding-top: 15px; max-width: 800px; margin-left: auto; margin-right: auto;">
+		style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; border-top: 2px solid ; padding-top: 15px; max-width: 800px; margin-left: auto; margin-right: auto;">
 		<div id="containerAcaoNotaGeral">
 			<!-- Botões globais de ação injetados via JS -->
 		</div>
@@ -831,16 +793,16 @@
 			TOTAL DA NF ATUAL: R$ <span id="txtTotalNotaGeral">0,00</span>
 		</div>
 	</div>
+	
 
 	<!-- 🌟 O Painel Gerencial corrigido (Fechando nos lugares exatos) -->
 	<div id="modalPainelGerencial" class="modal-flutuante"
-		style="display: none; position: fixed; top: 10%; left: 25%; width: 650px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid #e67e22; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+		style="display: none; position: fixed; top: 10%; left: 25%; width: 650px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 		<!-- Cabeçalho Arrastável -->
 		<div id="modalPainelHeader"
 			style="padding: 15px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e; display: flex; justify-content: space-between; align-items: center;">
-			<h2 style="margin:0; font-size: 18px; color: #e67e22; font-family: Arial, sans-serif;">🛒 Painel Gerencial
-				de Entradas</h2>
+	<h2 style="margin:0; font-size: 18px; color: #ecf0f1;">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>			de Entradas</h2>
 			<button type="button" onclick="fecharPainelGerencialFlutuante()"
 				style="background: #ff4a4a; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-weight: bold;">X</button>
 		</div>
@@ -869,7 +831,7 @@
 				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Selecione a Nota
 					Fiscal no Período:</label>
 				<select id="selectNotaGerencial"
-					style="width: 100%; padding: 10px; border: 2px solid #e67e22; border-radius: 4px; font-weight: bold; color:#333; background:#fff;">
+					style="width: 100%; padding: 10px; border: 2px solid ; border-radius: 4px; font-weight: bold; color:#333; background:#fff;">
 					<option value="">-- Selecione uma Nota Fiscal --</option>
 				</select>
 			</div>
@@ -884,14 +846,14 @@
 					<table style="width: 100%; border-collapse: collapse; font-size: 14px; color: white;">
 						<thead>
 							<tr style="background: #25422e; text-align: left;">
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Produto</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22; text-align: center;">Qtd
+								<th style="padding: 10px; border-bottom: 2px solid ;">Produto</th>
+								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;">Qtd
 								</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Custo Unit.</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Total</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Status</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Ação</th>
-								<th style="padding: 10px; border-bottom: 2px solid #e67e22;">Devolução</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Custo Unit.</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Total</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Status</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Ação</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;">Devolução</th>
 							</tr>
 						</thead>
 						<tbody id="tbodyItensNota"></tbody>
@@ -901,6 +863,7 @@
 		</div> <!-- fecha a div de padding interna -->
 	</div> <!-- 🟩 DIV ENCONTRADA! Agora fecha corretamente o #modalPainelGerencial -->
 
+	
 	<!-- ========================================== -->
 	<!--  FIM DOS ELEMENTOS VISUAIS DA PÁGINA       -->
 	<!-- ========================================== -->
