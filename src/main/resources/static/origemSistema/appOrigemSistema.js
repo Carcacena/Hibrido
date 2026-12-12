@@ -417,11 +417,14 @@ async function acionarExcluir() {
         });
 
         if (response.ok) {
-            alert("🗑️ Fornecedor removido com sucesso!");
+            alert("🗑️ Origemo removido com sucesso!");
             acionarIncluir();
             carregarFornecedores();
         } else {
-            alert("❌ Falha ao excluir.");
+			const mensagemErro = await response.text();
+			   alert(`🚨 ${mensagemErro || "Não pode excluir uma origem principal. Defina outra origem como principal."}`);
+			   return;
+		
         }
     } catch (e) {
         console.error(e);

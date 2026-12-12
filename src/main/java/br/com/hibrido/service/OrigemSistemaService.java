@@ -119,10 +119,24 @@ public class OrigemSistemaService {
 
     @Transactional
     public void deletar(Long id) {
-        if (!repository.existsById(id)) {
-            throw new IllegalArgumentException("Unidade não encontrada com o ID: " + id);
+        OrigemSistema unidade = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Unidade/Origem não encontrada."));
+
+        // 🔒 TRAVA 1: Nunca permite excluir se houver apenas 1 Origem cadastrada no sistema
+        if (repository.count() <= 1) {
+            throw new IllegalArgumentException(
+                    "Operação bloqueada: O sistema precisa manter pelo menos uma Origem cadastrada."
+            );
         }
-        repository.deleteById(id);
+
+        // 🔒 TRAVA 2: Nunca permite excluir a Origem Principal ativa
+        if (Boolean.TRUE.equals(unidade.getOrigemSistema())) {
+            throw new IllegalArgumentException(
+                    "Operação bloqueada: Não é possível excluir a Origem Principal do sistema. Cadastre ou defina outra unidade como Principal antes de excluir esta."
+            );
+        }
+
+        repository.delete(unidade);
     }
 
     private void desmarcarOrigemAnterior(Long idIgnorar) {
