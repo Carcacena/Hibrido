@@ -464,6 +464,38 @@ async function salvarEntrada() {
             if (typeof itensNota !== "undefined") itensNota.length = 0;
             if (typeof atualizarGrid === "function") atualizarGrid();
         }
+		// 🧹 Zera a tela automaticamente para a próxima Nota Fiscal (sem pedir confirmação)
+		        document.getElementById("numeroNota").value = "";
+		        document.getElementById("serie").value = "";
+		        document.getElementById("chaveAcesso").value = "";
+		        document.getElementById("fornecedorId").value = "";
+		        document.getElementById("dataRecebimento").valueAsDate = new Date();
+		        document.getElementById("selectProduto").innerHTML = '<option value="">Selecione o Fornecedor primeiro...</option>';
+		        document.getElementById("qtdEntrada").value = "";
+		        document.getElementById("precoCusto").value = "";
+		        if (document.getElementById("precoVendaItem")) document.getElementById("precoVendaItem").value = "";
+
+		        // Limpa os campos de impostos
+		        const camposImpostos = ["baseCalculoIcms", "valorIcms", "baseCalculoIcmsSt", "valorIcmsSt", "valorTotalProdutos", "valorFrete", "valorSeguro", "valorDesconto", "outrasDespesasAcessorias", "valorIpi", "valorTotalNota"];
+		        camposImpostos.forEach(id => {
+		            const campo = document.getElementById(id);
+		            if (campo) campo.value = "";
+		        });
+
+		        // Zera a lista global, o total e oculta a tabela
+		        window.itensNota = [];
+		        window.dadosNegociacaoEntrada = null;
+		        const tbody = document.getElementById("tabelaItens")?.querySelector("tbody");
+		        if (tbody) tbody.innerHTML = "";
+		        
+		        const painelItens = document.getElementById("painelItensNota");
+		        if (painelItens) painelItens.style.display = "none";
+
+		        const elTotal = document.getElementById("txtTotalNotaGeral");
+		        if (elTotal) elTotal.textContent = "0,00";
+
+		        if (typeof fecharMenuSuspenso === "function") fecharMenuSuspenso();
+		
 
     } catch (erro) {
         console.error("❌ Falha crítica no processamento da entrada:", erro);
