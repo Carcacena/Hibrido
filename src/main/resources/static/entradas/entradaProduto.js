@@ -539,20 +539,19 @@ function adicionarItem() {
 	    if (typeof atualizarGrid === 'function') {
 	        atualizarGrid();
 	    } else {
-	        // Fallback nativo formatado para valores altos
-	        const tbody = document.getElementById('tabelaItens')?.getElementsByTagName('tbody')[0];
-	        if (tbody) {
-	            const fmtMoeda = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-	            const novaLinha = tbody.insertRow();
-	            novaLinha.innerHTML = `
-	                <td>${novoItem.nome}</td>
-	                <td style="text-align: right;">${novoItem.quantidade.toLocaleString('pt-BR')}</td>
-	                <td style="text-align: right;">${fmtMoeda(novoItem.precoCusto)}</td>
-	                <td style="text-align: right;">${fmtMoeda(novoItem.total)}</td>
-	            `;
-	        }
-	    }
-
+			// Fallback nativo formatado para valores altos
+			      const tbody = document.getElementById('tabelaItens')?.getElementsByTagName('tbody')[0];
+			      if (tbody) {
+			          const fmtMoeda = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+			          const novaLinha = tbody.insertRow();
+			          novaLinha.innerHTML = `
+			              <td style="text-align: left; padding: 6px 8px;">${novoItem.nome}</td>
+			              <td style="text-align: center; padding: 6px 8px;">${novoItem.quantidade.toLocaleString('pt-BR')}</td>
+			              <td style="text-align: right; padding: 6px 8px;">${fmtMoeda(novoItem.precoCusto)}</td>
+			              <td style="text-align: right; padding: 6px 8px;">${fmtMoeda(novoItem.total)}</td>
+			          `;
+			      }
+			  }
 	    // 👁️ Exibe o painel da tabela de itens fora do else (funciona com ou sem atualizarGrid)
 	    const painelItens = document.getElementById('painelItensNota');
 	    if (painelItens) {
@@ -562,7 +561,7 @@ function adicionarItem() {
 	    // Limpa apenas os inputs do produto que acabou de entrar, deixando o cursor pronto para o próximo bipe
 	    if (document.getElementById('precoCusto')) document.getElementById('precoCusto').value = "";
 	    if (elPrecoVenda) elPrecoVenda.value = "";
-	    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "1";
+	    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "0";
 	    if (selectProduto) {
 	        selectProduto.value = "";
 	        selectProduto.focus();
@@ -614,6 +613,14 @@ function limparTelaEntradaCompleta() {
         alert("Tela limpa com sucesso!");
     }
 }
+
+function cancelarOperacao() {
+    limparTelaEntradaCompleta();
+    const painelItens = document.getElementById('painelItensNota');
+    if (painelItens) painelItens.style.display = 'none';
+}
+
+
 
 // AÇÃO 2: Dispara a devolução lógica (Muda para Status 2 e retira do estoque)
 async function dispararDevolucaoEntradaPorNumero() {
