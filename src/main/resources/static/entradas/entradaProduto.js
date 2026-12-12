@@ -594,30 +594,41 @@ function adicionarItem() {
 	        `;
 	    }
 
-	    // 👁️ Torna o painel da tabela visível na tela
-	    const painelItens = document.getElementById('painelItensNota');
-	    if (painelItens) {
-	        painelItens.style.display = 'block';
-	    }
+		   const painelItens = document.getElementById('painelItensNota');
+		    if (painelItens) {
+		        painelItens.style.display = 'block';
+		    }
 
-	    // Limpa apenas os inputs do produto que acabou de entrar, deixando o cursor pronto para o próximo bipe
-	    if (document.getElementById('precoCusto')) document.getElementById('precoCusto').value = "";
-	    if (elPrecoVenda) elPrecoVenda.value = "";
-	    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "";
-	    if (selectProduto) {
-	        selectProduto.value = "";
-	        selectProduto.focus();
-	    }
-	}
+		    // 👁️ Exibe o botão Impostos + Frete somente após o item ser validado e inserido na lista
+		    const btnImpostos = document.getElementById('btnImpostos');
+		    if (btnImpostos) {
+		        btnImpostos.style.display = 'inline-block';
+		    }
+
+		    // Limpa apenas os inputs do produto que acabou de entrar, deixando o cursor pronto para o próximo bipe
+		    if (document.getElementById('precoCusto')) document.getElementById('precoCusto').value = "";
+		    if (elPrecoVenda) elPrecoVenda.value = "";
+		    if (document.getElementById('qtdEntrada')) document.getElementById('qtdEntrada').value = "";
+		    if (selectProduto) {
+		        selectProduto.value = "";
+		        selectProduto.focus();
+		    }
+		}
  
+// CONTROLE DO MENU: Abre ou fecha ao clicar
 // CONTROLE DO MENU: Abre ou fecha ao clicar
 function alternarMenuSuspenso() {
     const menu = document.getElementById("menuSuspensoAcoes");
-    menu.style.display = (menu.style.display === "none" || menu.style.display === "") ? "block" : "none";
+    if (menu) {
+        menu.style.display = (menu.style.display === "none" || menu.style.display === "") ? "block" : "none";
+    }
 }
 
 function fecharMenuSuspenso() {
-    document.getElementById("menuSuspensoAcoes").style.display = "none";
+    const menu = document.getElementById("menuSuspensoAcoes");
+    if (menu) {
+        menu.style.display = "none";
+    }
 }
 
 // Fecha se clicar fora dele
