@@ -38,18 +38,21 @@ async function carregarProdutosPDV() {
             headers: { "Authorization": `Bearer ${token}` }
         });
         if (response.ok) {
-            const todosProdutos = await response.json();
-            // 🔒 Filtro de vitrine: exibe apenas produtos com saldo em estoque (> 0)
-            listaProdutosGlobal = todosProdutos.filter(p => Number(p.estoqueAtual || 0) > 0);
-            montarArvoreVendasCentro();
-        } else {
-            console.error("Erro ao carregar produtos. Status:", response.status);
+            listaProdutosGlobal = await response.json();
+
+            // 🎛️ DIRECIONAMENTO INTELIGENTE DE BOTÃO
+            if (modoVisualizacaoArvore === "categoria") {
+                // Se o operador clicou no botão por categoria, monta as pastas colapsáveis
+                montarArvoreVendasPorCategoriaColapsavel();
+            } else {
+                // Se for o botão clássico, monta a lista direta corrida de A a Z
+                montarArvoreVendasCentro();
+            }
         }
     } catch (erro) {
         console.error("Erro ao carregar produtos:", erro);
     }
 }
-
 // =========================================================================
 // MEMÓRIA COMPARTILHADA DO SISTEMA
 // =========================================================================

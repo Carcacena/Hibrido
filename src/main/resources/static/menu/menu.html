@@ -12,66 +12,38 @@
 		}
 
 		:root {
-			--bg-1: #101820;
-			--bg-2: #1b2b34;
-			--bg-3: #183426;
-			--painel: rgba(10, 16, 20, 0.88);
-			--linha: rgba(255, 255, 255, .08);
-			--texto: #f4f7f5;
-			--muted: #9fb0aa;
+				--bg-siafi: #244028;       /* Verde musgo da tela de entrada */
+				--painel-siafi: #192b1d;   /* Verde fechado do bloco de cabeçalho */
+				--borda-siafi: #35583a;
+				--linha: rgba(255, 255, 255, .12);
+				--texto: #f4f7f5;
+				--muted: #b8cbbd;
+			}
 
-			--verde: #2e7d32;
-			--verde-2: #43a047;
-			--azul: #1565c0;
-			--azul-2: #1e88e5;
-			--laranja: #ef8f00;
-			--laranja-2: #ffa726;
-			--cinza: #455a64;
-			--cinza-2: #607d8b;
-			--vermelho: #b71c1c;
-		}
+			body {
+				margin: 0;
+				min-height: 100vh;
+				font-family: Arial, sans-serif;
+				color: var(--texto);
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding: 18px;
+				background-color: var(--bg-siafi);
+			}
 
-		body {
-			margin: 0;
-			min-height: 100vh;
-			font-family: Arial, sans-serif;
-			color: var(--texto);
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			padding: 18px;
-			background:
-				radial-gradient(circle at top left, rgba(76, 175, 80, .16), transparent 30%),
-				radial-gradient(circle at bottom right, rgba(255, 152, 0, .10), transparent 28%),
-				linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
-		}
+			.menu-shell {
+				width: 100%;
+				max-width: 340px;
+				padding: 18px;
+				border-radius: 6px; /* Bordas mais retas no estilo SIAFI */
+				background: var(--painel-siafi);
+				border: 1px solid var(--borda-siafi);
+				box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+				position: relative;
+			}
 
-		.menu-shell {
-			width: 100%;
-			max-width: 330px;
-			/* Reduzido de 430px para 330px */
-			padding: 16px;
-			border-radius: 16px;
-			background: var(--painel);
-			border: 1px solid rgba(255, 255, 255, .07);
-			box-shadow:
-				0 22px 55px rgba(0, 0, 0, .55),
-				inset 0 1px 0 rgba(255, 255, 255, .04);
-			backdrop-filter: blur(8px);
-			position: relative;
-			overflow: hidden;
-		}
-
-		.menu-shell::before {
-			content: "";
-			position: absolute;
-			left: 0;
-			right: 0;
-			top: 0;
-			height: 3px;
-			background: linear-gradient(90deg, #43a047, #ff9800, #2196f3);
-			box-shadow: 0 0 14px rgba(76, 175, 80, .35);
-		}
+		
 
 		.cabecalho {
 			text-align: center;
@@ -390,35 +362,29 @@
 		<!-- RELATÓRIOS -->
 		<div class="grupo" id="grupoRelatorios">
 			<button class="btn-principal cor-relatorio" type="button" onclick="toggleGrupo('grupoRelatorios')">
-				<span class="lado-esquerdo">📊 Relatórios</span>
+				<span class="lado-esquerdo">📈 Relatórios Gerenciais</span>
 				<span class="seta">▶</span>
 			</button>
 
 			<div class="submenu">
-				<button class="btn-sub relatorio" type="button" onclick="toggleSubmenuRelatorios()">
-					📈 Relatórios Gerenciais
-					<span style="margin-left:auto;">▾</span>
+				<button class="btn-sub" type="button" onclick="gerencialProdutos()">
+					📦 Gerencial Produtos (MIM / MGC)
 				</button>
 
-				<div id="submenuRelatorios" class="submenu-interno">
-					<button class="btn-sub" type="button" onclick="gerencialProdutos()">
-						📦 Gerencial Produtos (MIM / MGC)
-					</button>
+				<button class="btn-sub" type="button" onclick="gerencialEntradas()">
+					📥 Gerencial Entradas Produtos
+				</button>
 
-					<button class="btn-sub" type="button" onclick="gerencialEntradas()">
-						📥 Gerencial Entradas Produtos
-					</button>
+				<button class="btn-sub" type="button" onclick="gerencialSaidas()">
+					🛒 Faturamento Saídas
+				</button>
 
-					<button class="btn-sub" type="button" onclick="gerencialSaidas()">
-						🛒 Faturamento Saídas
-					</button>
-
-					<button class="btn-sub" type="button" onclick="irEscrituracao()">
-						🧾 Escrituração Fiscal
-					</button>
-				</div>
+				<button class="btn-sub" type="button" onclick="irEscrituracao()">
+					🧾 Escrituração Fiscal
+				</button>
 			</div>
 		</div>
+		
 
 		<!-- ADMINISTRAÇÃO -->
 		<div class="grupo" id="grupoAdministracao">

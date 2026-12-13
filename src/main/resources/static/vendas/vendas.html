@@ -1,64 +1,77 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Mesa de Negociação Venda a -z - Sistema Magia</title>
-	
+
 	<style>
 		body {
+
 			font-family: Arial, sans-serif;
-			background: linear-gradient(135deg, #17202a, #273746, #1f3a2f);
-			color: white;
-			min-height: 100vh;
-			padding: 25px;
-			margin: 0;
-			user-select: none;
+				background: #23382c; /* Verde-musgo base do sistema */
+				color: #eef5f0;
+				min-height: 100vh;
+				padding: 25px;
+				margin: 0;
+				user-select: none;
+			
 		}
+
+		/* <-- FALTAVA ESTA CHAVE AQUI */
+
 
 		/* Melhora o contraste do texto interno dos blocos de status do topo */
 		/* 1. Melhora drasticamente a leitura dos números dentro dos contadores superiores */
-		.itens-status-box, 
-		div[class*="itens"] span, 
+		.itens-status-box,
+		div[class*="itens"] span,
 		div[class*="qtde"] span,
 		div[class*="nota"] span,
 		div[class*="serie"] span {
-		    color: #ffffff !important; /* Força o texto interno a ficar branco puro */
-		    font-weight: 800 !important; /* Deixa o número em negrito bem marcado */
-		    font-size: 15px !important; /* Aumenta ligeiramente para destacar o valor */
-		    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); /* Cria uma sombra preta atrás do texto para dar leitura */
+			color: #ffffff !important;
+			/* Força o texto interno a ficar branco puro */
+			font-weight: 800 !important;
+			/* Deixa o número em negrito bem marcado */
+			font-size: 15px !important;
+			/* Aumenta ligeiramente para destacar o valor */
+			text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+			/* Cria uma sombra preta atrás do texto para dar leitura */
 		}
 
 		/* 2. Destaca as legendas pequenas dos contadores (Ex: ITENS, QTDE) */
-		div[class*="itens"] small, 
+		div[class*="itens"] small,
 		div[class*="qtde"] small,
 		div[class*="nota"] small,
 		div[class*="serie"] small,
 		.contador-legenda {
-		    color: #b8c7d0 !important; /* Muda o cinza escuro apagado por um cinza claro/azuladinho */
-		    font-weight: bold;
-		    letter-spacing: 0.5px;
+			color: #b8c7d0 !important;
+			/* Muda o cinza escuro apagado por um cinza claro/azuladinho */
+			font-weight: bold;
+			letter-spacing: 0.5px;
 		}
 
 		/* 3. Traz mais nitidez para as informações secundárias do produto (Fornecedor, Margem, Est, Disp) */
 		.lista-produtos small,
 		div[style*="color"] text,
 		span:contains("Fornecedor:") {
-		    color: #cbd5e1 !important; /* Substitui o cinza apagado por um tom claro e nítido (Slate 300) */
+			color: #cbd5e1 !important;
+			/* Substitui o cinza apagado por um tom claro e nítido (Slate 300) */
 		}
 
 		/* 4. Realça o aviso do rodapé (Nenhum produto pego) sobre o fundo escuro */
 		#status-carrinho-rodape,
 		.aviso-vazio {
-		    color: #94a3b8 !important; /* Cinza claro bem perceptível */
-		    font-weight: 500;
-		    letter-spacing: 0.3px;
+			color: #94a3b8 !important;
+			/* Cinza claro bem perceptível */
+			font-weight: 500;
+			letter-spacing: 0.3px;
 		}
-		
-		
-		
-		
+
+
+
+
 		h2,
 		h4 {
 			color: white;
@@ -85,12 +98,27 @@
 		}
 
 		.box-custom {
-			background: rgba(0, 0, 0, 0.45);
+			background: #18261e;
+			border: 1px solid #355241;
 			padding: 20px;
 			border-radius: 8px;
-			box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 			height: 100%;
+			box-sizing: border-box;
 		}
+
+		/* 🎯 COLE AQUI EMBAIXO: ESQUERDA (1. Produtos) bem escuro */
+		.bloco-arvore .box-custom {
+			background: #101914 !important;
+			border: 1px solid #263b2f;
+		}
+
+		/* 🎯 COLE AQUI EMBAIXO: DIREITA (2. Itens do Cupom) mais claro */
+		.bloco-carrinho .box-custom {
+			background: #2b4436 !important;
+			border: 1px solid #4d755e;
+		}
+
 
 		.form-control,
 		.form-select {
@@ -126,7 +154,7 @@
 			color: #ff9800;
 			font-weight: bold;
 		}
-		
+
 		.status-badge {
 			padding: 5px 10px;
 			border-radius: 4px;
@@ -228,6 +256,14 @@
 			margin-bottom: 8px;
 		}
 
+	
+		.produto-header:hover,
+		.fornecedor-header:hover {
+			background: #283f32 !important;
+			border-color: #81c784;
+		}
+
+		
 		.produto-header,
 		.fornecedor-header {
 			display: flex;
@@ -235,15 +271,12 @@
 			align-items: center;
 			gap: 10px;
 			width: 100%;
-			max-width: 260px; /* Mantém a barra curta pela metade */
+			max-width: 260px;
 			padding: 12px 14px;
 			margin-top: 6px;
-			
-			/* 🎯 MUDANÇA AQUI: Fundo branco e texto preto grafite */
-			background: #ffffff !important; 
-			color: #1c2833 !important; 
-			
-			border: 1px solid rgba(0, 0, 0, 0.12);
+			background: #1f3127 !important;
+			color: #eef5f0 !important;
+			border: 1px solid #355241;
 			border-radius: 7px;
 			cursor: pointer;
 			text-align: left;
@@ -251,16 +284,10 @@
 			transition: 0.2s ease;
 		}
 
-
 		.produto-header:hover,
 		.fornecedor-header:hover {
-			background: rgba(255, 152, 0, 0.13);
-			border-color: rgba(255, 152, 0, 0.65);
-		}
-
-		.produto-header.aberto {
-			background: rgba(255, 152, 0, 0.18);
-			border-color: #ff9800;
+			background: #283f32 !important;
+			border-color: #81c784;
 		}
 
 		.produto-header-esquerda {
@@ -294,7 +321,8 @@
 		.produtos-lista {
 			display: none;
 			margin: 6px 0 10px 14px;
-			padding-left: 16px; /* Recuo hierárquico das pastas de produtos */
+			padding-left: 16px;
+			/* Recuo hierárquico das pastas de produtos */
 			border-left: 2px solid rgba(255, 152, 0, 0.25);
 		}
 
@@ -360,11 +388,13 @@
 			margin-top: 6px;
 			color: #b2bfc7;
 			font-size: 12px;
-			line-height: 1.6; /* Leitura muito mais fluida e espaçada */
+			line-height: 1.6;
+			/* Leitura muito mais fluida e espaçada */
 		}
 
 		.produto-margem {
-			color: #81c784; /* Tom pastel para não cansar a vista */
+			color: #81c784;
+			/* Tom pastel para não cansar a vista */
 			font-weight: bold;
 		}
 
@@ -421,16 +451,24 @@
 		}
 
 		/* Classes de Alinhamento Comercial Padrão */
-		.text-left { text-align: left; }
-		.text-center { text-align: center; }
-		.text-right { text-align: right; }
+		.text-left {
+			text-align: left;
+		}
+
+		.text-center {
+			text-align: center;
+		}
+
+		.text-right {
+			text-align: right;
+		}
 
 		.total-caixa {
 			margin-top: 10px;
 			padding: 14px;
-			color: #5eff5e;
-			background: rgba(0, 0, 0, 0.4);
-			border: 1px solid rgba(94, 255, 94, 0.3);
+			color: #81c784; /* Verde-claro suave em vez do verde neon */
+			background: #142019; /* Fundo escuro contrastando com a caixa clara do cupom */
+			border: 1px solid #4d755e;
 			border-radius: 6px;
 			text-align: right;
 			font-size: 32px;
@@ -448,30 +486,30 @@
 		/* ======================================================
            PAINEL FLUTUANTE
            ====================================================== */
-		.painel-flutuante {
-			position: fixed;
-			top: 220px;
-			right: 30px;
-			z-index: 2000;
-			width: 140px;
-			padding: 12px;
-			background: rgba(15, 25, 35, 0.93);
-			border: 2px solid #ff9800;
-			border-radius: 8px;
-			box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
-		}
+		   .painel-flutuante {
+		   	position: fixed;
+		   	top: 220px;
+		   	right: 30px;
+		   	z-index: 2000;
+		   	width: 140px;
+		   	padding: 12px;
+		   	background: rgba(24, 38, 30, 0.96);
+		   	border: 2px solid #81c784;
+		   	border-radius: 8px;
+		   	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+		   }
 
-		.painel-header {
-			padding-bottom: 6px;
-			margin-bottom: 10px;
-			color: #ff9800;
-			border-bottom: 1px dashed rgba(255, 152, 0, 0.4);
-			cursor: move;
-			text-align: center;
-			font-size: 11px;
-			font-weight: bold;
-			text-transform: uppercase;
-		}
+		   .painel-header {
+		   	padding-bottom: 6px;
+		   	margin-bottom: 10px;
+		   	color: #81c784;
+		   	border-bottom: 1px dashed rgba(129, 199, 132, 0.4);
+		   	cursor: move;
+		   	text-align: center;
+		   	font-size: 11px;
+		   	font-weight: bold;
+		   	text-transform: uppercase;
+		   }
 
 		.painel-corpo {
 			display: flex;
@@ -500,36 +538,35 @@
 		.btn-cores-menu-crud {
 			background: #27ae60;
 		}
-		
+
 		@media (max-width: 900px) {
 
-		    .grid-caixa {
-		        flex-direction: column;
-		    }
+			.grid-caixa {
+				flex-direction: column;
+			}
 
-		    .grid-caixa > .box-custom {
-		        width: 100%;
-		        min-width: 0;
-		        box-sizing: border-box;
-		    }
+			.grid-caixa>.box-custom {
+				width: 100%;
+				min-width: 0;
+				box-sizing: border-box;
+			}
 
-		    .arvore-produtos {
-		        max-height: 430px;
-		    }
+			.arvore-produtos {
+				max-height: 430px;
+			}
 
-		    #modalImpostos {
-		        left: 3% !important;
-		        right: auto !important;
-		        top: 60px !important;
-		        width: 94% !important;
-		        max-width: 94% !important;
-		        max-height: 85vh !important;
-		        overflow-y: auto !important;
-		        transform: none !important;
-		        box-sizing: border-box !important;
-		    }
+			#modalImpostos {
+				left: 3% !important;
+				right: auto !important;
+				top: 60px !important;
+				width: 94% !important;
+				max-width: 94% !important;
+				max-height: 85vh !important;
+				overflow-y: auto !important;
+				transform: none !important;
+				box-sizing: border-box !important;
+			}
 		}
-		
 	</style>
 </head>
 
@@ -538,139 +575,140 @@
 	<style>
 		/* --- CALIBRAÇÃO DE LUMINOSIDADE PARA AMBIENTE DE LOJA --- */
 		body {
-			background: linear-gradient(135deg, #1e293b, #0f172a) !important; /* Fundo de página nítido e corporativo */
+			background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+			/* Fundo de página nítido e corporativo */
 			min-height: 100vh;
 		}
 
-		/* --- LADO ESQUERDO: Painel de Produtos (Cinza Médio Confortável) --- */
-		.bloco-produtos-loja { 
-			background: linear-gradient(135deg, #475569, #334155) !important; /* Tons que eliminam o reflexo do monitor */
-			border: 1px solid rgba(255, 255, 255, 0.15);
+		/* --- LADO ESQUERDO (1. Produtos): Verde profundo bem escuro --- */
+		.bloco-localizar-produto,
+		.bloco-produtos-loja {
+			background: #101914 !important;
+			border: 1px solid #263b2f !important;
 			border-radius: 8px;
-			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+			color: #eef5f0 !important;
 		}
 
-		/* --- LADO DIREITO: Painel do Cupom (Visão IH: Mais claro e iluminado) --- */
+		/* --- LADO DIREITO (2. Itens do Cupom): Verde-musgo mais claro --- */
+		.grid-caixa > .box-custom:not(.bloco-localizar-produto),
 		.bloco-cupom-loja {
-			background: linear-gradient(135deg, #64748b, #475569) !important; /* Tom superior para criar hierarquia visual */
-			border: 1px solid rgba(255, 255, 255, 0.2);
+			background: #2b4436 !important;
+			border: 1px solid #4d755e !important;
 			border-radius: 8px;
-			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+			color: #eef5f0 !important;
+		}
+		body {
+			background-color: #325040 !important; /* Verde-musgo mais claro */
+			background-image: none !important;    /* Remove qualquer degradê azul antigo */
+			color: #eef5f0;
+			min-height: 100vh;
 		}
 
-		/* Garantia de leitura em ambiente muito iluminado para os textos dos painéis */
-		.bloco-produtos-loja, .bloco-cupom-loja {
-			color: #ffffff !important;
-		}
-
-		/* Caixa do Total Geral (Onde brilha o valor em verde) */
-		.caixa-total-destaque {
-			background: #0f172a !important; /* Fundo ultra escuro isolado para destacar o LED verde */
-			border: 2px solid #22c55e !important;
-			border-radius: 6px;
-		}
-		
-		
 		/* =========================================================
 				   📱 AJUSTE MOBILE CIRÚRGICO (Balcão de Vendas - Galaxy A11)
 				   ========================================================= */
-				@media (max-width: 768px) {
-					body {
-						padding: 10px !important;
-					}
+		@media (max-width: 768px) {
+			body {
+				padding: 10px !important;
+			}
 
-					/* Empilha Árvore e Carrinho verticalmente sem encolher a página */
-					.grid-caixa {
-						flex-direction: column !important;
-						gap: 14px !important;
-					}
+			/* Empilha Árvore e Carrinho verticalmente sem encolher a página */
+			.grid-caixa {
+				flex-direction: column !important;
+				gap: 14px !important;
+			}
 
-					.bloco-arvore,
-					.bloco-carrinho {
-						min-width: 0 !important;
-						width: 100% !important;
-						flex: none !important;
-					}
+			.bloco-arvore,
+			.bloco-carrinho {
+				min-width: 0 !important;
+				width: 100% !important;
+				flex: none !important;
+			}
 
-					.box-custom {
-						padding: 14px !important;
-						height: auto !important;
-					}
+			.box-custom {
+				padding: 14px !important;
+				height: auto !important;
+			}
 
-					.bloco-localizar-produto {
-						min-height: auto !important;
-					}
+			.bloco-localizar-produto {
+				min-height: auto !important;
+			}
 
-					/* Barra de busca e quantidade em coluna no celular */
-					.barra-localizacao {
-						grid-template-columns: 1fr !important;
-						gap: 10px !important;
-					}
+			/* Barra de busca e quantidade em coluna no celular */
+			.barra-localizacao {
+				grid-template-columns: 1fr !important;
+				gap: 10px !important;
+			}
 
-					/* Cabeçalho da árvore mais compacto e legível */
-					.cabecalho-arvore {
-						flex-direction: column !important;
-						align-items: flex-start !important;
-						gap: 10px !important;
-					}
+			/* Cabeçalho da árvore mais compacto e legível */
+			.cabecalho-arvore {
+				flex-direction: column !important;
+				align-items: flex-start !important;
+				gap: 10px !important;
+			}
 
-					/* Pastas ocupam 100% da largura para toque fácil com o dedo */
-					.produto-header,
-					.fornecedor-header {
-						max-width: 100% !important;
-						width: 100% !important;
-						padding: 14px !important;
-						font-size: 16px !important;
-					}
+			/* Pastas ocupam 100% da largura para toque fácil com o dedo */
+			.produto-header,
+			.fornecedor-header {
+				max-width: 100% !important;
+				width: 100% !important;
+				padding: 14px !important;
+				font-size: 16px !important;
+			}
 
-					.produtos-lista {
-						margin-left: 4px !important;
-						padding-left: 10px !important;
-					}
+			.produtos-lista {
+				margin-left: 4px !important;
+				padding-left: 10px !important;
+			}
 
-					/* Aumenta o contraste e tamanho das linhas de detalhe do produto */
-					.produto-item {
-						padding: 14px !important;
-					}
+			/* Aumenta o contraste e tamanho das linhas de detalhe do produto */
+			.produto-item {
+				padding: 14px !important;
+			}
 
-					.produto-linha-principal {
-						flex-direction: column !important;
-						align-items: flex-start !important;
-						gap: 6px !important;
-					}
+			.produto-linha-principal {
+				flex-direction: column !important;
+				align-items: flex-start !important;
+				gap: 6px !important;
+			}
 
-					.produto-fornecedor {
-						font-size: 16px !important;
-					}
+			.produto-fornecedor {
+				font-size: 16px !important;
+			}
 
-					.produto-preco {
-						font-size: 15px !important;
-					}
+			.produto-preco {
+				font-size: 15px !important;
+			}
 
-					.produto-linha-detalhes {
-						font-size: 14px !important;
-						color: #e2e8f0 !important;
-					}
+			.produto-linha-detalhes {
+				font-size: 14px !important;
+				color: #e2e8f0 !important;
+			}
 
-					.produto-selecionado-titulo {
-						font-size: 16px !important;
-					}
+			.produto-selecionado-titulo {
+				font-size: 16px !important;
+			}
 
-					.produto-selecionado-detalhes {
-						font-size: 14px !important;
-						color: #e2e8f0 !important;
-					}
+			.produto-selecionado-detalhes {
+				font-size: 14px !important;
+				color: #e2e8f0 !important;
+			}
 
-					.form-control,
-					.form-select {
-						font-size: 16px !important;
-						min-height: 44px !important;
-					}
-				}
-		
-		
+			.form-control,
+			.form-select {
+				font-size: 16px !important;
+				min-height: 44px !important;
+			}
+		}
 	</style>
 
+	
+	
+	
+	
+	
 	<div class="container-fluid">
 
 		<div class="d-flex justify-content-between align-items-center mb-2 px-2">
@@ -960,57 +998,57 @@
 		}
 
 		// Programa principal da Mesa de Negociação
-				async function inicializarTela() {
-					try {
-						// 1. Carrega os componentes HTML primeiro
-						await Promise.all([
-							carregarComponente("container-fechamento-pedido", "/vendas/fechamento-pedido.html"),
-							carregarComponente("container-impostos", "/vendas/impostos.html"),
-							carregarComponente("container-financeiro", "/vendas/financeiro/financeiro.html"),
-							carregarComponente("container-contasReceber", "/vendas/financeiro/contasReceber.html")
+		async function inicializarTela() {
+			try {
+				// 1. Carrega os componentes HTML primeiro
+				await Promise.all([
+					carregarComponente("container-fechamento-pedido", "/vendas/fechamento-pedido.html"),
+					carregarComponente("container-impostos", "/vendas/impostos.html"),
+					carregarComponente("container-financeiro", "/vendas/financeiro/financeiro.html"),
+					carregarComponente("container-contasReceber", "/vendas/financeiro/contasReceber.html")
 
-						]);
+				]);
 
-						console.log("Componentes HTML carregados com sucesso!");
+				console.log("Componentes HTML carregados com sucesso!");
 
-						// 2. Lista de arquivos JavaScript de lógica
-						const arquivosLogica = [
-							'/componentes-js/utils.js',
-							'/vendas/modulo-localizar.js',
-							'/vendas/modulo-cupom.js',
-							'/vendas/devolver-pedido/devolucao.js',
-							'/vendas/limpar-cupom/cancelarPedido.js',
-							'/vendas/carrinho-js/carrinho.js',
-							'/vendas/carrinho-js/imprimeCarrinho.js',
-							'/vendas/modulo-fechamento.js',
-							'/vendas/financeiro/financeiro.js',
-							'/vendas/financeiro/contasReceber.js',
-							'/vendas/modulo-categoria.js',
-							'/vendas/venda.js'
-						];
+				// 2. Lista de arquivos JavaScript de lógica
+				const arquivosLogica = [
+					'/componentes-js/utils.js',
+					'/vendas/modulo-localizar.js',
+					'/vendas/modulo-cupom.js',
+					'/vendas/devolver-pedido/devolucao.js',
+					'/vendas/limpar-cupom/cancelarPedido.js',
+					'/vendas/carrinho-js/carrinho.js',
+					'/vendas/carrinho-js/imprimeCarrinho.js',
+					'/vendas/modulo-fechamento.js',
+					'/vendas/financeiro/financeiro.js',
+					'/vendas/financeiro/contasReceber.js',
+					'/vendas/modulo-categoria.js',
+					'/vendas/venda.js'
+				];
 
-						for (const src of arquivosLogica) {
-							await carregarArquivoJavaScript(src);
-						}
-
-						// 3. Ativa o arrasto dos painéis após os scripts carregarem
-						if (typeof configurarPainelArrastavel === "function") {
-							configurarPainelArrastavel();
-						}
-
-						// 4. Inicializa a lógica principal
-						if (typeof inicializarLogicaVenda === "function") {
-							inicializarLogicaVenda();
-						}
-
-					} catch (erro) {
-						console.error("Erro ao inicializar a Mesa de Negociação:", erro);
-					}
+				for (const src of arquivosLogica) {
+					await carregarArquivoJavaScript(src);
 				}
 
-				document.addEventListener("DOMContentLoaded", inicializarTela);
-		
-		
+				// 3. Ativa o arrasto dos painéis após os scripts carregarem
+				if (typeof configurarPainelArrastavel === "function") {
+					configurarPainelArrastavel();
+				}
+
+				// 4. Inicializa a lógica principal
+				if (typeof inicializarLogicaVenda === "function") {
+					inicializarLogicaVenda();
+				}
+
+			} catch (erro) {
+				console.error("Erro ao inicializar a Mesa de Negociação:", erro);
+			}
+		}
+
+		document.addEventListener("DOMContentLoaded", inicializarTela);
+
+
 		function configurarPainelArrastavel() {
 			const painelCaixa = document.getElementById("painelCaixa");
 			const headerCaixa = document.getElementById("painelCaixaHeader");
