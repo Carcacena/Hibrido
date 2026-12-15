@@ -95,20 +95,62 @@
 			flex-direction: column;
 			gap: 12px;
 		">
-			<button type="button" onclick="window.baixarPdf('/api/relatorios/mim', 'Mapa_Inventario_Mercadorias')"
-				style="width: 100%; margin: 0;">
-				📋 MIM - Mapa de Inventário de Mercadorias
-			</button>
-			<button type="button" onclick="window.baixarPdf('/api/relatorios/mgc', 'Mapa_Gerencial_Compras')"
-				style="width: 100%; margin: 0;">
-				📈 MGC - Mapa Gerencial de Compras
-			</button>
+		<button type="button" onclick="document.getElementById('modalFiltroMim').style.display='flex'"
+						style="width: 100%; margin: 0;">
+						📋 MIM - Mapa de Inventário de Mercadorias
+					</button>
+					<button type="button" onclick="window.baixarPdf('/api/relatorios/mgc', 'Mapa_Gerencial_Compras')"
+						style="width: 100%; margin: 0;">
+						📈 MGC - Mapa Gerencial de Compras
+					</button>
 		</div>
 
 		<!-- ⚡ Botão Voltar destacado em laranja (agora fora da caixa interna) -->
 		<button type="button" class="btn-voltar" onclick="window.location.href='/menu/menu.html'">
 			⬅️ Voltar ao Menu Principal
 		</button>
+		
+		<!-- 🎯 MODAL DE FILTRO DO RELATÓRIO MIM -->
+		<div id="modalFiltroMim" onclick="if(event.target === this) this.style.display='none'"
+			style="display: none; position: fixed; inset: 0; background: rgba(15, 25, 19, 0.85); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
+			<div style="background: #18261e; color: #eef5f0; border: 2px solid #81c784; border-radius: 12px; max-width: 420px; width: 100%; padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); text-align: left;">
+				
+				<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #355241; padding-bottom: 10px; margin-bottom: 16px;">
+					<h3 style="margin: 0; color: #81c784; font-size: 16px;">📋 Filtro do Inventário (MIM)</h3>
+					<button type="button" onclick="document.getElementById('modalFiltroMim').style.display='none'"
+						style="width: auto !important; margin: 0; background: #c0392b; color: #eef5f0; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer;">X</button>
+				</div>
+
+				<p style="margin: 0 0 16px 0; font-size: 13px; color: #d5e2d9;">
+					Selecione quais produtos devem constar no relatório PDF:
+				</p>
+
+				<div style="display: flex; flex-direction: column; gap: 10px;">
+					<button type="button" onclick="emitirMimComFiltro('COM_ESTOQUE', 'MIM_Com_Estoque')"
+						style="width: 100%; margin: 0; text-align: center;">
+						📦 Produtos Com Estoque (&gt; 0)
+					</button>
+
+					<button type="button" onclick="emitirMimComFiltro('SEM_ESTOQUE', 'MIM_Sem_Estoque')"
+						style="width: 100%; margin: 0; text-align: center; background: #22352a; border: 1px solid #81c784;">
+						⚠️ Produtos Sem Estoque (Zerados)
+					</button>
+
+					<button type="button" onclick="emitirMimComFiltro('TODOS', 'Mapa_Inventario_Mercadorias')"
+						style="width: 100%; margin: 0; text-align: center;">
+						📊 Todos os Produtos (Completo)
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			function emitirMimComFiltro(filtro, nomeArquivo) {
+				document.getElementById('modalFiltroMim').style.display = 'none';
+				window.baixarPdf('/api/relatorios/mim?filtro=' + filtro, nomeArquivo);
+			}
+		</script>
+		
 	
 	</div> <!-- 📦 Fecha a div class="box" principal de 480px -->
 	<!-- 🌐 Conexão dos módulos externos JS -->

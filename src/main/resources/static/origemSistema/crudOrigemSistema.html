@@ -177,6 +177,26 @@
 			filter: brightness(1.1);
 		}
 
+		/* =========================================================
+		   🌎 ESTILOS PARA MODO ORIGEM INTERNACIONAL
+		   ========================================================= */
+		.campo-oculto {
+		    display: none !important;
+		}
+
+		.badge-internacional {
+		    background: #1b4f72;
+		    color: #aed6f1;
+		    border: 1px solid #3498db;
+		    padding: 3px 8px;
+		    border-radius: 4px;
+		    font-size: 11px;
+		    font-weight: bold;
+		    text-transform: uppercase;
+		    display: inline-block;
+		    margin-left: 8px;
+		}
+		
 		.table-custom td {
 			padding: 12px 10px;
 			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -420,6 +440,11 @@
 								<input type="radio" name="tipoPessoa" value="CNPJ" onclick="ajustarTipoFormulario()">
 								Jurídica (CNPJ)
 							</label>
+							
+							<label>
+							    <input type="radio" name="tipoPessoa" value="EXTERIOR" onclick="ajustarTipoFormulario()">
+							    Exterior (ID Fiscal)
+							</label>
 						</div>
 					</div>
 					<!-- Linha: CPF/CNPJ e Inscrição Estadual lado a lado -->
@@ -430,11 +455,13 @@
 								placeholder="Ex: 000.000.000-00" oninput="aplicarMascaraDocumento(this)">
 						</div>
 
-						<div class="campo-grupo">
-							<label for="inscricaoEstadual" class="form-label">Insc. Estadual</label>
-							<input type="text" class="form-control" id="inscricaoEstadual" maxlength="15"
-								placeholder="Ex: 90819736-41">
+						<!-- Troque a div da Inscrição Estadual por esta com id: -->
+						<div class="campo-grupo" id="grupoInscricaoEstadual">
+						    <label for="inscricaoEstadual" class="form-label">Insc. Estadual</label>
+						    <input type="text" class="form-control" id="inscricaoEstadual" maxlength="15"
+						        placeholder="Ex: 90819736-41">
 						</div>
+
 					</div>
 
 
@@ -451,17 +478,33 @@
 							<input type="text" class="form-control" id="telefone" maxlength="20"
 								placeholder="Ex: (41) 99999-9999">
 						</div>
+						
+						<div class="campo-grupo">
+					
+							<label for="paisMoeda" class="form-label">País / Moeda</label>
+							
+							<select id="paisMoeda" class="form-control" onchange="ajustarPaisFormulario()">
+								
+								
+										<option value="BRASIL|pt-BR|BRL" selected>🇧🇷 Brasil (R$ - BRL)</option>
+								<option value="ARGENTINA|es-AR|ARS">🇦🇷 Argentina ($ - ARS)</option>
+								<option value="CHILE|es-CL|CLP">🇨🇱 Chile ($ - CLP)</option>
+								<option value="URUGUAI|es-UY|UYU">🇺🇾 Uruguai ($U - UYU)</option>
+								<option value="EUA|en-US|USD">🇺🇸 Estados Unidos (US$ - USD)</option>
+							</select>
+						</div>
 
 						<div class="campo-grupo" style="flex: 1.5;">
-							<label for="cep" class="form-label">CEP</label>
+							<label id="label-cep" for="cep" class="form-label">CEP</label>
 							<input type="text" class="form-control" id="cep" required maxlength="10"
-								placeholder="Ex: 80.000-000" oninput="aplicarMascaraCEP(this)">
+							placeholder="Ex: 80.000-000" oninput="aplicarMascaraCEP(this)">
 						</div>
 
 						<div class="campo-grupo" style="flex: 1;">
 							<label for="uf" class="form-label" style="color: red;">UF</label>
 							<select class="form-control" id="uf" required style="color: red; font-weight: bold;">
 								<option value="">--</option>
+								<option value="EX">EX (Exterior)</option>
 								<option value="AC">AC</option>
 								<option value="AL">AL</option>
 								<option value="AM">AM</option>

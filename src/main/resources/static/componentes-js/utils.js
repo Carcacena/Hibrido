@@ -50,3 +50,29 @@ async function baixarPdf(endpoint, nomeArquivoErro) {
 
 window.obterTokenSeguro = obterTokenSeguro;
 window.baixarPdf = baixarPdf;
+
+
+function formatarMoeda(valor) {
+    const numero = Number(valor) || 0;
+    const locale = localStorage.getItem("origemLocale") || "pt-BR";
+    const moeda = localStorage.getItem("origemMoeda") || "BRL";
+
+    return numero.toLocaleString(locale, {
+        style: "currency",
+        currency: moeda
+    });
+}
+window.formatarMoeda = formatarMoeda;
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,3 +1,4 @@
+F
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -10,309 +11,328 @@
 	<title>Contas a Pagar - Sistema Magia</title>
 
 	<style>
-			* {
-				box-sizing: border-box;
-			}
-
-			body {
-				margin: 0;
-				min-height: 100vh;
-				font-family: Arial, sans-serif;
-				background: #325040; /* Verde-musgo claro igual ao fundo da Entrada de Produto */
-				color: #eef5f0;
-			}
-
-			.pagina {
-
-				width: min(1400px, 96%);
-				margin: 18px auto;
-			}
-
-			.cabecalho {
-
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-
-				margin-bottom: 14px;
-			}
-
-			.titulo {
-
-				font-size: 24px;
-				font-weight: bold;
-			}
-
-			.subtitulo {
-
-				color: #bdc3c7;
-				font-size: 12px;
-				margin-top: 4px;
-			}
-
-			.cards {
-
-				display: grid;
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: Arial, sans-serif;
+			background: #325040;
+			/* Verde-musgo claro igual ao fundo da Entrada de Produto */
+			color: #eef5f0;
+		}
+
+		.pagina {
+
+			width: min(1400px, 96%);
+			margin: 18px auto;
+		}
+
+		.cabecalho {
+
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+
+			margin-bottom: 14px;
+		}
+
+		.titulo {
+
+			font-size: 14px;
+			font-weight: bold;
+		}
+
+		.subtitulo {
+
+			color: #bdc3c7;
+			font-size: 12px;
+			margin-top: 4px;
+		}
+
+		.cards {
+
+			display: grid;
+
+			grid-template-columns:
+				repeat(5, minmax(150px, 1fr));
+
+			gap: 10px;
+
+			margin-bottom: 12px;
+		}
+
+		.card {
+			background: #355241;
+			border: 1px solid #355241;
+			border-radius: 10px;
+			padding: 12px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+		}
+
+		.card small {
+			color: #eef5f0 !important;
+			/* Rótulos (EM ABERTO, VINCENDO...) em branco suave */
+			display: block;
+			font-size: 10px;
+			font-weight: bold;
+			text-transform: uppercase;
+		}
+
+		.card strong {
+			display: block;
+			margin-top: 5px;
+			font-family: monospace;
+			font-size: 14px;
+			/* Ajustado de 20px para 14px */
+			color: #eef5f0 !important;
+		}
+
+		.filtros {
+			background: #18261e;
+			/* Tira o bloco branco grosso de fundo */
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			/* Cria apenas uma linha branca bem fina */
+			border-radius: 8px;
+			padding: 4px;
+			/* Espaçamento mínimo interno */
+			margin-bottom: 12px;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 6px;
+		}
 
-				grid-template-columns:
-					repeat(5, minmax(150px, 1fr));
 
-				gap: 10px;
+		input,
+		select {
+			width: 100%;
+			background: #355241;
+			color: #eef5f0 !important;
+			border: 1px solid #3d5a49;
+			border-radius: 6px;
+			padding: 8px;
+			font-weight: bold;
+			outline: none;
+		}
 
-				margin-bottom: 12px;
-			}
+		select option {
+			background: #eef5f0;
+			;
+			color: #18261e;
+		}
 
-			.card {
-				background:#355241;
-				border: 1px solid #355241;
-				border-radius: 10px;
-				padding: 12px;
-				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-			}
+		/*
+		select option:checked,
+		select option:hover {
+			background: #2e7d32 linear-gradient(0deg, #2e7d32 0%, #2e7d32 100%) !important;
+			color: #eef5f0 !important;
+		}
+		*/
 
-			.card small {
 
-				color: #bdc3c7;
 
-				display: block;
+		/* select option
+		   { background: #ffffff; 
+			color: #18261e; } */
 
-				font-size: 10px;
 
-				text-transform: uppercase;
-			}
 
-			.card strong {
-				display: block;
-				margin-top: 5px;
-				font-family: monospace;
-				font-size: 20px;
-				color: #81c784; /* Verde-claro suave sem cansar a vista */
-			}
+		select option {
+			color: black;
+		}
 
-			.filtros {
-				/* background: #18261e; */
-				background:  #eef5f0;
-				border: 1px solid #355241;
-				border-radius: 10px;
-				padding: 10px;
-				margin-bottom: 12px;
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: 10px;
-			}
+		.painel {
+			background: #18261e;
+			border: 1px solid #355241;
+			border-radius: 12px;
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+			overflow: hidden;
+		}
 
-			
-			input,
-			select {
-				width: 100%;
-				background: #ffffff !important;
-				color: #18261e !important;
-				border: 1px solid #3d5a49;
-				border-radius: 6px;
-				padding: 8px;
-				font-weight: bold;
-				outline: none;
-			}
 
-			select option {
-				background: #ffffff;
-				color: #18261e;
-			}
-			
+		.painel-titulo {
 
-			select option {
-				color: black;
-			}
+			padding: 10px 10px;
 
-			.painel {
-				background: #18261e;
-				border: 1px solid #355241;
-				border-radius: 12px;
-				box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-				overflow: hidden;
-			}
+			color: #bdc3c7;
 
-			.painel-titulo {
+			font-weight: bold;
 
-				padding: 10px 14px;
+			border-bottom:
+				1px dashed rgba(255,
+					152,
+					0,
+					0.4);
+		}
 
-				color: #ff9800;
+		.area-scroll {
 
-				font-weight: bold;
+			height: 53vh;
 
-				border-bottom:
-					1px dashed rgba(255,
-						152,
-						0,
-						0.4);
-			}
+			min-height: 330px;
 
-			.area-scroll {
+			overflow-y: auto;
 
-				height: 53vh;
+			padding: 10px;
+		}
 
-				min-height: 330px;
+		.cliente {
+			margin-bottom: 8px;
+			border-radius: 8px;
+			overflow: hidden;
+			background: #121d17;
+			border: 1px solid #2a4234;
+		}
 
-				overflow-y: auto;
+		.cliente-cabecalho {
 
-				padding: 10px;
-			}
+			padding: 9px 10px;
 
-			.cliente {
-				margin-bottom: 8px;
-				border-radius: 8px;
-				overflow: hidden;
-				background: #121d17;
-				border: 1px solid #2a4234;
-			}
+			cursor: pointer;
 
-			.cliente-cabecalho {
+			font-weight: bold;
 
-				padding: 9px 10px;
+			color: white;
+		}
 
-				cursor: pointer;
+		.cliente-cabecalho:hover {
+			background: #22352a;
+		}
 
-				font-weight: bold;
 
-				color: white;
-			}
+		.nota {
 
-			.cliente-cabecalho:hover {
-				background: #22352a;
-			}
+			margin-left: 24px;
 
+			margin-bottom: 6px;
+		}
 
-			.nota {
+		.nota-cabecalho {
 
-				margin-left: 24px;
+			color: #ff9800;
 
-				margin-bottom: 6px;
-			}
+			cursor: pointer;
 
-			.nota-cabecalho {
+			padding: 6px;
+		}
 
-				color: #ff9800;
+		.parcelas {
 
-				cursor: pointer;
+			margin-left: 24px;
+		}
 
-				padding: 6px;
-			}
+		.parcela {
 
-			.parcelas {
+			display: grid;
 
-				margin-left: 24px;
-			}
+			grid-template-columns:
+				70px 105px 130px 120px 1fr 95px;
 
-			.parcela {
+			align-items: center;
 
-				display: grid;
+			gap: 6px;
 
-				grid-template-columns:
-					70px 105px 130px 120px 1fr 95px;
+			padding: 7px;
 
-				align-items: center;
+			border-bottom:
+				1px solid rgba(255,
+					255,
+					255,
+					0.05);
 
-				gap: 6px;
+			font-size: 12px;
+		}
 
-				padding: 7px;
+		.parcela:hover {
 
-				border-bottom:
-					1px solid rgba(255,
-						255,
-						255,
-						0.05);
+			background:
+				rgba(255, 255, 255, 0.04);
+		}
 
-				font-size: 12px;
-			}
+		.valor {
+			color: #81c784;
+			font-family: monospace;
+			font-weight: bold;
+		}
 
-			.parcela:hover {
+		.status {
 
-				background:
-					rgba(255, 255, 255, 0.04);
-			}
+			font-size: 10px;
 
-			.valor {
-				color: #81c784;
-				font-family: monospace;
-				font-weight: bold;
-			}
+			font-weight: bold;
 
-			.status {
+			border-radius: 10px;
 
-				font-size: 10px;
+			padding: 4px 8px;
 
-				font-weight: bold;
+			text-align: center;
+		}
 
-				border-radius: 10px;
+		.A-VENCER {
 
-				padding: 4px 8px;
+			background: #176b37;
+		}
 
-				text-align: center;
-			}
+		.VINCENDO {
 
-			.A-VENCER {
+			background: #c47b00;
+		}
 
-				background: #176b37;
-			}
+		.VENCIDO {
 
-			.VINCENDO {
+			background: #a83232;
+		}
 
-				background: #c47b00;
-			}
+		.PAGO {
 
-			.VENCIDO {
+			background: #2471a3;
+		}
 
-				background: #a83232;
-			}
+		.DEVOLVIDO {
 
-			.PAGO {
+			background: #626567;
+		}
 
-				background: #2471a3;
-			}
+		button {
 
-			.DEVOLVIDO {
+			border: none;
 
-				background: #626567;
-			}
+			border-radius: 6px;
 
-			button {
+			padding: 7px 10px;
 
-				border: none;
+			cursor: pointer;
 
-				border-radius: 6px;
+			font-weight: bold;
+		}
 
-				padding: 7px 10px;
+		.btn-baixar {
 
-				cursor: pointer;
+			background: #27ae60;
 
-				font-weight: bold;
-			}
+			color: white;
+		}
 
-			.btn-baixar {
+		.btn-voltar:hover {
+			background: #2d4638;
+		}
 
-				background: #27ae60;
+		.btn-voltar {
+			background: #22352a;
+			border: 1px solid #4d755e;
+			color: #eef5f0;
+		}
 
-				color: white;
-			}
+		.rodape {
 
-			.btn-voltar:hover {
-				background: #2d4638;
-			}
-			
-			.btn-voltar {
-				background: #22352a;
-				border: 1px solid #4d755e;
-				color: #eef5f0;
-			}
+			display: flex;
 
-			.rodape {
+			justify-content: flex-end;
 
-				display: flex;
-
-				justify-content: flex-end;
-
-				margin-top: 12px;
-			}
+			margin-top: 12px;
+		}
 
 		@media(max-width: 900px) {
 
@@ -344,7 +364,7 @@
 			<div>
 
 				<div class="titulo">
-					💰 CONTAS A PAGAR
+					💰 Contas a Pagar
 				</div>
 
 				<div class="subtitulo">
@@ -438,7 +458,7 @@
 		<div class="painel">
 
 			<div class="painel-titulo">
-				🌳 HISTÓRICO DE TÍTULOS
+				🌳 Histórico de Título
 			</div>
 
 			<div id="arvoreContas" class="area-scroll">

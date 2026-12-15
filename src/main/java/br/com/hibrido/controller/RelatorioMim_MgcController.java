@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.lowagie.text.Document;
@@ -112,27 +113,44 @@ public class RelatorioMim_MgcController {
 	}
 
 	// ==========================================================
-	// 🌳 ENDPOINT 1: MAPA DE INVENTÁRIO DE MERCADORIAS (MIM)
-	@GetMapping("/mim")
-	public ResponseEntity<byte[]> gerarMim() {
-		OrigemSistema origem = origemSistemaRepository.findByOrigemSistemaTrueAndUnidadeAtivaTrue()
-				.orElseThrow(() -> new RuntimeException("Nenhuma origem ativa configurada."));
+		// 🌳 ENDPOINT 1: MAPA DE INVENTÁRIO DE MERCADORIAS (MIM)
+		@GetMapping("/mim")
+		public ResponseEntity<byte[]> gerarMim(
+				@RequestParam(name = "filtro", defaultValue = "TODOS") String filtro) {
 
-		List<Produto> produtos = produtoRepository.findAll();
+			OrigemSistema origem = origemSistemaRepository.findByOrigemSistemaTrueAndUnidadeAtivaTrue()
+					.orElseThrow(() -> new RuntimeException("Nenhuma origem ativa configurada."));
 
-		try {
-			ByteArrayOutputStream out = new ByteArrayOutputStream();
-			Document document = new Document(PageSize.A4, 20, 20, 20, 20);
-			PdfWriter.getInstance(document, out);
+			List<Produto> produtos = produtoRepository.findAll();
 
-			document.open();
+			// 🎯 Aplica o filtro de estoque escolhido na tela
+			String subtituloFiltro = "TODOS OS PRODUTOS";
+			if ("COM_ESTOQUE".equalsIgnoreCase(filtro)) {
+				produtos = produtos.stream()
+						.filter(p -> p.getEstoqueAtual() > 0)
+						.toList();
+				subtituloFiltro = "PRODUTOS COM ESTOQUE (> 0)";
+			} else if ("SEM_ESTOQUE".equalsIgnoreCase(filtro)) {
+				produtos = produtos.stream()
+						.filter(p -> p.getEstoqueAtual() <= 0)
+						.toList();
+				subtituloFiltro = "PRODUTOS SEM ESTOQUE (ZERADOS)";
+			}
+			try {
+				ByteArrayOutputStream out = new ByteArrayOutputStream();
+				Document document = new Document(PageSize.A4, 20, 20, 20, 20);
+				PdfWriter.getInstance(document, out);
 
-			// Fontes globais declaradas corretamente
-			Font fontTitulo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16, Color.DARK_GRAY);
-			Paragraph titulo = new Paragraph("📈 MIM - MAPA DE INVENTÁRIO DE MERCADORIA", fontTitulo);
-			titulo.setAlignment(Element.ALIGN_CENTER);
-			titulo.setSpacingAfter(20);
-			document.add(titulo);
+				document.open();
+
+				// Fontes globais declaradas corretamente
+				Font fontTitulo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16, Color.DARK_GRAY);
+				Paragraph titulo = new Paragraph("MIM - MAPA DE INVENTÁRIO DE MERCADORIA (" + subtituloFiltro + ")", fontTitulo);
+				titulo.setAlignment(Element.ALIGN_CENTER);
+				titulo.setSpacingAfter(20);
+				document.add(titulo);
+			
+			
 
 			Font fontHeader = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, Color.WHITE);
 			Font fontCorpo = FontFactory.getFont(FontFactory.HELVETICA, 9, Color.DARK_GRAY);
@@ -237,6 +255,7 @@ public class RelatorioMim_MgcController {
 			e.printStackTrace();
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
+			
 	}
 	private void configurarBordaFina(PdfPCell cell, int alinhamento, Color corFundo, Color corBorda) {
 		cell.setHorizontalAlignment(alinhamento);

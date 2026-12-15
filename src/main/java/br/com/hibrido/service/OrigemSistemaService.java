@@ -37,9 +37,16 @@ public class OrigemSistemaService {
      * com a UF do Fornecedor (Entrada) ou Cliente (Saída).
      */
     public BigDecimal calcularAliquotaPorUf(String ufTerceiro) {
+     
         String ufLocal = obterUfOrigem();
         String ufDestinoOuOrigem = ufTerceiro != null ? ufTerceiro.trim().toUpperCase() : ufLocal;
 
+        if ("EX".equals(ufLocal) || "EX".equals(ufDestinoOuOrigem)) {
+            return BigDecimal.ZERO;
+        }
+      
+        
+        
         // 1. Operação Interna (Mesmo Estado: ex PR -> PR)
         if (ufLocal.equals(ufDestinoOuOrigem)) {
             return switch (ufLocal) {
@@ -66,9 +73,12 @@ public class OrigemSistemaService {
     public OrigemSistema salvar(OrigemSistema dados) {
         validarObrigatorios(dados);
 
-        String docLimpo = dados.getCnpj().replaceAll("\\D", "");
-        if (repository.existsByCnpj(docLimpo)) {
-            throw new IllegalArgumentException("Já existe uma unidade cadastrada com este CPF/CNPJ.");
+        String ufLimpa = dados.getUf().trim().toUpperCase();
+        boolean isExterior = "EX".equals(ufLimpa);
+        String docLimpo = normalizarDocumento(dados.getCnpj(), isExterior);
+
+        if (docLimpo != null && repository.existsByCnpj(docLimpo)) {
+            throw new IllegalArgumentException("Já existe uma unidade cadastrada com este documento.");
         }
 
         if (Boolean.TRUE.equals(dados.getOrigemSistema())) {
@@ -76,10 +86,17 @@ public class OrigemSistemaService {
         }
 
         dados.setCnpj(docLimpo);
-        dados.setUf(dados.getUf().trim().toUpperCase());
+        dados.setUf(ufLimpa);
+        dados.setCep(normalizarCep(dados.getCep(), isExterior));
+        dados.setPais(dados.getPais() != null && !dados.getPais().isBlank()
+                ? dados.getPais().trim().toUpperCase() : (isExterior ? "EXTERIOR" : "BRASIL"));
+        dados.setCodigoMoeda(dados.getCodigoMoeda() != null && !dados.getCodigoMoeda().isBlank()
+                ? dados.getCodigoMoeda().trim().toUpperCase() : "BRL");
+        dados.setLocaleMoeda(dados.getLocaleMoeda() != null && !dados.getLocaleMoeda().isBlank()
+                ? dados.getLocaleMoeda().trim() : "pt-BR");
+
         return repository.save(dados);
     }
-
     @Transactional
     public OrigemSistema atualizar(Long id, OrigemSistema dados) {
         validarObrigatorios(dados);
@@ -87,10 +104,15 @@ public class OrigemSistemaService {
         OrigemSistema existente = repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Unidade não encontrada com o ID: " + id));
 
-        String cnpjLimpo = dados.getCnpj().replaceAll("\\D", "");
-        OrigemSistema outro = repository.findByCnpj(cnpjLimpo);
-        if (outro != null && !outro.getId().equals(id)) {
-            throw new IllegalArgumentException("Este CNPJ já pertence a outra unidade.");
+        String ufLimpa = dados.getUf().trim().toUpperCase();
+        boolean isExterior = "EX".equals(ufLimpa);
+        String cnpjLimpo = normalizarDocumento(dados.getCnpj(), isExterior);
+
+        if (cnpjLimpo != null) {
+            OrigemSistema outro = repository.findByCnpj(cnpjLimpo);
+            if (outro != null && !outro.getId().equals(id)) {
+                throw new IllegalArgumentException("Este documento já pertence a outra unidade.");
+            }
         }
 
         if (Boolean.TRUE.equals(dados.getOrigemSistema())) {
@@ -102,13 +124,21 @@ public class OrigemSistemaService {
         existente.setInscricaoEstadual(dados.getInscricaoEstadual());
         existente.setEmail(dados.getEmail());
         existente.setTelefone(dados.getTelefone());
-        existente.setCep(dados.getCep().replaceAll("\\D", ""));
+        existente.setCep(normalizarCep(dados.getCep(), isExterior));
         existente.setLogradouro(dados.getLogradouro());
         existente.setNumero(dados.getNumero());
         existente.setComplemento(dados.getComplemento());
         existente.setBairro(dados.getBairro());
         existente.setCidade(dados.getCidade());
-        existente.setUf(dados.getUf().trim().toUpperCase());
+        existente.setUf(ufLimpa);
+        existente.setPais(dados.getPais() != null && !dados.getPais().isBlank()
+                ? dados.getPais().trim().toUpperCase() : (isExterior ? "EXTERIOR" : "BRASIL"));
+      
+        existente.setCodigoMoeda(dados.getCodigoMoeda() != null && !dados.getCodigoMoeda().isBlank()
+                ? dados.getCodigoMoeda().trim().toUpperCase() : "BRL");
+        existente.setLocaleMoeda(dados.getLocaleMoeda() != null && !dados.getLocaleMoeda().isBlank()
+                ? dados.getLocaleMoeda().trim() : "pt-BR");
+        
         existente.setNotafiscal(dados.getNotafiscal());
         existente.setSerie(dados.getSerie() != null && !dados.getSerie().isBlank() ? dados.getSerie() : "1");
         existente.setUnidadeAtiva(dados.getUnidadeAtiva() != null ? dados.getUnidadeAtiva() : true);
@@ -147,31 +177,40 @@ public class OrigemSistemaService {
             }
         });
     }
-
     private void validarObrigatorios(OrigemSistema o) {
         if (o.getNome() == null || o.getNome().isBlank()) {
             throw new IllegalArgumentException("O Nome / Razão Social da unidade é obrigatório.");
         }
-       // if (o.getCnpj() == null || o.getCnpj().replaceAll("\\D", "").length() != 14) {
-       //     throw new IllegalArgumentException("Informe um CNPJ válido com 14 dígitos.");
-       // }
-        String documento = o.getCnpj() == null
-                ? ""
-                : o.getCnpj().replaceAll("\\D", "");
-
-        if (documento.length() != 11 && documento.length() != 14) {
-            throw new IllegalArgumentException(
-                    "Informe um CPF com 11 dígitos ou CNPJ com 14 dígitos."
-            );
-        }
-        
-        
-        
         if (o.getUf() == null || o.getUf().trim().length() != 2) {
             throw new IllegalArgumentException("A UF da unidade é obrigatória.");
         }
+
+        boolean isExterior = "EX".equalsIgnoreCase(o.getUf().trim());
+        if (!isExterior) {
+            String documento = o.getCnpj() == null ? "" : o.getCnpj().replaceAll("\\D", "");
+            if (documento.length() != 11 && documento.length() != 14) {
+                throw new IllegalArgumentException("Informe um CPF com 11 dígitos ou CNPJ com 14 dígitos.");
+            }
+        }
+
         if (o.getNotafiscal() == null || o.getNotafiscal().isBlank()) {
             throw new IllegalArgumentException("O número inicial da Nota Fiscal é obrigatório.");
         }
     }
+
+    private String normalizarDocumento(String doc, boolean isExterior) {
+        if (doc == null || doc.isBlank()) return null;
+        if (isExterior) return doc.trim().toUpperCase();
+        String limpo = doc.replaceAll("\\D", "");
+        return limpo.isEmpty() ? null : limpo;
+    }
+
+    private String normalizarCep(String cep, boolean isExterior) {
+        if (cep == null || cep.isBlank()) return null;
+        if (isExterior) return cep.trim().toUpperCase();
+        String limpo = cep.replaceAll("\\D", "");
+        return limpo.isEmpty() ? null : limpo;
+    }
 }
+
+   

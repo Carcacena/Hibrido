@@ -1,37 +1,22 @@
 CREATE TABLE origemsistema (
-
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-
     nome VARCHAR(150) NOT NULL,
-
-    cnpj VARCHAR(14) NOT NULL UNIQUE,
-
-    inscricao_estadual VARCHAR(15),
-
+    cnpj VARCHAR(20) NULL UNIQUE,
+    inscricao_estadual VARCHAR(15) NULL,
     email VARCHAR(100),
-
     telefone VARCHAR(20),
-
-    cep VARCHAR(8) NOT NULL,
-
+    cep VARCHAR(15) NULL,
     logradouro VARCHAR(150) NOT NULL,
-
     numero VARCHAR(20) NOT NULL,
-
     complemento VARCHAR(100),
-
     bairro VARCHAR(80) NOT NULL,
-
     cidade VARCHAR(100) NOT NULL,
-
     uf VARCHAR(2) NOT NULL,
-
+    pais VARCHAR(60) NOT NULL DEFAULT 'BRASIL',
+    codigo_moeda VARCHAR(10) NOT NULL DEFAULT 'BRL',
+    locale_moeda VARCHAR(10) NOT NULL DEFAULT 'pt-BR',
     notafiscal VARCHAR(20) NOT NULL,
-
     serie VARCHAR(10) NOT NULL DEFAULT '1',
-
     unidade_ativa BOOLEAN NOT NULL DEFAULT TRUE,
-
     origem_sistema BOOLEAN NOT NULL DEFAULT FALSE
-
 );

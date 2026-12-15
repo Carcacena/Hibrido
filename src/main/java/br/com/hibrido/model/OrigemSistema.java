@@ -25,9 +25,9 @@ public class OrigemSistema {
     @Column(nullable = false, length = 150)
     private String nome;
 
-    @Column(nullable = false, unique = true, length = 14)
+    @Column(nullable = true, unique = true, length = 20)
     private String cnpj;
-
+    
     @Column(name = "inscricao_estadual", length = 15)
     private String inscricaoEstadual;
 
@@ -37,9 +37,9 @@ public class OrigemSistema {
     @Column(length = 20)
     private String telefone;
 
-    @Column(nullable = false, length = 8)
+    @Column(nullable = true, length = 15)
     private String cep;
-
+    
     @Column(nullable = false, length = 150)
     private String logradouro;
 
@@ -69,4 +69,26 @@ public class OrigemSistema {
 
     @Column(name = "origem_sistema", nullable = false)
     private Boolean origemSistema = false;
+ 
+   
+    
+    @Column(nullable = false, length = 60)
+    private String pais = "BRASIL";
+
+    @Column(name = "codigo_moeda", nullable = false, length = 10)
+    private String codigoMoeda = "BRL";
+  
+    @Column(name = "locale_moeda", nullable = false, length = 10)
+    private String localeMoeda = "pt-BR";
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }
