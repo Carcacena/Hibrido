@@ -15,19 +15,11 @@
 		}
 
 		body {
-
 			margin: 0;
 			min-height: 100vh;
-
 			font-family: Arial, sans-serif;
-
-			background:
-				linear-gradient(135deg,
-					#172b3a,
-					#24495a,
-					#234d38);
-
-			color: white;
+			background: #325040; /* Verde-musgo claro igual ao fundo da Entrada de Produto */
+			color: #eef5f0;
 		}
 
 		.pagina {
@@ -71,25 +63,11 @@
 		}
 
 		.card {
-
-			background:
-				rgba(0, 0, 0, 0.32);
-
-			border:
-				1px solid rgba(255,
-					255,
-					255,
-					0.08);
-
+			background:#355241;
+			border: 1px solid #355241;
 			border-radius: 10px;
-
 			padding: 12px;
-
-			box-shadow:
-				0 8px 20px rgba(0,
-					0,
-					0,
-					0.28);
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 		}
 
 		.card small {
@@ -104,73 +82,53 @@
 		}
 
 		.card strong {
-
 			display: block;
-
 			margin-top: 5px;
-
 			font-family: monospace;
-
 			font-size: 20px;
-
-			color: #5eff5e;
+			color: #81c784; /* Verde-claro suave sem cansar a vista */
 		}
 
 		.filtros {
-
-			background:
-				rgba(0, 0, 0, 0.30);
-
+			/* background: #18261e; */
+			background:  #eef5f0;
+			border: 1px solid #355241;
 			border-radius: 10px;
-
 			padding: 10px;
-
 			margin-bottom: 12px;
-
 			display: grid;
-
 			grid-template-columns: repeat(3, 1fr);
-
 			gap: 10px;
 		}
 
+		
 		input,
 		select {
-
 			width: 100%;
-
-			background:
-				rgba(255, 255, 255, 0.05);
-
-			color: white;
-
-			border:
-				1px solid rgba(255,
-					255,
-					255,
-					0.15);
-
+			background: #ffffff !important;
+			color: #18261e !important;
+			border: 1px solid #3d5a49;
 			border-radius: 6px;
-
 			padding: 8px;
-
+			font-weight: bold;
 			outline: none;
 		}
+
+		select option {
+			background: #ffffff;
+			color: #18261e;
+		}
+		
 
 		select option {
 			color: black;
 		}
 
 		.painel {
-
-			background:
-				rgba(0, 0, 0, 0.35);
-
+			background: #18261e;
+			border: 1px solid #355241;
 			border-radius: 12px;
-
-			box-shadow:
-				0 12px 30px rgba(0, 0, 0, 0.35);
-
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 			overflow: hidden;
 		}
 
@@ -201,15 +159,11 @@
 		}
 
 		.cliente {
-
 			margin-bottom: 8px;
-
 			border-radius: 8px;
-
 			overflow: hidden;
-
-			background:
-				rgba(255, 255, 255, 0.025);
+			background: #121d17;
+			border: 1px solid #2a4234;
 		}
 
 		.cliente-cabecalho {
@@ -224,10 +178,9 @@
 		}
 
 		.cliente-cabecalho:hover {
-
-			background:
-				rgba(255, 255, 255, 0.05);
+			background: #22352a;
 		}
+
 
 		.nota {
 
@@ -279,11 +232,8 @@
 		}
 
 		.valor {
-
-			color: #5eff5e;
-
+			color: #81c784;
 			font-family: monospace;
-
 			font-weight: bold;
 		}
 
@@ -345,11 +295,14 @@
 			color: white;
 		}
 
+		.btn-voltar:hover {
+			background: #2d4638;
+		}
+		
 		.btn-voltar {
-
-			background: #34495e;
-
-			color: white;
+			background: #22352a;
+			border: 1px solid #4d755e;
+			color: #eef5f0;
 		}
 
 		.rodape {
