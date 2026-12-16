@@ -99,6 +99,8 @@ function acionarIncluir() {
     document.getElementById("btnSalvar").textContent = "Salvar Fornecedor";
     document.querySelectorAll("#tabelaFornecedores tr").forEach(r => r.classList.remove("selecionado"));
 
+    if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+
     bloquearFormulario(false);
     ajustarTipoFormulario();
 

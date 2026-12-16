@@ -17,7 +17,8 @@
 			height: 100vh;
 			overflow: hidden;
 			color: #eef5f0;
-			background-color: #23382c; /* Verde-musgo padrão SIAFI */
+			background-color: #23382c;
+			/* Verde-musgo padrão SIAFI */
 			background-repeat: no-repeat;
 			background-position: center center;
 			background-attachment: fixed;
@@ -40,7 +41,7 @@
 		}
 
 		/* 🔐 LOGIN */
-	
+
 		.login-box {
 			position: absolute;
 			top: 50%;
@@ -63,7 +64,7 @@
 			color: #81c784;
 			letter-spacing: 0.5px;
 		}
-		
+
 
 		input {
 			width: 100%;
@@ -115,21 +116,21 @@
 
 		/* 🖼️ SLIDESHOW (CANTO SUPERIOR ESQUERDO) */
 		.foto-frame {
-					position: fixed;
-					top: 15px;
-					left: 15px;
-					width: 260px;
-					height: 260px;
-					min-width: 180px;
-					min-height: 180px;
-					max-width: 85vw;
-					max-height: 85vh;
-					resize: both;
-					overflow: hidden;
-					border-radius: 12px;
-					z-index: 3;
-					display: none;
-				}
+			position: fixed;
+			top: 15px;
+			left: 15px;
+			width: 260px;
+			height: 260px;
+			min-width: 180px;
+			min-height: 180px;
+			max-width: 85vw;
+			max-height: 85vh;
+			resize: both;
+			overflow: hidden;
+			border-radius: 12px;
+			z-index: 3;
+			display: none;
+		}
 
 		.foto-frame img {
 			width: 100%;
@@ -163,13 +164,12 @@
 				left: 10px;
 			}
 		}
-		
-		
+
+
 		.btn-sair {
-		    background: #ef4444; /* Vermelho moderno (Tailwind Red 500) */
+			background: #ef4444;
+			/* Vermelho moderno (Tailwind Red 500) */
 		}
-		
-		
 	</style>
 </head>
 
@@ -184,73 +184,140 @@
 	</div>
 
 	<!-- 🔐 LOGIN -->
-	<div class="login-box" id="loginBox">
-		<h3>🔐 Acesso ao Sistema</h3>
-		<form id="formLogin" autocomplete="off" onsubmit="logar(event)">
-			<input type="text" id="login" placeholder="Login" autocomplete="off" required>
-			<input type="password" id="senha" placeholder="Senha" autocomplete="new-password" required>
-			<button type="submit">Entrar</button>
-			<button type="button" class="btn-sair" onclick="sair()">Limpar / Sair</button>
-		</form>
-	</div>
-	
+		<div class="login-box" id="loginBox">
+			<h3 data-i18n="titulo_login">🔐 Acesso ao Sistema</h3>
+			<form id="formLogin" autocomplete="off" onsubmit="logar(event)">
+				<input type="text" id="login" placeholder="Login" data-i18n-placeholder="ph_login" autocomplete="off" required>
+				<input type="password" id="senha" placeholder="Senha" data-i18n-placeholder="ph_senha" autocomplete="new-password" required>
+				<button type="submit" data-i18n="btn_entrar">Entrar</button>
+				<button type="button" class="btn-sair" onclick="sair()" data-i18n="btn_limpar">Limpar / Sair</button>
+			</form>
+		</div>
+
 	</div>
 
-		
-		<!-- ℹ️ BOTÃO SOBRE O SISTEMA (Fora do modal, visível no canto superior direito) -->
-		<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='flex'"
-			style="position: fixed; top: 18px; right: 20px; width: auto !important; min-width: unset !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6);">
+	<!-- ℹ️ BOTÃO SOBRE O SISTEMA (Fora do modal, visível no canto superior direito) -->
+		<button type="button" data-i18n="btn_sobre" onclick="document.getElementById('modalSobreSistema').style.display='flex'"
+			style="position: fixed; top: 18px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6);">
 			ℹ️ Sobre o Sistema
 		</button>
 
-			<!-- 🏛️ JANELA MODAL SOBRE O SISTEMA -->
-			<div id="modalSobreSistema" onclick="if(event.target === this) this.style.display='none'"
-				style="display: none; position: fixed; inset: 0; background: rgba(15, 25, 19, 0.85); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
-				<div style="background: #18261e; color: #eef5f0; border: 2px solid #81c784; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.75); font-family: Arial, sans-serif; line-height: 1.5; text-align: left;">
-					
-					<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #355241; padding-bottom: 10px; margin-bottom: 14px;">
-						<h3 style="margin: 0; color: #81c784; font-size: 18px;">🏛️ Sistema Controle Híbrido</h3>
-						<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
-							style="width: auto !important; background: #c0392b; color: #eef5f0; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer;">X</button>
-					</div>
+	<!-- 🎵 BOTÃO MÚSICA AMBIENTE (Logo abaixo do botão "Sobre o Sistema" no canto superior direito) -->
+	<button type="button" id="btnTogglePainelMusica" onclick="alternarPainelMusica()"
+		style="position: fixed; top: 62px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); text-align: center; transition: 0.2s;">
+		🎵 Música: OFF
+	</button>
 
-					<p style="margin: 0 0 12px 0; font-size: 14px; color: #d5e2d9;">
-						Plataforma corporativa modular desenvolvida em arquitetura <strong>MVC Híbrida</strong> para gestão integrada de cadastros unificados, estoque, lotes, perfumaria, materiais, balcão de vendas e apuração fiscal.
-					</p>
+	<!-- 📻 PAINEL DISCRETO SPOTIFY / MP3 (Abre alinhado à direita, sem cobrir a foto nem o login) -->
+	
+	
+	<div id="painelMusicaLoja"
+		style="display: none; position: fixed; top: 106px; right: 20px; width: 320px; z-index: 9998; background: rgba(24, 38, 30, 0.96); color: #eef5f0; border: 1px solid #81c784; border-radius: 8px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); font-size: 12px; box-sizing: border-box; backdrop-filter: blur(4px);">	
+		<div
+			style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dashed rgba(129, 199, 132, 0.35); padding-bottom: 8px;">
+			<div style="display: flex; gap: 6px;">
+				<button type="button" id="tabMp3" onclick="selecionarModoAudio('MP3')"
+					style="background: #27ae60; color: white; border: none; border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px;">
+					MP3
+				</button>
+				<button type="button" id="tabSpotify" onclick="selecionarModoAudio('SPOTIFY')"
+					style="background: #2a3f33; color: #b7c9be; border: 1px solid #355241; border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px;">
+					Spotify
+				</button>
+			</div>
+			<button type="button" id="btnLigaDesligaSom" onclick="toggleLigarDesligarSom()"
+				style="background: #27ae60; color: white; border: none; border-radius: 4px; padding: 5px 11px; font-weight: bold; cursor: pointer; font-size: 11px; letter-spacing: 0.5px;">
+				▶ Ligar
+			</button>
+		</div>
 
-					<div style="background: #121d17; border-left: 3px solid #81c784; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13px;">
-						<strong style="color: #81c784;">⚙️ Stack & Infraestrutura Tecnológica:</strong>
-						<ul style="margin: 6px 0 0 18px; padding: 0; color: #d5e2d9;">
-							<li><strong>Back-end:</strong> Java, Spring Boot, Spring Security (JWT) & Project Lombok</li>
-							<li><strong>Banco de Dados:</strong> MySQL 8 / 9 & Spring Data JPA / Hibernate</li>
-							<li><strong>Front-end:</strong> HTML5, CSS3 Responsivo (PC & Mobile) e JavaScript ES6+</li>
-							<li><strong>Ambiente & Nuvem:</strong> Linux Fedora, GitHub & Deploy Contínuo Railway</li>
-						</ul>
-					</div>
+		<!-- MODO 1: MP3 -->
+		<div id="boxMp3">
+			<label for="inputArquivoMp3"
+				style="display: block; margin-bottom: 5px; color: #81c784; font-weight: bold; font-size: 11px;">
+				📂 Selecionar música do computador:
+			</label>
+			<input type="file" id="inputArquivoMp3" accept="audio/mp3,audio/*" onchange="carregarMp3Local(this)"
+				style="width: 100%; font-size: 11px; margin-bottom: 8px; color: #eef5f0;">
+			<audio id="playerMp3" controls loop style="width: 100%; height: 32px; border-radius: 4px;"></audio>
+		</div>
 
-					<div style="background: #121d17; border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 13px;">
-						<div style="margin-bottom: 6px;">
-							<strong style="color: #fbbf24;">👨‍💻 Equipe Técnica & Idealização:</strong><br>
-							<span style="color: #eef5f0;">José Gouvêa de Paula, Luna e Judia</span>
-						</div>
-						<div>
-							<strong style="color: #4ade80;">✨ Inteligência Artificial & Auditoria de Código:</strong><br>
-							<span style="color: #d5e2d9;">
-								<strong>Magia Absoluta IA (Google Gemini)</strong> — Co-arquitetura, auditoria linha a linha, refatoração de regras de negócio, sincronização de banco de dados e otimização contínua em parceria com a equipe técnica.
-							</span>
-						</div>
-					</div>
+		<!-- MODO 2: SPOTIFY -->
+		<div id="boxSpotify" style="display: none;">
+			<label for="urlSpotifyInput"
+				style="display: block; margin-bottom: 5px; color: #81c784; font-weight: bold; font-size: 11px;">
+				🎧 Link da Playlist (opcional):
+			</label>
+			<input type="text" id="urlSpotifyInput" placeholder="Cole o link do Spotify aqui..."
+				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #355241; background: #121d17; color: #eef5f0; margin-bottom: 8px; font-size: 11px; box-sizing: border-box;">
+			<iframe id="iframeSpotifyLogin" style="border-radius: 6px;" src="" width="100%" height="80" frameborder="0"
+				allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+		</div>
 
-					<div style="text-align: right; margin-top: 16px;">
-						<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
-							style="width: auto !important; background: #27ae60; color: #eef5f0; border: none; border-radius: 6px; padding: 8px 18px; font-weight: bold; cursor: pointer;">Fechar</button>
-					</div>
+		<div
+			style="font-size: 10px; color: #b7c9be; margin-top: 8px; line-height: 1.3; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px;">
+			⚠️ Uso comercial sujeito a direitos autorais (ECAD) ou assinatura corporativa.
+		</div>
+	</div>
+
+
+
+	<!-- 🏛️ JANELA MODAL SOBRE O SISTEMA -->
+	<div id="modalSobreSistema" onclick="if(event.target === this) this.style.display='none'"
+		style="display: none; position: fixed; inset: 0; background: rgba(15, 25, 19, 0.85); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
+		<div
+			style="background: #18261e; color: #eef5f0; border: 2px solid #81c784; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.75); font-family: Arial, sans-serif; line-height: 1.5; text-align: left;">
+
+			<div
+				style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #355241; padding-bottom: 10px; margin-bottom: 14px;">
+				<h3 style="margin: 0; color: #81c784; font-size: 18px;">🏛️ Sistema Controle Híbrido</h3>
+				<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
+					style="width: auto !important; background: #c0392b; color: #eef5f0; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer;">X</button>
+			</div>
+
+			<p style="margin: 0 0 12px 0; font-size: 14px; color: #d5e2d9;">
+				Plataforma corporativa modular desenvolvida em arquitetura <strong>MVC Híbrida</strong> para gestão
+				integrada de cadastros unificados, estoque, lotes, perfumaria, materiais, balcão de vendas e apuração
+				fiscal.
+			</p>
+
+			<div
+				style="background: #121d17; border-left: 3px solid #81c784; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 13px;">
+				<strong style="color: #81c784;">⚙️ Stack & Infraestrutura Tecnológica:</strong>
+				<ul style="margin: 6px 0 0 18px; padding: 0; color: #d5e2d9;">
+					<li><strong>Back-end:</strong> Java, Spring Boot, Spring Security (JWT) & Project Lombok</li>
+					<li><strong>Banco de Dados:</strong> MySQL 8 / 9 & Spring Data JPA / Hibernate</li>
+					<li><strong>Front-end:</strong> HTML5, CSS3 Responsivo (PC & Mobile) e JavaScript ES6+</li>
+					<li><strong>Ambiente & Nuvem:</strong> Linux Fedora, GitHub & Deploy Contínuo Railway</li>
+				</ul>
+			</div>
+
+			<div
+				style="background: #121d17; border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 13px;">
+				<div style="margin-bottom: 6px;">
+					<strong style="color: #fbbf24;">👨‍💻 Equipe Técnica & Idealização:</strong><br>
+					<span style="color: #eef5f0;">José Gouvêa de Paula, Luna e Judia</span>
+				</div>
+				<div>
+					<strong style="color: #4ade80;">✨ Inteligência Artificial & Auditoria de Código:</strong><br>
+					<span style="color: #d5e2d9;">
+						<strong>Magia Absoluta IA (Google Gemini)</strong> — Co-arquitetura, auditoria linha a linha,
+						refatoração de regras de negócio, sincronização de banco de dados e otimização contínua em
+						parceria com a equipe técnica.
+					</span>
 				</div>
 			</div>
 
-			<footer>Sistema Controle Híbrido</footer>
+			<div style="text-align: right; margin-top: 16px;">
+				<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
+					style="width: auto !important; background: #27ae60; color: #eef5f0; border: none; border-radius: 6px; padding: 8px 18px; font-weight: bold; cursor: pointer;">Fechar</button>
+			</div>
+		</div>
+	</div>
 
-			
+	<footer>Sistema Controle Híbrido</footer>
+
+
 
 	<script src="appLogin.js"></script>
 	<script>
@@ -306,68 +373,68 @@
 					quadro.style.display = "block";
 
 					if (fotosMiniaturas.length > 1) {
-											let pausado = false;
-											let larguraAntes = 0;
-											let alturaAntes = 0;
+						let pausado = false;
+						let larguraAntes = 0;
+						let alturaAntes = 0;
 
-											quadro.style.cursor = "pointer";
-											quadro.title = "Clique: próxima | Duplo clique: expandir | Canto inferior direito: puxar";
-											img.style.transition = "opacity 0.4s ease, transform 0.3s ease";
+						quadro.style.cursor = "pointer";
+						quadro.title = "Clique: próxima | Duplo clique: expandir | Canto inferior direito: puxar";
+						img.style.transition = "opacity 0.4s ease, transform 0.3s ease";
 
-											const trocarFoto = () => {
-												img.style.opacity = 0;
-												setTimeout(() => {
-													indiceAtual = (indiceAtual + 1) % fotosMiniaturas.length;
-													img.src = fotosMiniaturas[indiceAtual].caminho;
-													leg.innerText = fotosMiniaturas[indiceAtual].titulo || fotosMiniaturas[indiceAtual].nomeArquivo;
-													img.style.opacity = 1;
-												}, 400);
-											};
+						const trocarFoto = () => {
+							img.style.opacity = 0;
+							setTimeout(() => {
+								indiceAtual = (indiceAtual + 1) % fotosMiniaturas.length;
+								img.src = fotosMiniaturas[indiceAtual].caminho;
+								leg.innerText = fotosMiniaturas[indiceAtual].titulo || fotosMiniaturas[indiceAtual].nomeArquivo;
+								img.style.opacity = 1;
+							}, 400);
+						};
 
-											let timer = setInterval(() => {
-												if (!pausado) trocarFoto();
-											}, 15000);
+						let timer = setInterval(() => {
+							if (!pausado) trocarFoto();
+						}, 15000);
 
-											// Pausa e dá um leve zoom ao passar o mouse
-											quadro.addEventListener("mouseenter", () => {
-												pausado = true;
-												img.style.transform = "scale(1.04)";
-											});
+						// Pausa e dá um leve zoom ao passar o mouse
+						quadro.addEventListener("mouseenter", () => {
+							pausado = true;
+							img.style.transform = "scale(1.04)";
+						});
 
-											// Volta a rodar ao tirar o mouse
-											quadro.addEventListener("mouseleave", () => {
-												pausado = false;
-												img.style.transform = "scale(1)";
-											});
+						// Volta a rodar ao tirar o mouse
+						quadro.addEventListener("mouseleave", () => {
+							pausado = false;
+							img.style.transform = "scale(1)";
+						});
 
-											// Guarda o tamanho antes de você segurar o clique para puxar
-											quadro.addEventListener("mousedown", () => {
-												larguraAntes = quadro.offsetWidth;
-												alturaAntes = quadro.offsetHeight;
-											});
+						// Guarda o tamanho antes de você segurar o clique para puxar
+						quadro.addEventListener("mousedown", () => {
+							larguraAntes = quadro.offsetWidth;
+							alturaAntes = quadro.offsetHeight;
+						});
 
-											// Avança na hora ao clicar (só se não tiver puxado a borda)
-											quadro.addEventListener("click", () => {
-												if (quadro.offsetWidth !== larguraAntes || quadro.offsetHeight !== alturaAntes) return;
-												trocarFoto();
-												clearInterval(timer);
-												timer = setInterval(() => {
-													if (!pausado) trocarFoto();
-												}, 15000);
-											});
+						// Avança na hora ao clicar (só se não tiver puxado a borda)
+						quadro.addEventListener("click", () => {
+							if (quadro.offsetWidth !== larguraAntes || quadro.offsetHeight !== alturaAntes) return;
+							trocarFoto();
+							clearInterval(timer);
+							timer = setInterval(() => {
+								if (!pausado) trocarFoto();
+							}, 15000);
+						});
 
-											// Duplo clique expande para 500x500 ou volta para 260x260
-											quadro.addEventListener("dblclick", () => {
-												if (quadro.offsetWidth < 400) {
-													quadro.style.width = "500px";
-													quadro.style.height = "500px";
-												} else {
-													quadro.style.width = "260px";
-													quadro.style.height = "260px";
-												}
-											});
-										}
-									}
+						// Duplo clique expande para 500x500 ou volta para 260x260
+						quadro.addEventListener("dblclick", () => {
+							if (quadro.offsetWidth < 400) {
+								quadro.style.width = "500px";
+								quadro.style.height = "500px";
+							} else {
+								quadro.style.width = "260px";
+								quadro.style.height = "260px";
+							}
+						});
+					}
+				}
 			} catch (erro) {
 				console.error("Erro ao carregar slideshow:", erro);
 			}
@@ -379,5 +446,88 @@
 
 	</script>
 </body>
+
+<script>
+	let somLojaLigado = false;
+	let modoAudioAtual = "MP3";
+
+	function alternarPainelMusica() {
+		const painel = document.getElementById("painelMusicaLoja");
+		painel.style.display = painel.style.display === "none" ? "block" : "none";
+	}
+
+	function selecionarModoAudio(modo) {
+		modoAudioAtual = modo;
+		document.getElementById("boxMp3").style.display = modo === "MP3" ? "block" : "none";
+		document.getElementById("boxSpotify").style.display = modo === "SPOTIFY" ? "block" : "none";
+
+		document.getElementById("tabMp3").style.background = modo === "MP3" ? "#27ae60" : "#2a3f33";
+		document.getElementById("tabSpotify").style.background = modo === "SPOTIFY" ? "#1db954" : "#2a3f33";
+
+		if (somLojaLigado) {
+			somLojaLigado = false;
+			toggleLigarDesligarSom();
+		}
+	}
+
+	function carregarMp3Local(input) {
+		if (input.files && input.files[0]) {
+			const player = document.getElementById("playerMp3");
+			player.src = URL.createObjectURL(input.files[0]);
+			if (somLojaLigado) player.play();
+		}
+	}
+
+	function toggleLigarDesligarSom() {
+		somLojaLigado = !somLojaLigado;
+		const btnTopo = document.getElementById("btnTogglePainelMusica");
+		const btnAcao = document.getElementById("btnLigaDesligaSom");
+		const playerMp3 = document.getElementById("playerMp3");
+		const iframeSpotify = document.getElementById("iframeSpotifyLogin");
+
+		if (somLojaLigado) {
+			btnTopo.innerHTML = "🎵 Música: <span style='color:#4af37a;'>ON</span>";
+			btnAcao.textContent = "⏹ Desligar";
+			btnAcao.style.background = "#c0392b";
+
+			if (modoAudioAtual === "MP3") {
+				iframeSpotify.src = "";
+				if (!playerMp3.src) {
+					alert("Selecione um arquivo MP3 no botão 'Escolher arquivo' primeiro.");
+					somLojaLigado = false;
+					btnTopo.innerHTML = "🎵 Música: OFF";
+					btnAcao.textContent = "▶ Ligar";
+					btnAcao.style.background = "#27ae60";
+					return;
+				}
+				playerMp3.play();
+			} else {
+				playerMp3.pause();
+				const link = document.getElementById("urlSpotifyInput").value.trim();
+				const host = ["open", "spotify", "com"].join(".");
+				const dominioNormal = "https://" + host + "/";
+				const dominioEmbed = "https://" + host + "/embed/";
+				const playlistPadrao = dominioEmbed + "playlist/37i9dQZF1DX4sWSpwq3LiO";
+
+				let embedUrl = playlistPadrao;
+				if (link.includes("/embed/")) {
+					embedUrl = link;
+				} else if (link.includes(dominioNormal)) {
+					embedUrl = link.replace(dominioNormal, dominioEmbed);
+				}
+
+				iframeSpotify.src = embedUrl;
+			}
+		} else {
+			btnTopo.innerHTML = "🎵 Música: OFF";
+			btnAcao.textContent = "▶ Ligar";
+			btnAcao.style.background = "#27ae60";
+			playerMp3.pause();
+			iframeSpotify.src = "";
+		}
+	}
+</script>
+			<script src="/idiomas/idiomas.js"></script>
+
 
 </html>

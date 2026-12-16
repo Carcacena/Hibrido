@@ -389,7 +389,7 @@
 
 <body>
 	<div class="titulo-pagina" style="max-width: 1300px; margin: 0 auto 15px auto;">
-			<h2 style="margin: 0;">👥 Gerenciamento de Fornecedor</h2>
+			<h2 style="margin: 0;" data-i18n="titulo_ger_fornecedor">👥 Gerenciamento de Fornecedor</h2>
 		</div>
 
 		<div class="container-sistema">
@@ -398,34 +398,34 @@
 			     ========================================== -->
 			<div class="coluna-formulario">
 				<div class="box-custom">
-					<h4 id="tituloFormulario">Cadastrar Fornecedor</h4>
+					<h4 id="tituloFormulario" data-i18n="titulo_cad_fornecedor">Cadastrar Fornecedor</h4>
 					<form id="formFornecedor">
 						<input type="hidden" id="id">
 
 						<div class="campo-grupo">
-							<label for="nome" class="form-label">Nome / Razão Social</label>
+							<label for="nome" class="form-label" data-i18n="lbl_nome_razao">Nome / Razão Social</label>
 							<input type="text" class="form-control" id="nome" required maxlength="150"
 								placeholder="Ex: João da Silva">
 						</div>
 
 						<!-- Seleção do Tipo de Pessoa (Física ou Jurídica) -->
 						<div class="campo-grupo">
-							<label class="form-label">Tipo de Fornecedor:</label>
+							<label class="form-label" data-i18n="lbl_tipo_fornecedor">Tipo de Fornecedor:</label>
 							<div style="display: flex; gap: 15px; margin-bottom: 10px;">
 								<label style="cursor: pointer;">
 									<input type="radio" name="tipoPessoa" value="CPF" checked
-										onclick="ajustarTipoFormulario()"> Física (CPF)
+										onclick="ajustarTipoFormulario()"> <span data-i18n="opt_fisica">Física (CPF)</span>
 								</label>
 								<label style="cursor: pointer;">
 									<input type="radio" name="tipoPessoa" value="CNPJ" 
-										onclick="ajustarTipoFormulario()"> Jurídica (CNPJ)
+										onclick="ajustarTipoFormulario()"> <span data-i18n="opt_juridica">Jurídica (CNPJ)</span>
 								</label>
 							</div>
 						</div>
 
 						<!-- Linha do Documento (CPF/CNPJ) -->
 						<div class="campo-grupo">
-							<label id="label-documento" for="documento" class="form-label">CPF (Apenas números)</label>
+							<label id="label-documento" for="documento" class="form-label" data-i18n="lbl_doc_cpf">CPF (Apenas números)</label>
 							<input type="text" class="form-control" id="documento" required maxlength="18"
 								style="max-width: 220px;"
 								placeholder="Ex: 000.000.000-00" oninput="aplicarMascaraDocumento(this)">
@@ -434,12 +434,12 @@
 						<!-- Linha de Contatos -->
 						<div class="linha-campos">
 							<div class="campo-grupo">
-								<label for="email" class="form-label">E-mail</label>
+								<label for="email" class="form-label" data-i18n="lbl_email">E-mail</label>
 								<input type="email" class="form-control" id="email" maxlength="100"
 									placeholder="Ex: fornecedor@email.com">
 							</div>
 							<div class="campo-grupo">
-								<label for="telefone" class="form-label">Telefone</label>
+								<label for="telefone" class="form-label" data-i18n="lbl_telefone">Telefone</label>
 								<input type="text" class="form-control" id="telefone" maxlength="15"
 									placeholder="Ex: (41) 99999-9999" oninput="aplicarMascaraTelefone(this)">
 							</div>
@@ -448,12 +448,12 @@
 						<!-- Linha de CEP e UF (Padronizada) -->
 						<div class="linha-campos">
 							<div class="campo-grupo" style="flex: 1;">
-								<label for="cep" class="form-label">CEP</label>
+								<label for="cep" class="form-label" data-i18n="lbl_cep">CEP</label>
 								<input type="text" class="form-control" id="cep" required maxlength="10"
 									placeholder="Ex: 80.000-000" oninput="aplicarMascaraCEP(this)">
 							</div>
 							<div class="campo-grupo" style="flex: 1;">
-								<label for="uf" class="form-label">UF</label>
+								<label for="uf" class="form-label" data-i18n="lbl_uf">UF</label>
 								<select class="form-control" id="uf" required></select>
 							</div>
 						</div>
@@ -461,37 +461,37 @@
 						<!-- Linha de Logradouro e Número -->
 						<div class="linha-campos">
 							<div class="campo-grupo" style="flex: 3;">
-								<label for="logradouro" class="form-label">Logradouro / Rua</label>
+								<label for="logradouro" class="form-label" data-i18n="lbl_logradouro">Logradouro / Rua</label>
 								<input type="text" class="form-control" id="logradouro" required maxlength="150"
 									placeholder="Ex: Rua das Flores">
 							</div>
 							<div class="campo-grupo" style="flex: 1;">
-								<label for="numero" class="form-label">Número</label>
+								<label for="numero" class="form-label" data-i18n="lbl_numero">Número</label>
 								<input type="text" class="form-control" id="numero" required maxlength="20"
 									placeholder="Ex: 100">
 							</div>
 						</div>
 
 						<div class="campo-grupo">
-							<label for="complemento" class="form-label">Complemento</label>
+							<label for="complemento" class="form-label" data-i18n="lbl_complemento">Complemento</label>
 							<input type="text" class="form-control" id="complemento" maxlength="100"
 								placeholder="Ex: Apto 301">
 						</div>
 
 						<div class="linha-campos">
 							<div class="campo-grupo">
-								<label for="bairro" class="form-label">Bairro</label>
+								<label for="bairro" class="form-label" data-i18n="lbl_bairro">Bairro</label>
 								<input type="text" class="form-control" id="bairro" required maxlength="80"
 									placeholder="Ex: Batel">
 							</div>
 							<div class="campo-grupo">
-								<label for="cidade" class="form-label">Cidade</label>
+								<label for="cidade" class="form-label" data-i18n="lbl_cidade">Cidade</label>
 								<input type="text" class="form-control" id="cidade" required maxlength="100"
 									placeholder="Ex: Curitiba">
 							</div>
 						</div>
 
-						<button type="submit" class="btn-salvar-form" id="btnSalvar">Salvar Fornecedor</button>
+						<button type="submit" class="btn-salvar-form" id="btnSalvar" data-i18n="btn_salvar_fornecedor">Salvar Fornecedor</button>
 					</form>
 				</div>
 			</div>
@@ -502,22 +502,22 @@
 			<!-- Listagem de Fornecedores -->
 			<div class="coluna-tabela">
 				<div class="box-custom">
-					<h4>Fornecedores Cadastrados</h4>
+					<h4 data-i18n="titulo_lista_fornecedor">Fornecedores Cadastrados</h4>
 					<div class="tabela-container-scroll">
 						<table class="table-custom">
 							<thead>
 								<tr>
 									<th>ID</th>
-									<th>Nome / Razão Social</th>
-									<th>CPF / CNPJ</th>
-									<th>Telefone</th>
-									<th>E-mail</th>
-									<th>CEP</th>
-									<th>UF</th>
-									<th>Logradouro</th>
-									<th>Número</th>
-									<th>Bairro</th>
-									<th>Cidade</th>
+									<th data-i18n="lbl_nome_razao">Nome / Razão Social</th>
+									<th data-i18n="th_doc">CPF / CNPJ</th>
+									<th data-i18n="lbl_telefone">Telefone</th>
+									<th data-i18n="lbl_email">E-mail</th>
+									<th data-i18n="lbl_cep">CEP</th>
+									<th data-i18n="lbl_uf">UF</th>
+									<th data-i18n="lbl_logradouro">Logradouro</th>
+									<th data-i18n="lbl_numero">Número</th>
+									<th data-i18n="lbl_bairro">Bairro</th>
+									<th data-i18n="lbl_cidade">Cidade</th>
 								</tr>
 							</thead>
 							<tbody id="tabelaFornecedores">
@@ -528,23 +528,25 @@
 				</div>
 			</div>
 		</div>
-	<!-- 👑 QUADRO VERTICAL FLUTUANTE ARRASTÁVEL -->
-	<div id="meuPainelFlutuante" class="painel-flutuante">
-		<div id="meuPainelHeader" class="painel-header">::: MENU :::</div>
-		<div class="painel-corpo">
-			<button class="btn-menu-vertical btn-incluir"
-				 onclick="acionarIncluir()"><u>I</u>ncluir</button>
-				 
-			<button class="btn-menu-vertical btn-alterar" onclick="acionarAlterar()"><u>A</u>lterar</button>
-			<button class="btn-menu-vertical btn-excluir" onclick="acionarExcluir()"><u>E</u>xcluir</button>
-			<button class="btn-menu-vertical btn-voltar"
-				onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
-		</div>
-	</div>
+		<!-- 👑 QUADRO VERTICAL FLUTUANTE ARRASTÁVEL -->
+			<div id="meuPainelFlutuante" class="painel-flutuante">
+				<div id="meuPainelHeader" class="painel-header">::: MENU :::</div>
+				<div class="painel-corpo">
+					<button class="btn-menu-vertical btn-incluir" data-i18n="btn_incluir"
+						onclick="acionarIncluir()"><u>I</u>ncluir</button>
+
+					<button class="btn-menu-vertical btn-alterar" data-i18n="btn_alterar"
+						onclick="acionarAlterar()"><u>A</u>lterar</button>
+
+					<button class="btn-menu-vertical btn-excluir" data-i18n="btn_excluir"
+						onclick="acionarExcluir()"><u>E</u>xcluir</button>
+
+					<button class="btn-menu-vertical btn-voltar" data-i18n="btn_voltar"
+						onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
+				</div>
+			</div>
 
 	<!-- Código do comportamento de arrastar o painel -->
-
-	
 	<script>
 			const painel = document.getElementById("meuPainelFlutuante");
 			const header = document.getElementById("meuPainelHeader");
@@ -601,15 +603,10 @@
 			}
 		</script>
 
-	
 	<!-- Injeção dos scripts da casa -->
-	<!-- 🚀 Bastidores 100% afinados, limpos e corrigidos -->
-	
-	<!-- 🚀 Bastidores 100% afinados, limpos e corrigidos -->
-		<!--<script src="/componentes-js/utils.js"></script>-->
 		<script src="/modelagem_cpf_cnpj_uf_cep/modelagemCadastro.js"></script>
 		<script src="/fornecedores/appFornecedor.js"></script>
-	
+		<script src="/idiomas/idiomas.js"></script>
 </body>
 
 </html>
