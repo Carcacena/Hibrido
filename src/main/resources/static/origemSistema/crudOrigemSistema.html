@@ -63,7 +63,8 @@
 
 		body {
 			font-family: Arial, sans-serif;
-			background: #23382c; /* Verde-musgo padrão SIAFI */
+			background: #23382c;
+			/* Verde-musgo padrão SIAFI */
 			color: #eef5f0;
 			min-height: 100vh;
 			padding: 30px 20px;
@@ -72,14 +73,15 @@
 		}
 
 		.box-custom {
-			background: #18261e; /* Verde-escuro do cartão central */
+			background: #18261e;
+			/* Verde-escuro do cartão central */
 			border: 1px solid #355241;
 			padding: 25px;
 			border-radius: 8px;
 			box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 			box-sizing: border-box;
 		}
-	
+
 
 		h2,
 		h4 {
@@ -158,6 +160,7 @@
 			text-transform: uppercase;
 			letter-spacing: 1.5px;
 		}
+
 		.btn-salvar-form {
 			width: 100%;
 			background: #27ae60;
@@ -181,22 +184,22 @@
 		   🌎 ESTILOS PARA MODO ORIGEM INTERNACIONAL
 		   ========================================================= */
 		.campo-oculto {
-		    display: none !important;
+			display: none !important;
 		}
 
 		.badge-internacional {
-		    background: #1b4f72;
-		    color: #aed6f1;
-		    border: 1px solid #3498db;
-		    padding: 3px 8px;
-		    border-radius: 4px;
-		    font-size: 11px;
-		    font-weight: bold;
-		    text-transform: uppercase;
-		    display: inline-block;
-		    margin-left: 8px;
+			background: #1b4f72;
+			color: #aed6f1;
+			border: 1px solid #3498db;
+			padding: 3px 8px;
+			border-radius: 4px;
+			font-size: 11px;
+			font-weight: bold;
+			text-transform: uppercase;
+			display: inline-block;
+			margin-left: 8px;
 		}
-		
+
 		.table-custom td {
 			padding: 12px 10px;
 			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -211,6 +214,7 @@
 			color: white;
 			text-align: left;
 		}
+
 		.table-custom th {
 			background: #121d17;
 			color: #81c784;
@@ -311,300 +315,308 @@
 		/* =========================================================
 					   📱 AJUSTE MOBILE CIRÚRGICO (Cadastro com Divisor + Menu Móvel)
 				   ========================================================= */
-			@media (max-width: 768px) {
+		@media (max-width: 768px) {
 
-				html,
-				body {
-					max-width: 100%;
-					overflow-x: hidden;
-					padding: 10px 8px !important;
-					box-sizing: border-box;
-				}
-
-				.container-sistema {
-					flex-direction: column !important;
-					flex-wrap: wrap !important;
-					gap: 15px !important;
-					width: 100% !important;
-				}
-
-				.divisor-arrastavel {
-					width: 8px;
-					cursor: col-resize;
-					background: rgba(129, 199, 132, 0.25);
-					border-radius: 4px;
-					transition: background 0.2s;
-				}
-
-				.divisor-arrastavel:hover {
-					background: #81c784;
-				}
-
-				.coluna-formulario,
-				.coluna-tabela {
-					width: 100% !important;
-					min-width: 0 !important;
-					max-width: 100% !important;
-					resize: none !important;
-					flex: none !important;
-				}
-
-				.box-custom {
-					padding: 15px !important;
-					width: 100% !important;
-				}
-
-				/* Libera o menu flutuante para ser arrastado com o dedo no celular */
-				.painel-flutuante {
-					position: fixed !important;
-					top: auto;
-					bottom: 15px;
-					right: 15px;
-					left: auto;
-					width: 135px !important;
-					z-index: 2000 !important;
-				}
-
-				.painel-header {
-					touch-action: none;
-					/* Trava a rolagem da tela ao arrastar o menu */
-					padding: 10px 0 !important;
-					/* Área maior para encostar o dedo */
-				}
-
-				.painel-corpo {
-					display: flex !important;
-					flex-direction: column !important;
-					gap: 6px !important;
-				}
-
-				.btn-menu-vertical {
-					padding: 10px 4px !important;
-					font-size: 12px !important;
-				}
-
-				.linha-campos {
-					flex-direction: column !important;
-					gap: 0 !important;
-				}
-
-				.form-control {
-					font-size: 16px !important;
-					min-height: 44px !important;
-				}
-
-				.btn-salvar-form {
-					padding: 14px !important;
-					font-size: 15px !important;
-				}
-
-				.tabela-container-scroll {
-					width: 100% !important;
-					overflow-x: auto !important;
-				}
-
-				.table-custom {
-					min-width: 550px !important;
-				}
+			html,
+			body {
+				max-width: 100%;
+				overflow-x: hidden;
+				padding: 10px 8px !important;
+				box-sizing: border-box;
 			}
-		</style>
+
+			.container-sistema {
+				flex-direction: column !important;
+				flex-wrap: wrap !important;
+				gap: 15px !important;
+				width: 100% !important;
+			}
+
+			.divisor-arrastavel {
+				width: 8px;
+				cursor: col-resize;
+				background: rgba(129, 199, 132, 0.25);
+				border-radius: 4px;
+				transition: background 0.2s;
+			}
+
+			.divisor-arrastavel:hover {
+				background: #81c784;
+			}
+
+			.coluna-formulario,
+			.coluna-tabela {
+				width: 100% !important;
+				min-width: 0 !important;
+				max-width: 100% !important;
+				resize: none !important;
+				flex: none !important;
+			}
+
+			.box-custom {
+				padding: 15px !important;
+				width: 100% !important;
+			}
+
+			/* Libera o menu flutuante para ser arrastado com o dedo no celular */
+			.painel-flutuante {
+				position: fixed !important;
+				top: auto;
+				bottom: 15px;
+				right: 15px;
+				left: auto;
+				width: 135px !important;
+				z-index: 2000 !important;
+			}
+
+			.painel-header {
+				touch-action: none;
+				/* Trava a rolagem da tela ao arrastar o menu */
+				padding: 10px 0 !important;
+				/* Área maior para encostar o dedo */
+			}
+
+			.painel-corpo {
+				display: flex !important;
+				flex-direction: column !important;
+				gap: 6px !important;
+			}
+
+			.btn-menu-vertical {
+				padding: 10px 4px !important;
+				font-size: 12px !important;
+			}
+
+			.linha-campos {
+				flex-direction: column !important;
+				gap: 0 !important;
+			}
+
+			.form-control {
+				font-size: 16px !important;
+				min-height: 44px !important;
+			}
+
+			.btn-salvar-form {
+				padding: 14px !important;
+				font-size: 15px !important;
+			}
+
+			.tabela-container-scroll {
+				width: 100% !important;
+				overflow-x: auto !important;
+			}
+
+			.table-custom {
+				min-width: 550px !important;
+			}
+		}
+	</style>
 </head>
 
 <body>
 
 	<div class="titulo-pagina" style="max-width: 1300px; margin: 0 auto 15px auto;">
-		<h2 style="margin: 0;">👥 Gerenciamento do Sistema</h2>
+		<h2 style="margin: 0;" data-i18n="titulo_ger_origem">👥 Gerenciamento do Sistema</h2>
 	</div>
 
+	
 	<div class="container-sistema">
-		<div class="coluna-formulario">
-			<div class="box-custom">
-				<h4 id="tituloFormulario">Cadastrar Origem</h4>
-				<form id="formFornecedor">
-					<input type="hidden" id="id">
-					<div class="campo-grupo">
-						<label for="nome" class="form-label">Nome / Razão Social</label>
-						<input type="text" class="form-control" id="nome" required maxlength="150"
-							placeholder="Ex: João da Silva">
-					</div>
-
-					<div class="campo-grupo">
-						<label class="form-label">Tipo de Origem :</label>
-						<div style="display: flex; gap: 15px; margin-bottom: 10px;">
-							<label>
-								<input type="radio" name="tipoPessoa" value="CPF" checked
-									onclick="ajustarTipoFormulario()">
-								Física (CPF)
-							</label>
-							<label>
-								<input type="radio" name="tipoPessoa" value="CNPJ" onclick="ajustarTipoFormulario()">
-								Jurídica (CNPJ)
-							</label>
-							
-							<label>
-							    <input type="radio" name="tipoPessoa" value="EXTERIOR" onclick="ajustarTipoFormulario()">
-							    Exterior (ID Fiscal)
-							</label>
-						</div>
-					</div>
-					<!-- Linha: CPF/CNPJ e Inscrição Estadual lado a lado -->
-					<div class="linha-campos">
+			<div class="coluna-formulario">
+				<div class="box-custom">
+					
+					
+					<h4 id="tituloFormulario" data-i18n="titulo_cad_origem">Cadastrar Origem</h4>
+					<form id="formFornecedor">
+						<input type="hidden" id="id">
 						<div class="campo-grupo">
-							<label id="label-documento" for="documento" class="form-label">CPF (Apenas números)</label>
-							<input type="text" class="form-control" id="documento" required maxlength="14"
-								placeholder="Ex: 000.000.000-00" oninput="aplicarMascaraDocumento(this)">
-						</div>
-
-						<!-- Troque a div da Inscrição Estadual por esta com id: -->
-						<div class="campo-grupo" id="grupoInscricaoEstadual">
-						    <label for="inscricaoEstadual" class="form-label">Insc. Estadual</label>
-						    <input type="text" class="form-control" id="inscricaoEstadual" maxlength="15"
-						        placeholder="Ex: 90819736-41">
-						</div>
-
-					</div>
-
-
-
-					<div class="campo-grupo">
-						<label for="email" class="form-label">E-mail</label>
-						<input type="email" class="form-control" id="email" maxlength="100"
-							placeholder="Ex: origem@email.com">
-					</div>
-
-					<div class="linha-campos">
-						<div class="campo-grupo" style="flex: 2;">
-							<label for="telefone" class="form-label">Telefone</label>
-							<input type="text" class="form-control" id="telefone" maxlength="20"
-								placeholder="Ex: (41) 99999-9999">
+							<label for="nome" class="form-label" data-i18n="lbl_nome_razao">Nome / Razão Social</label>
+							<input type="text" class="form-control" id="nome" required maxlength="150"
+								placeholder="Ex: João da Silva">
 						</div>
 						
+						
+						
 						<div class="campo-grupo">
-					
-							<label for="paisMoeda" class="form-label">País / Moeda</label>
-							
-							<select id="paisMoeda" class="form-control" onchange="ajustarPaisFormulario()">
-								
-								
-										<option value="BRASIL|pt-BR|BRL" selected>🇧🇷 Brasil (R$ - BRL)</option>
-								<option value="ARGENTINA|es-AR|ARS">🇦🇷 Argentina ($ - ARS)</option>
-								<option value="CHILE|es-CL|CLP">🇨🇱 Chile ($ - CLP)</option>
-								<option value="URUGUAI|es-UY|UYU">🇺🇾 Uruguai ($U - UYU)</option>
-								<option value="EUA|en-US|USD">🇺🇸 Estados Unidos (US$ - USD)</option>
-							</select>
+							<label class="form-label" data-i18n="lbl_tipo_origem">Tipo de Origem :</label>
+							<div style="display: flex; gap: 15px; margin-bottom: 10px;">
+								<label style="cursor: pointer;">
+									<input type="radio" name="tipoPessoa" value="CPF" checked
+										onclick="ajustarTipoFormulario()">
+									<span data-i18n="opt_fisica">Física (CPF)</span>
+								</label>
+								<label style="cursor: pointer;">
+									<input type="radio" name="tipoPessoa" value="CNPJ" onclick="ajustarTipoFormulario()">
+									<span data-i18n="opt_juridica">Jurídica (CNPJ)</span>
+								</label>
+
+								<label style="cursor: pointer;">
+									<input type="radio" name="tipoPessoa" value="EXTERIOR"
+										onclick="ajustarTipoFormulario()">
+									<span data-i18n="opt_exterior">Exterior (ID Fiscal)</span>
+								</label>
+							</div>
+						</div>
+						<!-- Linha: CPF/CNPJ e Inscrição Estadual lado a lado -->
+						<div class="linha-campos">
+							<div class="campo-grupo">
+								<label id="label-documento" for="documento" class="form-label" data-i18n="lbl_doc_cpf">CPF (Apenas números)</label>
+								<input type="text" class="form-control" id="documento" required maxlength="14"
+									placeholder="Ex: 000.000.000-00" oninput="aplicarMascaraDocumento(this)">
+							</div>
+
+							<!-- Troque a div da Inscrição Estadual por esta com id: -->
+							<div class="campo-grupo" id="grupoInscricaoEstadual">
+								<label for="inscricaoEstadual" class="form-label" data-i18n="lbl_insc_estadual">Insc. Estadual</label>
+								<input type="text" class="form-control" id="inscricaoEstadual" maxlength="15"
+									placeholder="Ex: 90819736-41">
+							</div>
 						</div>
 
-						<div class="campo-grupo" style="flex: 1.5;">
-							<label id="label-cep" for="cep" class="form-label">CEP</label>
-							<input type="text" class="form-control" id="cep" required maxlength="10"
-							placeholder="Ex: 80.000-000" oninput="aplicarMascaraCEP(this)">
+						<div class="campo-grupo">
+							<label for="email" class="form-label" data-i18n="lbl_email">E-mail</label>
+							<input type="email" class="form-control" id="email" maxlength="100"
+								placeholder="Ex: origem@email.com">
 						</div>
 
-						<div class="campo-grupo" style="flex: 1;">
-							<label for="uf" class="form-label" style="color: red;">UF</label>
-							<select class="form-control" id="uf" required style="color: red; font-weight: bold;">
-								<option value="">--</option>
-								<option value="EX">EX (Exterior)</option>
-								<option value="AC">AC</option>
-								<option value="AL">AL</option>
-								<option value="AM">AM</option>
-								<option value="AP">AP</option>
-								<option value="BA">BA</option>
-								<option value="CE">CE</option>
-								<option value="DF">DF</option>
-								<option value="ES">ES</option>
-								<option value="GO">GO</option>
-								<option value="MA">MA</option>
-								<option value="MG">MG</option>
-								<option value="MS">MS</option>
-								<option value="MT">MT</option>
-								<option value="PA">PA</option>
-								<option value="PB">PB</option>
-								<option value="PE">PE</option>
-								<option value="PI">PI</option>
-								<option value="PR">PR</option>
-								<option value="RJ">RJ</option>
-								<option value="RN">RN</option>
-								<option value="RO">RO</option>
-								<option value="RR">RR</option>
-								<option value="RS">RS</option>
-								<option value="SC">SC</option>
-								<option value="SE">SE</option>
-								<option value="SP">SP</option>
-								<option value="TO">TO</option>
-							</select>
-						</div>
-					</div>
+						<div class="linha-campos">
+							<div class="campo-grupo" style="flex: 2;">
+								<label for="telefone" class="form-label" data-i18n="lbl_telefone">Telefone</label>
+								<input type="text" class="form-control" id="telefone" maxlength="20"
+									placeholder="Ex: (41) 99999-9999">
+							</div>
 
-					<div class="linha-campos">
-						<div class="campo-grupo" style="flex: 3;">
-							<label for="logradouro" class="form-label">Logradouro / Rua</label>
-							<input type="text" class="form-control" id="logradouro" required maxlength="150"
-								placeholder="Ex: Rua das Flores">
-						</div>
-						<div class="campo-grupo" style="flex: 1;">
-							<label for="numero" class="form-label">Número</label>
-							<input type="text" class="form-control" id="numero" required maxlength="20"
-								placeholder="Ex: 100">
-						</div>
-					</div>
+							<div class="campo-grupo">
+								<label for="paisMoeda" class="form-label" data-i18n="lbl_pais_moeda">País / Moeda</label>
 
-					<div class="campo-grupo">
-						<label for="complemento" class="form-label">Complemento</label>
-						<input type="text" class="form-control" id="complemento" maxlength="100"
-							placeholder="Ex: Apto 301">
-					</div>
+								<select id="paisMoeda" class="form-control" onchange="ajustarPaisFormulario()">
+								    <option value="BRASIL|pt-BR|BRL" selected>🇧🇷 Brasil (R$ - BRL)</option>
+								    <option value="ARGENTINA|es-AR|ARS">🇦🇷 Argentina ($ - ARS)</option>
+								    <option value="BOLIVIA|es-BO|BOB">🇧🇴 Bolívia (Bs. - BOB)</option>
+								    <option value="CHILE|es-CL|CLP">🇨🇱 Chile ($ - CLP)</option>
+								    <option value="COLOMBIA|es-CO|COP">🇨🇴 Colômbia ($ - COP)</option>
+								    <option value="EQUADOR|es-EC|USD">🇪🇨 Equador (US$ - USD)</option>
+								    <option value="ESPANHA|es-ES|EUR">🇪🇸 Espanha (€ - EUR)</option>
+								    <option value="EUA|en-US|USD">🇺🇸 Estados Unidos (US$ - USD)</option>
+								    <option value="MEXICO|es-MX|MXN">🇲🇽 México ($ - MXN)</option>
+								    <option value="PARAGUAI|es-PY|PYG">🇵🇾 Paraguai (₲ - PYG)</option>
+								    <option value="PERU|es-PE|PEN">🇵🇪 Peru (S/ - PEN)</option>
+								    <option value="URUGUAI|es-UY|UYU">🇺🇾 Uruguai ($U - UYU)</option>
+								    <option value="VENEZUELA|es-VE|VES">🇻🇪 Venezuela (Bs.D - VES)</option>
+								</select>
+							</div>
 
-					<!-- Linha 1: Bairro e Cidade -->
-					<div class="linha-campos">
-						<div class="campo-grupo">
-							<label for="bairro" class="form-label">Bairro</label>
-							<input type="text" class="form-control" id="bairro" required maxlength="80"
-								placeholder="Ex: Batel">
-						</div>
-						<div class="campo-grupo">
-							<label for="cidade" class="form-label">Cidade</label>
-							<input type="text" class="form-control" id="cidade" required maxlength="100"
-								placeholder="Ex: Curitiba">
-						</div>
-					</div>
+							<div class="campo-grupo" style="flex: 1.5;">
+								<label id="label-cep" for="cep" class="form-label" data-i18n="lbl_cep">CEP</label>
+								<input type="text" class="form-control" id="cep" required maxlength="10"
+									placeholder="Ex: 80.000-000" oninput="aplicarMascaraCEP(this)">
+							</div>
 
-					<!-- Linha 2: Nota Fiscal, Série NF e Origem Ativa -->
-					<div class="linha-campos">
-						<div class="campo-grupo">
-							<label for="notafiscal" class="form-label">Nota Fiscal</label>
-							<input type="text" class="form-control" id="notafiscal" required maxlength="20"
-								placeholder="Ex: 00000100">
+							<div class="campo-grupo" style="flex: 1;">
+								<label for="uf" class="form-label" style="color: red;" data-i18n="lbl_uf">UF</label>
+								<select class="form-control" id="uf" required style="color: red; font-weight: bold;">
+									<option value="">--</option>
+									<option value="EX">EX (Exterior)</option>
+									<option value="AC">AC</option>
+									<option value="AL">AL</option>
+									<option value="AM">AM</option>
+									<option value="AP">AP</option>
+									<option value="BA">BA</option>
+									<option value="CE">CE</option>
+									<option value="DF">DF</option>
+									<option value="ES">ES</option>
+									<option value="GO">GO</option>
+									<option value="MA">MA</option>
+									<option value="MG">MG</option>
+									<option value="MS">MS</option>
+									<option value="MT">MT</option>
+									<option value="PA">PA</option>
+									<option value="PB">PB</option>
+									<option value="PE">PE</option>
+									<option value="PI">PI</option>
+									<option value="PR">PR</option>
+									<option value="RJ">RJ</option>
+									<option value="RN">RN</option>
+									<option value="RO">RO</option>
+									<option value="RR">RR</option>
+									<option value="RS">RS</option>
+									<option value="SC">SC</option>
+									<option value="SE">SE</option>
+									<option value="SP">SP</option>
+									<option value="TO">TO</option>
+								</select>
+							</div>
 						</div>
-						<div class="campo-grupo">
-							<label for="serie" class="form-label">Série NF</label>
-							<input type="text" class="form-control" id="serie" required maxlength="10"
-								placeholder="Ex: 1, UN">
+
+						<div class="linha-campos">
+							<div class="campo-grupo" style="flex: 3;">
+								<label for="logradouro" class="form-label" data-i18n="lbl_logradouro">Logradouro / Rua</label>
+								<input type="text" class="form-control" id="logradouro" required maxlength="150"
+									placeholder="Ex: Rua das Flores">
+							</div>
+							<div class="campo-grupo" style="flex: 1;">
+								<label for="numero" class="form-label" data-i18n="lbl_numero">Número</label>
+								<input type="text" class="form-control" id="numero" required maxlength="20"
+									placeholder="Ex: 100">
+							</div>
 						</div>
+
 						<div class="campo-grupo">
-							<label for="origemSistema" class="form-label">Origem Ativa</label>
-							<select class="form-control" id="origemSistema" name="origemSistema" required>
-								<option value="">Selecione...</option>
-								<option value="true">S - Sim</option>
-								<option value="false">N - Não</option>
-							</select>
+							<label for="complemento" class="form-label" data-i18n="lbl_complemento">Complemento</label>
+							<input type="text" class="form-control" id="complemento" maxlength="100"
+								placeholder="Ex: Apto 301">
 						</div>
-					</div>
-					<button type="submit" class="btn-salvar-form" id="btnSalvar">Salvar Origem</button>
-				</form>
+
+						<!-- Linha 1: Bairro e Cidade -->
+						<div class="linha-campos">
+							<div class="campo-grupo">
+								<label for="bairro" class="form-label" data-i18n="lbl_bairro">Bairro</label>
+								<input type="text" class="form-control" id="bairro" required maxlength="80"
+									placeholder="Ex: Batel">
+							</div>
+							<div class="campo-grupo">
+								<label for="cidade" class="form-label" data-i18n="lbl_cidade">Cidade</label>
+								<input type="text" class="form-control" id="cidade" required maxlength="100"
+									placeholder="Ex: Curitiba">
+							</div>
+						</div>
+
+						<!-- Linha 2: Nota Fiscal, Série NF e Origem Ativa -->
+						<div class="linha-campos">
+							<div class="campo-grupo">
+								<label for="notafiscal" class="form-label" data-i18n="lbl_nota_fiscal">Nota Fiscal</label>
+								<input type="text" class="form-control" id="notafiscal" required maxlength="20"
+									placeholder="Ex: 00000100">
+							</div>
+							<div class="campo-grupo">
+								<label for="serie" class="form-label" data-i18n="lbl_serie_nf">Série NF</label>
+								<input type="text" class="form-control" id="serie" required maxlength="10"
+									placeholder="Ex: 1, UN">
+							</div>
+							<div class="campo-grupo">
+								<label for="origemSistema" class="form-label" data-i18n="lbl_origem_ativa">Origem Ativa</label>
+								<select class="form-control" id="origemSistema" name="origemSistema" required>
+									<option value="">Selecione...</option>
+									<option value="true">S - Sim</option>
+									<option value="false">N - Não</option>
+								</select>
+							</div>
+						</div>
+						<button type="submit" class="btn-salvar-form" id="btnSalvar" data-i18n="btn_salvar_origem">Salvar Origem</button>
+					</form>
+				</div>
 			</div>
-		</div>
-		<div id="divisorTela" class="divisor-arrastavel" title="Arraste para redimensionar"></div>
-
+			<div id="divisorTela" class="divisor-arrastavel" title="Arraste para redimensionar"></div>
 
 
 		<!-- Listagem de Origens -->
 		<div class="coluna-tabela">
-			<div class="box-custom">
-				<h4>Origem Cadastradas</h4>
-				<div class="tabela-container-scroll">
-					<table class="table-custom">
-						<thead>
+					<div class="box-custom">
+						<h4 data-i18n="titulo_lista_origem">Origem Cadastradas</h4>
+						<div class="tabela-container-scroll">
+							<table class="table-custom">
+		
+							<thead>
 							<tr>
 								<th>ID</th>
 								<th>Nome / Razão Social</th>
@@ -644,76 +656,77 @@
 			</div>
 		</div>
 
-
 		<!-- 👑 QUADRO VERTICAL FLUTUANTE ARRASTÁVEL -->
-		<div id="meuPainelFlutuante" class="painel-flutuante">
-			<div id="meuPainelHeader" class="painel-header">::: MENU :::</div>
-			<div class="painel-corpo">
-				<button class="btn-menu-vertical btn-incluir" onclick="acionarIncluir()"><u>I</u>ncluir</button>
-				<button class="btn-menu-vertical btn-alterar" onclick="acionarAlterar()"><u>A</u>lterar</button>
-				<button class="btn-menu-vertical btn-excluir" onclick="acionarExcluir()"><u>E</u>xcluir</button>
-				<button class="btn-menu-vertical btn-voltar"
-					onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
-			</div>
-		</div>
-
+				<div id="meuPainelFlutuante" class="painel-flutuante">
+					<div id="meuPainelHeader" class="painel-header">::: MENU :::</div>
+					<div class="painel-corpo">
+						<button class="btn-menu-vertical btn-incluir" data-i18n="btn_incluir"
+							onclick="acionarIncluir()"><u>I</u>ncluir</button>
+						<button class="btn-menu-vertical btn-alterar" data-i18n="btn_alterar"
+							onclick="acionarAlterar()"><u>A</u>lterar</button>
+						<button class="btn-menu-vertical btn-excluir" data-i18n="btn_excluir"
+							onclick="acionarExcluir()"><u>E</u>xcluir</button>
+						<button class="btn-menu-vertical btn-voltar" data-i18n="btn_voltar"
+							onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
+					</div>
+				</div>
+		
 		<!-- Código do comportamento de arrastar o painel -->
-		<!-- Código do comportamento de arrastar o painel (PC + Celular) -->
-			<script>
-				const painel = document.getElementById("meuPainelFlutuante");
-				const header = document.getElementById("meuPainelHeader");
-				let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+		<script>
+			const painel = document.getElementById("meuPainelFlutuante");
+			const header = document.getElementById("meuPainelHeader");
+			let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
 
-				if (header && painel) {
-					header.onmousedown = iniciarArrasto;
-					header.addEventListener("touchstart", iniciarArrasto, { passive: false });
+			if (header && painel) {
+				header.onmousedown = iniciarArrasto;
+				header.addEventListener("touchstart", iniciarArrasto, {passive: false});
+			}
+
+			function obterCoords(e) {
+				if (e.touches && e.touches.length > 0) {
+					return {x: e.touches[0].clientX, y: e.touches[0].clientY};
 				}
+				return {x: e.clientX, y: e.clientY};
+			}
 
-				function obterCoords(e) {
-					if (e.touches && e.touches.length > 0) {
-						return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-					}
-					return { x: e.clientX, y: e.clientY };
-				}
+			function iniciarArrasto(e) {
+				e = e || window.event;
+				if (e.cancelable) e.preventDefault();
+				const c = obterCoords(e);
+				pos3 = c.x;
+				pos4 = c.y;
 
-				function iniciarArrasto(e) {
-					e = e || window.event;
-					if (e.cancelable) e.preventDefault();
-					const c = obterCoords(e);
-					pos3 = c.x;
-					pos4 = c.y;
+				document.onmouseup = pararArrasto;
+				document.onmousemove = arrastandoPainel;
+				document.addEventListener("touchend", pararArrasto);
+				document.addEventListener("touchmove", arrastandoPainel, {passive: false});
+			}
 
-					document.onmouseup = pararArrasto;
-					document.onmousemove = arrastandoPainel;
-					document.addEventListener("touchend", pararArrasto);
-					document.addEventListener("touchmove", arrastandoPainel, { passive: false });
-				}
+			function arrastandoPainel(e) {
+				e = e || window.event;
+				if (e.cancelable) e.preventDefault();
+				const c = obterCoords(e);
+				pos1 = pos3 - c.x;
+				pos2 = pos4 - c.y;
+				pos3 = c.x;
+				pos4 = c.y;
 
-				function arrastandoPainel(e) {
-					e = e || window.event;
-					if (e.cancelable) e.preventDefault();
-					const c = obterCoords(e);
-					pos1 = pos3 - c.x;
-					pos2 = pos4 - c.y;
-					pos3 = c.x;
-					pos4 = c.y;
+				const novoTop = Math.max(0, Math.min(window.innerHeight - painel.offsetHeight, painel.offsetTop - pos2));
+				const novoLeft = Math.max(0, Math.min(window.innerWidth - painel.offsetWidth, painel.offsetLeft - pos1));
 
-					const novoTop = Math.max(0, Math.min(window.innerHeight - painel.offsetHeight, painel.offsetTop - pos2));
-					const novoLeft = Math.max(0, Math.min(window.innerWidth - painel.offsetWidth, painel.offsetLeft - pos1));
+				painel.style.setProperty("top", novoTop + "px", "important");
+				painel.style.setProperty("left", novoLeft + "px", "important");
+				painel.style.setProperty("right", "auto", "important");
+				painel.style.setProperty("bottom", "auto", "important");
+			}
 
-					painel.style.setProperty("top", novoTop + "px", "important");
-					painel.style.setProperty("left", novoLeft + "px", "important");
-					painel.style.setProperty("right", "auto", "important");
-					painel.style.setProperty("bottom", "auto", "important");
-				}
-
-				function pararArrasto() {
-					document.onmouseup = null;
-					document.onmousemove = null;
-					document.removeEventListener("touchend", pararArrasto);
-					document.removeEventListener("touchmove", arrastandoPainel);
-				}
-			</script>
+			function pararArrasto() {
+				document.onmouseup = null;
+				document.onmousemove = null;
+				document.removeEventListener("touchend", pararArrasto);
+				document.removeEventListener("touchmove", arrastandoPainel);
+			}
+		</script>
 
 
 		<script>
@@ -737,5 +750,6 @@
 
 		<!-- 🚀 Bastidores 100% afinados, limpos e corrigidos -->
 		<script src="/origemSistema/appOrigemSistema.js"></script>
+		<script src="/idiomas/idiomas.js"></script>
 
 </body>

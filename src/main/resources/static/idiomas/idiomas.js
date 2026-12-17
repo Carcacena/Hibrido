@@ -1,13 +1,13 @@
 const DICIONARIO = {
     "pt": {
-					
         titulo_login: "🔐 Acesso ao Sistema",
-		opt_fisica: "Física (CPF)",
-		       opt_juridica: "Jurídica (CNPJ)",
-		       lbl_doc_cpf: "CPF (Apenas números)",
-		       th_doc: "CPF / CNPJ",
-		
-		ph_login: "Login",
+        opt_fisica: "Física (CPF)",
+        opt_juridica: "Jurídica (CNPJ)",
+        opt_exterior: "Exterior (ID Fiscal)",
+        lbl_doc_cpf: "CPF (Apenas números)",
+        lbl_insc_estadual: "Insc. Estadual",
+        th_doc: "CPF / CNPJ",
+        ph_login: "Login",
         ph_senha: "Senha",
         btn_entrar: "Entrar",
         btn_limpar: "Limpar / Sair",
@@ -35,15 +35,25 @@ const DICIONARIO = {
         lbl_complemento: "Complemento",
         lbl_bairro: "Bairro",
         lbl_cidade: "Cidade",
-        btn_salvar_fornecedor: "Salvar Fornecedor"
+        btn_salvar_fornecedor: "Salvar Fornecedor",
+        titulo_ger_origem: "👥 Gerenciamento do Sistema",
+        titulo_cad_origem: "Cadastrar Origem",
+        titulo_lista_origem: "Origem Cadastradas",
+        lbl_tipo_origem: "Tipo de Origem :",
+        lbl_pais_moeda: "País / Moeda",
+        lbl_nota_fiscal: "Nota Fiscal",
+        lbl_serie_nf: "Série NF",
+        lbl_origem_ativa: "Origem Ativa",
+        btn_salvar_origem: "Salvar Origem"
     },
     "es": {
         titulo_login: "🔐 Acceso al Sistema",
-		opt_fisica: "Persona Física (ID)",
-		       opt_juridica: "Persona Jurídica (RUT/RIF)",
-		       lbl_doc_cpf: "Documento Fiscal",
-		       th_doc: "Doc. Fiscal",
-			   
+        opt_fisica: "Persona Física (ID)",
+        opt_juridica: "Persona Jurídica (RUT/RIF)",
+        opt_exterior: "Exterior (ID Fiscal)",
+        lbl_doc_cpf: "Documento Fiscal",
+        lbl_insc_estadual: "Reg. Tributario",
+        th_doc: "Doc. Fiscal",
         ph_login: "Usuario",
         ph_senha: "Contraseña",
         btn_entrar: "Ingresar",
@@ -72,14 +82,76 @@ const DICIONARIO = {
         lbl_complemento: "Complemento",
         lbl_bairro: "Barrio / Sector",
         lbl_cidade: "Ciudad",
-        btn_salvar_fornecedor: "Guardar Proveedor"
+        btn_salvar_fornecedor: "Guardar Proveedor",
+        titulo_ger_origem: "👥 Gestión del Sistema",
+        titulo_cad_origem: "Registrar Origen",
+        titulo_lista_origem: "Orígenes Registrados",
+        lbl_tipo_origem: "Tipo de Origen :",
+        lbl_pais_moeda: "País / Moneda",
+        lbl_nota_fiscal: "Factura / Boleta",
+        lbl_serie_nf: "Serie Doc.",
+        lbl_origem_ativa: "Origen Activo",
+        btn_salvar_origem: "Guardar Origen"
+    },
+    "en": {
+        titulo_login: "🔐 System Login",
+        opt_fisica: "Individual (SSN/ID)",
+        opt_juridica: "Company (EIN/Tax ID)",
+        opt_exterior: "Foreign (Tax ID)",
+        lbl_doc_cpf: "Tax ID / SSN",
+        lbl_insc_estadual: "State Tax ID",
+        th_doc: "Tax ID",
+        ph_login: "Username",
+        ph_senha: "Password",
+        btn_entrar: "Sign In",
+        btn_limpar: "Clear / Exit",
+        btn_sobre: "ℹ️ About System",
+        lbl_escolher_mp3: "📂 Select music from computer:",
+        lbl_link_spotify: "🎧 Playlist Link (optional):",
+        ph_link_spotify: "Paste Spotify link here...",
+        aviso_ecad: "⚠️ Commercial use subject to copyright or corporate license.",
+        btn_salvar: "Save",
+        btn_incluir: "<u>N</u>ew",
+        btn_alterar: "<u>E</u>dit",
+        btn_excluir: "<u>D</u>elete",
+        btn_voltar: "<u>B</u>ack",
+        titulo_ger_fornecedor: "👥 Supplier Management",
+        titulo_cad_fornecedor: "Register Supplier",
+        titulo_lista_fornecedor: "Registered Suppliers",
+        lbl_nome_razao: "Name / Company Name",
+        lbl_tipo_fornecedor: "Supplier Type :",
+        lbl_email: "Email",
+        lbl_telefone: "Phone",
+        lbl_cep: "ZIP Code",
+        lbl_uf: "State / Region",
+        lbl_logradouro: "Street Address",
+        lbl_numero: "Number",
+        lbl_complemento: "Suite / Apt",
+        lbl_bairro: "District / Neighborhood",
+        lbl_cidade: "City",
+        btn_salvar_fornecedor: "Save Supplier",
+        titulo_ger_origem: "👥 System Management",
+        titulo_cad_origem: "Register Origin",
+        titulo_lista_origem: "Registered Origins",
+        lbl_tipo_origem: "Origin Type :",
+        lbl_pais_moeda: "Country / Currency",
+        lbl_nota_fiscal: "Invoice",
+        lbl_serie_nf: "Invoice Series",
+        lbl_origem_ativa: "Active Origin",
+        btn_salvar_origem: "Save Origin"
     }
 };
 
 function aplicarIdiomaSistema() {
-    const locale = localStorage.getItem("origemLocale") || "pt-BR";
-    const lang = locale.toLowerCase().startsWith("es") ? "es" : "pt";
-    const textos = DICIONARIO[lang];
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) {
+        lang = "es";
+    } else if (locale.startsWith("en")) {
+        lang = "en";
+    }
+
+    const textos = DICIONARIO[lang] || DICIONARIO["pt"];
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const chave = el.getAttribute("data-i18n");
