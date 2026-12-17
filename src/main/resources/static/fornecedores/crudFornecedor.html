@@ -407,11 +407,9 @@
 							<input type="text" class="form-control" id="nome" required maxlength="150"
 								placeholder="Ex: João da Silva">
 						</div>
-
-						<!-- Seleção do Tipo de Pessoa (Física ou Jurídica) -->
 						<div class="campo-grupo">
 							<label class="form-label" data-i18n="lbl_tipo_fornecedor">Tipo de Fornecedor:</label>
-							<div style="display: flex; gap: 15px; margin-bottom: 10px;">
+							<div style="display: flex; gap: 15px; margin-bottom: 10px; flex-wrap: wrap;">
 								<label style="cursor: pointer;">
 									<input type="radio" name="tipoPessoa" value="CPF" checked
 										onclick="ajustarTipoFormulario()"> <span data-i18n="opt_fisica">Física (CPF)</span>
@@ -420,9 +418,12 @@
 									<input type="radio" name="tipoPessoa" value="CNPJ" 
 										onclick="ajustarTipoFormulario()"> <span data-i18n="opt_juridica">Jurídica (CNPJ)</span>
 								</label>
+								<label style="cursor: pointer;">
+									<input type="radio" name="tipoPessoa" value="EXTERIOR" 
+										onclick="ajustarTipoFormulario()"> <span data-i18n="opt_exterior">Exterior (ID Fiscal)</span>
+								</label>
 							</div>
 						</div>
-
 						<!-- Linha do Documento (CPF/CNPJ) -->
 						<div class="campo-grupo">
 							<label id="label-documento" for="documento" class="form-label" data-i18n="lbl_doc_cpf">CPF (Apenas números)</label>
@@ -536,7 +537,7 @@
 						onclick="acionarIncluir()"><u>I</u>ncluir</button>
 
 					<button class="btn-menu-vertical btn-alterar" data-i18n="btn_alterar"
-						onclick="acionarAlterar()"><u>A</u>lterar</button>
+						onclick=""><u>A</u>lterar</button>
 
 					<button class="btn-menu-vertical btn-excluir" data-i18n="btn_excluir"
 						onclick="acionarExcluir()"><u>E</u>xcluir</button>

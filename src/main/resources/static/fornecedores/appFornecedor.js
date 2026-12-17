@@ -53,17 +53,29 @@ document.addEventListener("DOMContentLoaded", () => {
     if (form) {
         form.addEventListener("submit", cadastrarFornecedor);
     }
+	// Injeta a UF direto no select
+	// Injeta a opção EX (Exterior) no select de UF ao carregar a página
+		const ufSelect = document.getElementById("uf");
+		if (ufSelect && !ufSelect.querySelector('option[value="EX"]')) {
+			const optEx = document.createElement("option");
+			optEx.value = "EX";
+			optEx.textContent = "EX (Exterior)";
+			ufSelect.insertBefore(optEx, ufSelect.children[1] || null);
+		}
 
-    // Busca automática quando o CEP completar 8 números
-    const cepInput = document.getElementById("cep");
-    if (cepInput) {
-        cepInput.addEventListener("keyup", (e) => {
-            const cepLimpo = e.target.value.replace(/\D/g, "");
-            if (cepLimpo.length === 8) {
-                buscarCepAutomatico();
-            }
-        });
-    }
+	    // Busca automática quando o CEP completar 8 números (apenas Brasil)
+	    const cepInput = document.getElementById("cep");
+	    if (cepInput) {
+	        cepInput.addEventListener("keyup", (e) => {
+	            if (document.getElementById("uf")?.value === "EX") return;
+	            const cepLimpo = e.target.value.replace(/\D/g, "");
+	            if (cepLimpo.length === 8) {
+	                buscarCepAutomatico();
+	            }
+	        });
+	    }
+	
+	
 
     bloquearFormulario(true);
 });
@@ -107,6 +119,7 @@ function acionarIncluir() {
     const nomeInput = document.getElementById("nome");
     if (nomeInput) nomeInput.focus();
 }
+	
 
 
 async function buscarCepAutomatico() {
@@ -141,9 +154,16 @@ async function buscarCepAutomatico() {
         if (document.getElementById("cidade")) document.getElementById("cidade").value = dadosEndereco.localidade || "";
 
         // Injeta a UF direto no select
-        const ufSelect = document.getElementById("uf");
-        if (ufSelect) ufSelect.value = dadosEndereco.uf || "";
-
+		
+		const ufSelect = document.getElementById("uf");
+		    if (ufSelect && !ufSelect.querySelector('option[value="EX"]')) {
+		        const optEx = document.createElement("option");
+		        optEx.value = "EX";
+		        optEx.textContent = "EX (Exterior)";
+		        ufSelect.insertBefore(optEx, ufSelect.children[1] || null);
+		    }
+		
+	
         // Move o foco para o campo número
         const numeroInput = document.getElementById("numero");
         if (numeroInput) numeroInput.focus();
@@ -233,15 +253,16 @@ function renderizarTabelaFornecedores(fornecedores) {
         tbody.appendChild(tr);
     });
 }
-
 async function cadastrarFornecedor(event) {
     if (event) event.preventDefault();
 
-    // 🔒 1. Validação do Dígito Verificador (CPF / CNPJ)
     const inputDoc = document.getElementById("documento");
-    const tipo = document.querySelector('input[name="tipoPessoa"]:checked').value;
+    const tipo = document.querySelector('input[name="tipoPessoa"]:checked')?.value || "CPF";
+    const ufSelecionada = document.getElementById("uf").value;
+    const isExterior = tipo === "EXTERIOR" || ufSelecionada === "EX";
 
-    if (!validarDocumentoFornecedor(inputDoc.value)) {
+    // 🔒 1. Validação do Dígito Verificador (Apenas Brasil)
+    if (!isExterior && !validarDocumentoFornecedor(inputDoc.value)) {
         alert(`❌ ${tipo} inválido! Verifique os números digitados.`);
         inputDoc.focus();
         inputDoc.select();
@@ -252,22 +273,30 @@ async function cadastrarFornecedor(event) {
     const tokenPuro = obterTokenPuro();
     if (!tokenPuro) return;
 
+    const docFinal = isExterior
+        ? inputDoc.value.trim().toUpperCase()
+        : inputDoc.value.replace(/\D/g, "");
+
+    const cepFinal = isExterior
+        ? document.getElementById("cep").value.trim().toUpperCase()
+        : document.getElementById("cep").value.replace(/\D/g, "");
+
     // 📦 3. Montagem dos dados alinhada com CadastroBase
     const fornecedorDados = {
-        cadastroBase: {
-            nome: document.getElementById("nome").value.trim(),
-            documento: inputDoc.value.replace(/\D/g, ""),
-            email: document.getElementById("email").value.trim(),
-            telefone: document.getElementById("telefone").value.replace(/\D/g, ""),
-            cep: document.getElementById("cep").value.replace(/\D/g, ""),
-            logradouro: document.getElementById("logradouro").value.trim(),
-            numero: document.getElementById("numero").value.trim(),
-            complemento: document.getElementById("complemento").value.trim(),
-            bairro: document.getElementById("bairro").value.trim(),
-            cidade: document.getElementById("cidade").value.trim(),
-            uf: document.getElementById("uf").value
-        }
-    };
+       cadastroBase: {
+	           nome: document.getElementById("nome").value.trim(),
+	           documento: docFinal === "" ? null : docFinal,
+	           email: document.getElementById("email").value.trim(),
+	           telefone: document.getElementById("telefone").value.replace(/\D/g, ""),
+	           cep: cepFinal === "" ? null : cepFinal,
+	           logradouro: document.getElementById("logradouro").value.trim(),
+	           numero: document.getElementById("numero").value.trim(),
+	           complemento: document.getElementById("complemento").value.trim(),
+	           bairro: document.getElementById("bairro").value.trim(),
+	           cidade: document.getElementById("cidade").value.trim(),
+	           uf: ufSelecionada
+	       }
+	   };
 
     const url = fornecedorSelecionadoId
         ? `${API_URL}/api/fornecedores/${fornecedorSelecionadoId}`
@@ -303,11 +332,7 @@ function acionarAlterar() {
         return;
     }
 
-
-    const linhaSelecionada = document.querySelector
-        ("#tabelaFornecedores tr.selecionado");
-
-
+    const linhaSelecionada = document.querySelector("#tabelaFornecedores tr.selecionado");
 
     if (linhaSelecionada) {
         bloquearFormulario(false);
@@ -323,10 +348,13 @@ function acionarAlterar() {
         document.getElementById("bairro").value = linhaSelecionada.dataset.bairro || "";
         document.getElementById("cidade").value = linhaSelecionada.dataset.cidade || "";
 
+        const ufSalva = linhaSelecionada.dataset.uf || "";
         const docPuro = linhaSelecionada.dataset.cnpj || "";
         const inputDoc = document.getElementById("documento");
 
-        if (docPuro.length <= 11) {
+        if (ufSalva === "EX") {
+            document.querySelector('input[name="tipoPessoa"][value="EXTERIOR"]').checked = true;
+        } else if (docPuro.replace(/\D/g, "").length <= 11) {
             document.querySelector('input[name="tipoPessoa"][value="CPF"]').checked = true;
         } else {
             document.querySelector('input[name="tipoPessoa"][value="CNPJ"]').checked = true;
@@ -334,7 +362,7 @@ function acionarAlterar() {
 
         ajustarTipoFormulario();
         inputDoc.value = docPuro;
-        aplicarMascaraDocumento(inputDoc);
+        if (ufSalva !== "EX") aplicarMascaraDocumento(inputDoc);
         inputDoc.disabled = true; // Segurança: Não deixa alterar o CPF/CNPJ após cadastrado
     }
 }
@@ -369,28 +397,73 @@ async function acionarExcluir() {
         console.error(e);
     }
 }
-
-function ajustarTipoFormulario() {
-    const tipo = document.querySelector('input[name="tipoPessoa"]:checked').value;
-    const label = document.getElementById("label-documento");
-    const docInput = document.getElementById("documento");
-
-    if (tipo === "CPF") {
-        label.innerText = "CPF (Apenas números)";
-        docInput.placeholder = "Ex: 000.000.000-00";
-        docInput.maxLength = 14;
-    } else {
-        label.innerText = "CNPJ (Apenas números)";
-        docInput.placeholder = "Ex: 00.000.000/0001-00";
-        docInput.maxLength = 18;
+function verificarUfExterior() {
+    const uf = document.getElementById("uf")?.value;
+    if (uf === "EX") {
+        const radioExt = document.querySelector('input[name="tipoPessoa"][value="EXTERIOR"]');
+        if (radioExt && !radioExt.checked) {
+            radioExt.checked = true;
+            ajustarTipoFormulario();
+        }
     }
-    docInput.value = "";
 }
 
-function aplicarMascaraDocumento(el) {
-    let v = el.value.replace(/\D/g, "");
-    const tipo = document.querySelector('input[name="tipoPessoa"]:checked').value;
+function ajustarTipoFormulario() {
+    const tipo = document.querySelector('input[name="tipoPessoa"]:checked')?.value || "CPF";
+    const label = document.getElementById("label-documento");
+    const docInput = document.getElementById("documento");
+    const ufSelect = document.getElementById("uf");
+    const cepInput = document.getElementById("cep");
 
+    if (tipo === "EXTERIOR") {
+        if (label) label.innerText = "Doc. Fiscal (RUT / RIF / Tax ID)";
+        if (docInput) {
+            docInput.placeholder = "Ex: 60910000-1 (Opcional)";
+            docInput.maxLength = 20;
+            docInput.required = false;
+        }
+        if (ufSelect) {
+            if (!ufSelect.querySelector('option[value="EX"]')) {
+                const optEx = document.createElement("option");
+                optEx.value = "EX";
+                optEx.textContent = "EX (Exterior)";
+                ufSelect.insertBefore(optEx, ufSelect.children[1] || null);
+            }
+            ufSelect.value = "EX";
+        }
+        if (cepInput) {
+            cepInput.required = false;
+            cepInput.placeholder = "Ex: 5622978 (Cód. Postal)";
+        }
+    } else if (tipo === "CPF") {
+        if (label) label.innerText = "CPF (Apenas números)";
+        if (docInput) {
+            docInput.placeholder = "Ex: 000.000.000-00";
+            docInput.maxLength = 14;
+            docInput.required = true;
+        }
+        if (cepInput) cepInput.required = true;
+    } else {
+        if (label) label.innerText = "CNPJ (Apenas números)";
+        if (docInput) {
+            docInput.placeholder = "Ex: 00.000.000/0001-00";
+            docInput.maxLength = 18;
+            docInput.required = true;
+        }
+        if (cepInput) cepInput.required = true;
+    }
+    if (docInput) docInput.value = "";
+}
+
+
+function aplicarMascaraDocumento(el) {
+    const tipo = document.querySelector('input[name="tipoPessoa"]:checked')?.value;
+    if (tipo === "EXTERIOR") {
+        el.value = el.value.toUpperCase();
+        return;
+    }
+
+    let v = el.value.replace(/\D/g, "");
     if (tipo === "CPF") {
         v = v.substring(0, 11);
         v = v.replace(/(\d{3})(\d)/, "$1.$2");
@@ -406,10 +479,12 @@ function aplicarMascaraDocumento(el) {
     el.value = v;
 }
 function aplicarMascaraCEP(el) {
-    let v = el.value.replace(/\D/g, ""); // Remove tudo que não for dígito
-    v = v.substring(0, 8);               // Limita a 8 números
+    const tipo = document.querySelector('input[name="tipoPessoa"]:checked')?.value;
+    if (tipo === "EXTERIOR" || document.getElementById("uf")?.value === "EX") return;
 
-    // Aplica a máscara 00.000-000
+    let v = el.value.replace(/\D/g, "");
+    v = v.substring(0, 8);
+
     if (v.length > 5) {
         v = v.replace(/^(\d{2})(\d{3})(\d)/, "$1.$2-$3");
     } else if (v.length > 2) {
@@ -485,19 +560,20 @@ function validarCNPJ(cnpj) {
 
     return true;
 }
-
-// Função única que identifica o rádio selecionado (CPF ou CNPJ) e valida
 function validarDocumentoFornecedor(valorDocumento) {
-    const tipo = document.querySelector('input[name="tipoPessoa"]:checked').value;
+    const tipo = document.querySelector('input[name="tipoPessoa"]:checked')?.value;
+    const uf = document.getElementById("uf")?.value;
 
-    if (tipo === 'CPF') {
+    if (tipo === "EXTERIOR" || uf === "EX") {
+        return true; // Libera RUT, RIF, Tax ID ou campo vazio no exterior
+    }
+
+    if (tipo === "CPF") {
         return validarCPF(valorDocumento);
     } else {
         return validarCNPJ(valorDocumento);
     }
 }
-
-
 
 
 

@@ -27,9 +27,9 @@ public class CadastroBase {
     @Column(nullable = false, length = 150)
     private String nome;
 
-    @NotBlank(message = "O documento é obrigatório")
-    @Pattern(regexp = "\\d{11}|\\d{14}", message = "O documento deve conter 11 dígitos (CPF) ou 14 dígitos (CNPJ)")
-    @Column(nullable = false, unique = true, length = 14)
+  
+    @Size(max = 20, message = "O documento deve ter no máximo 20 caracteres")
+    @Column(nullable = true, unique = true, length = 20)
     private String documento;
 
     @Column(name = "tipo_pessoa", nullable = false, length = 1)
@@ -45,11 +45,11 @@ public class CadastroBase {
     @Column(length = 20)
     private String telefone;
 
-    @NotBlank(message = "O CEP é obrigatório")
-    @Pattern(regexp = "\\d{8}", message = "O CEP deve conter exatamente 8 dígitos numéricos")
-    @Column(nullable = false, length = 8)
+    @Size(max = 15, message = "O CEP / Código Postal deve ter no máximo 15 caracteres")
+    @Column(nullable = true, length = 15)
     private String cep;
-
+    
+ 
     @NotBlank(message = "O logradouro/rua é obrigatório")
     @Column(nullable = false, length = 150)
     private String logradouro;
@@ -77,11 +77,36 @@ public class CadastroBase {
     @PrePersist
     @PreUpdate
     public void padronizarCampos() {
-        if (this.documento != null) {
-            this.documento = this.documento.replaceAll("\\D", "");
-            this.tipoPessoa = (this.documento.length() == 11) ? "F" : "J";
+        if (this.uf != null) {
+            this.uf = this.uf.toUpperCase().trim();
         }
-        if (this.cep != null) this.cep = this.cep.replaceAll("\\D", "");
-        if (this.uf != null) this.uf = this.uf.toUpperCase().trim();
+        boolean isExterior = "EX".equals(this.uf);
+
+        if (this.documento != null && !this.documento.isBlank()) {
+            this.documento = isExterior
+                    ? this.documento.trim().toUpperCase()
+                    : this.documento.replaceAll("\\D", "");
+            if (isExterior) {
+                this.tipoPessoa = "E"; // Exterior
+            } else {
+                this.tipoPessoa = (this.documento.length() == 11) ? "F" : "J";
+            }
+        } else {
+            this.documento = null; // Evita erro de UNIQUE no MySQL
+            if (isExterior) this.tipoPessoa = "E";
+        }
+
+        if (this.cep != null && !this.cep.isBlank()) {
+            this.cep = isExterior
+                    ? this.cep.trim().toUpperCase()
+                  
+                    		: this.cep.replaceAll("\\D", "");
+        } else {
+            this.cep = null;
+        }
     }
 }
+        
+        
+        
+   
