@@ -555,10 +555,7 @@ function ajustarPaisFormulario() {
     const labelCep = document.getElementById("label-cep");
     const inputCep = document.getElementById("cep");
     const selectUf = document.getElementById("uf");
-	localStorage.setItem("origemLocale", idioma);
-	    if (typeof aplicarIdiomaSistema === "function") {
-	        aplicarIdiomaSistema();
-	    }
+
     if (isBrasil) {
         if (grupoIE) grupoIE.classList.remove("campo-oculto");
         if (labelCep) labelCep.innerText = "CEP";
@@ -573,12 +570,13 @@ function ajustarPaisFormulario() {
         if (selectUf) selectUf.value = "EX";
         document.querySelector('input[name="tipoPessoa"][value="EXTERIOR"]').checked = true;
     }
-	
-	
-	
-	
+
     ajustarTipoFormulario();
-    aplicarIdioma(idioma);
+
+    localStorage.setItem("origemLocale", idioma);
+    if (typeof aplicarIdiomaSistema === "function") {
+        aplicarIdiomaSistema();
+    }
 }
 
 
