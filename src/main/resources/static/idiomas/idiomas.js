@@ -139,7 +139,57 @@ const DICIONARIO = {
         lbl_serie_nf: "Invoice Series",
         lbl_origem_ativa: "Active Origin",
         btn_salvar_origem: "Save Origin"
-    }
+		
+    },
+	  "it": {
+	        titulo_login: "🔐 Accesso al Sistema",
+	        opt_fisica: "Persona Fisica (Codice Fiscale)",
+	        opt_juridica: "Persona Giuridica (Partita IVA)",
+	        opt_exterior: "Estero (ID Fiscale)",
+	        lbl_doc_cpf: "Partita IVA / Cod. Fiscale",
+	        lbl_insc_estadual: "Reg. Imprese",
+	        th_doc: "ID Fiscale",
+	        ph_login: "Utente",
+	        ph_senha: "Password",
+	        btn_entrar: "Accedi",
+	        btn_limpar: "Pulisci / Esci",
+	        btn_sobre: "ℹ️ Info Sistema",
+	        lbl_escolher_mp3: "📂 Seleziona musica dal computer:",
+	        lbl_link_spotify: "🎧 Link della Playlist (opzionale):",
+	        ph_link_spotify: "Incolla qui il link di Spotify...",
+	        aviso_ecad: "⚠️ Uso commerciale soggetto a diritti d'autore o licenza aziendale.",
+	        btn_salvar: "Salva",
+	        btn_incluir: "<u>N</u>uovo",
+	        btn_alterar: "<u>M</u>odifica",
+	        btn_excluir: "<u>E</u>limina",
+	        btn_voltar: "<u>I</u>ndietro",
+	        titulo_ger_fornecedor: "👥 Gestione Fornitori",
+	        titulo_cad_fornecedor: "Registra Fornitore",
+	        titulo_lista_fornecedor: "Fornitori Registrati",
+	        lbl_nome_razao: "Nome / Ragione Sociale",
+	        lbl_tipo_fornecedor: "Tipo di Fornitore :",
+	        lbl_email: "Email",
+	        lbl_telefone: "Telefono",
+	        lbl_cep: "CAP (Cod. Postale)",
+	        lbl_uf: "Provincia / Regione",
+	        lbl_logradouro: "Indirizzo / Via",
+	        lbl_numero: "Civico",
+	        lbl_complemento: "Interno / Scala",
+	        lbl_bairro: "Quartiere / Zona",
+	        lbl_cidade: "Città",
+	        btn_salvar_fornecedor: "Salva Fornitore",
+	        titulo_ger_origem: "👥 Gestione del Sistema",
+	        titulo_cad_origem: "Registra Origine",
+	        titulo_lista_origem: "Origini Registrate",
+	        lbl_tipo_origem: "Tipo di Origine :",
+	        lbl_pais_moeda: "Paese / Valuta",
+	        lbl_nota_fiscal: "Fattura",
+	        lbl_serie_nf: "Serie Fatt.",
+	        lbl_origem_ativa: "Origine Attiva",
+	        btn_salvar_origem: "Salva Origine"
+	    }
+	
+	
 };
 
 function aplicarIdiomaSistema() {
@@ -149,8 +199,10 @@ function aplicarIdiomaSistema() {
         lang = "es";
     } else if (locale.startsWith("en")) {
         lang = "en";
-    }
-
+   
+	} else if (locale.startsWith("it")) {
+	       lang = "it";
+	   }
     const textos = DICIONARIO[lang] || DICIONARIO["pt"];
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
