@@ -295,23 +295,23 @@
 	<div class="menu-shell" style="overflow: hidden;">
 
 		<div class="cabecalho">
-			<h1>🚀 Controle Híbrido</h1>
-			<p>PAINEL CENTRAL DO SISTEMA</p>
+			<h1 data-i18n="menu_titulo">🚀 Controle Híbrido</h1>
+			<p data-i18n="menu_subtitulo">PAINEL CENTRAL DO SISTEMA</p>
 		</div>
 
 		<!-- OPERAÇÃO PRINCIPAL: VENDAS -->
 		<div class="grupo" id="grupoVendas">
 			<button class="btn-principal cor-vendas" type="button" onclick="toggleGrupo('grupoVendas')">
-				<span class="lado-esquerdo">⚡ Lançamentos de Vendas</span>
+				<span class="lado-esquerdo" data-i18n="menu_vendas">⚡ Lançamentos de Vendas</span>
 				<span class="seta">▶</span>
 			</button>
 
 			<div class="submenu">
-				<button class="btn-sub destaque" type="button" onclick="irVendas()">
+				<button class="btn-sub destaque" type="button" onclick="irVendas()" data-i18n="menu_venda_az">
 					🔤 Venda - Ordem A → Z (PDV)
 				</button>
 
-				<button class="btn-sub destaque" type="button" onclick="irCategoria()">
+				<button class="btn-sub destaque" type="button" onclick="irCategoria()" data-i18n="menu_venda_cat">
 					🧩 Venda - por Categoria (PDV)
 				</button>
 			</div>
@@ -320,7 +320,7 @@
 		<!-- ENTRADAS / NF -->
 		<div class="grupo">
 			<button class="btn-principal cor-entrada" type="button" onclick="irEntradas()">
-				<span class="lado-esquerdo">📥 Entradas / Nota Fiscal</span>
+				<span class="lado-esquerdo" data-i18n="menu_entradas">📥 Entradas / Nota Fiscal</span>
 				<span class="seta">▶</span>
 			</button>
 		</div>
@@ -328,32 +328,31 @@
 		<!-- CADASTROS -->
 		<div class="grupo" id="grupoCadastros">
 			<button class="btn-principal cor-cadastro" type="button" onclick="toggleGrupo('grupoCadastros')">
-				<span class="lado-esquerdo">📦 Cadastros do Sistema</span>
+				<span class="lado-esquerdo" data-i18n="menu_cadastros">📦 Cadastros do Sistema</span>
 				<span class="seta">▶</span>
 			</button>
 
 			<div class="submenu">
-				<button class="btn-sub" type="button" onclick="irProdutos()">📦 Produtos</button>
-				<button class="btn-sub" type="button" onclick="irClientes()">👥 Clientes</button>
-				<button class="btn-sub" type="button" onclick="irfornecedores()">🚚 Fornecedores</button>
-				<button class="btn-sub" type="button" onclick="irOrigemSistema()">🛠️ Origem do Sistema</button>
-				<button id="btnMenuUsuario" class="btn-sub" type="button" onclick="irUsuario()">👤 Cadastro de
-					Usuário</button>
+				<button class="btn-sub" type="button" onclick="irProdutos()" data-i18n="menu_cad_produtos">📦 Produtos</button>
+				<button class="btn-sub" type="button" onclick="irClientes()" data-i18n="menu_cad_clientes">👥 Clientes</button>
+				<button class="btn-sub" type="button" onclick="irfornecedores()" data-i18n="menu_cad_fornecedores">🚚 Fornecedores</button>
+				<button class="btn-sub" type="button" onclick="irOrigemSistema()" data-i18n="menu_cad_origem">🛠️ Origem do Sistema</button>
+				<button id="btnMenuUsuario" class="btn-sub" type="button" onclick="irUsuario()" data-i18n="menu_cad_usuario">👤 Cadastro de Usuário</button>
 			</div>
 		</div>
 
 		<!-- FINANCEIRO -->
 		<div class="grupo" id="grupoFinanceiro">
 			<button class="btn-principal cor-financeiro" type="button" onclick="toggleGrupo('grupoFinanceiro')">
-				<span class="lado-esquerdo">💰 Financeiro</span>
+				<span class="lado-esquerdo" data-i18n="menu_financeiro">💰 Financeiro</span>
 				<span class="seta">▶</span>
 			</button>
 
 			<div class="submenu">
-				<button class="btn-sub financeiro" type="button" onclick="irContasReceber()">
+				<button class="btn-sub financeiro" type="button" onclick="irContasReceber()" data-i18n="menu_fin_receber">
 					💰 Contas a Receber
 				</button>
-				<button class="btn-sub financeiro" type="button" onclick="irContasPagar()">
+				<button class="btn-sub financeiro" type="button" onclick="irContasPagar()" data-i18n="menu_fin_pagar">
 					🧾 Contas a Pagar
 				</button>
 			</div>
@@ -362,54 +361,53 @@
 		<!-- RELATÓRIOS -->
 		<div class="grupo" id="grupoRelatorios">
 			<button class="btn-principal cor-relatorio" type="button" onclick="toggleGrupo('grupoRelatorios')">
-				<span class="lado-esquerdo">📈 Relatórios Gerenciais</span>
+				<span class="lado-esquerdo" data-i18n="menu_relatorios">📈 Relatórios Gerenciais</span>
 				<span class="seta">▶</span>
 			</button>
 
 			<div class="submenu">
-				<button class="btn-sub" type="button" onclick="gerencialProdutos()">
+				<button class="btn-sub" type="button" onclick="gerencialProdutos()" data-i18n="menu_rel_produtos">
 					📦 Gerencial Produtos (MIM / MGC)
 				</button>
 
-				<button class="btn-sub" type="button" onclick="gerencialEntradas()">
+				<button class="btn-sub" type="button" onclick="gerencialEntradas()" data-i18n="menu_rel_entradas">
 					📥 Gerencial Entradas Produtos
 				</button>
 
-				<button class="btn-sub" type="button" onclick="gerencialSaidas()">
+				<button class="btn-sub" type="button" onclick="gerencialSaidas()" data-i18n="menu_rel_saidas">
 					🛒 Faturamento Saídas
 				</button>
 
-				<button class="btn-sub" type="button" onclick="irEscrituracao()">
+				<button class="btn-sub" type="button" onclick="irEscrituracao()" data-i18n="menu_rel_fiscal">
 					🧾 Escrituração Fiscal
 				</button>
 			</div>
 		</div>
-		
 
 		<!-- ADMINISTRAÇÃO -->
 		<div class="grupo" id="grupoAdministracao">
 			<button class="btn-principal cor-admin" type="button" onclick="toggleGrupo('grupoAdministracao')">
-				<span class="lado-esquerdo">🛠️ Administração</span>
+				<span class="lado-esquerdo" data-i18n="menu_admin">🛠️ Administração</span>
 				<span class="seta">▶</span>
 			</button>
 
 			<div class="submenu">
-				<button id="btnMenuLog" class="btn-sub" type="button" onclick="irLogSistema()">
+				<button id="btnMenuLog" class="btn-sub" type="button" onclick="irLogSistema()" data-i18n="menu_adm_log">
 					📝 Log do Sistema
 				</button>
 
-				<button class="btn-sub" type="button" onclick="irImagens()">
+				<button class="btn-sub" type="button" onclick="irImagens()" data-i18n="menu_adm_imagens">
 					⬆️ Upload de Imagens
 				</button>
 
-				<button class="btn-sub" type="button" onclick="irLixeira()"
+				<button class="btn-sub" type="button" onclick="irLixeira()" data-i18n="menu_adm_lixeira"
 					style="background-color: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);">
 					🗑️ Lixeira
 				</button>
 			</div>
 		</div>
 
-		<button class="btn-sair" type="button" onclick="sair()">
+		<button class="btn-sair" type="button" onclick="sair()" data-i18n="menu_sair">
 			❌ Sair do Sistema
 		</button>
 
@@ -541,6 +539,7 @@
 
 	<!-- Mantém as funções gerencialProdutos(), gerencialEntradas() e gerencialSaidas() já existentes -->
 	<script src="/menu/menu.js"></script>
+	<script src="/idiomas/idiomas.js"></script>
 
 </body>
 

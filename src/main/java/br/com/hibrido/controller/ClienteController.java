@@ -15,12 +15,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.hibrido.model.Cliente;
 import br.com.hibrido.repository.ClienteRepository;
+import br.com.hibrido.service.ClienteService;
 
 
 @RestController
 @RequestMapping("/api/clientes") // ⚡ ADICIONADO O /api AQUI!
 public class ClienteController {
 
+	@Autowired
+    private ClienteService clienteService;
+	
+	
     @Autowired
     private ClienteRepository clienteRepository;
 
@@ -38,22 +43,19 @@ public class ClienteController {
     }
 
   
- // 🔵 ATUALIZAR CLIENTE EXISTENTE (PUT)
+    // 🔵 ATUALIZAR CLIENTE EXISTENTE (PUT)
     @PutMapping("/{id}")
-    public ResponseEntity<Cliente> atualizar(
+    public ResponseEntity<?> atualizar(
             @PathVariable Long id,
             @RequestBody Cliente clienteDados) {
-
-        Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Cliente não encontrado"));
-
-       
-        Cliente clienteAtualizado = clienteRepository.save(cliente);
-
-        return ResponseEntity.ok(clienteAtualizado);
+        try {
+            clienteDados.setId(id);
+            Cliente clienteAtualizado = clienteService.salvar(clienteDados);
+            return ResponseEntity.ok(clienteAtualizado);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
-
     // 🔴 EXCLUIR CLIENTE DO BANCO (DELETE)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {

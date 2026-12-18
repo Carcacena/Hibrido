@@ -233,6 +233,8 @@ function renderizarTabelaFornecedores(fornecedores) {
         tr.dataset.cidade = cli.cidade || "";
         tr.dataset.complemento = cli.complemento || "";
         tr.dataset.notafiscal = cli.notafiscal || "";
+		tr.dataset.serie = cli.serie || "";
+	       tr.dataset.origemsistema = cli.origemSistema ? "true" : "false";
         tr.dataset.pais = cli.pais || "BRASIL";
         tr.dataset.codigomoeda = cli.codigoMoeda || "BRL";
         tr.dataset.localemoeda = cli.localeMoeda || "pt-BR";

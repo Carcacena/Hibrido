@@ -44,8 +44,44 @@ const DICIONARIO = {
         lbl_nota_fiscal: "Nota Fiscal",
         lbl_serie_nf: "Série NF",
         lbl_origem_ativa: "Origem Ativa",
-        btn_salvar_origem: "Salvar Origem"
+        btn_salvar_origem: "Salvar Origem",
+		
+		menu_titulo: "🚀 Controle Híbrido",
+		       menu_subtitulo: "PAINEL CENTRAL DO SISTEMA",
+		       menu_vendas: "⚡ Lançamentos de Vendas",
+		       menu_venda_az: "🔤 Venda - Ordem A → Z (PDV)",
+		       menu_venda_cat: "🧩 Venda - por Categoria (PDV)",
+		       menu_entradas: "📥 Entradas / Nota Fiscal",
+		       menu_cadastros: "📦 Cadastros do Sistema",
+		       menu_cad_produtos: "📦 Produtos",
+		       menu_cad_clientes: "👥 Clientes",
+		       menu_cad_fornecedores: "🚚 Fornecedores",
+		       menu_cad_origem: "🛠️ Origem do Sistema",
+		       menu_cad_usuario: "👤 Cadastro de Usuário",
+		       menu_financeiro: "💰 Financeiro",
+		       menu_fin_receber: "💰 Contas a Receber",
+		       menu_fin_pagar: "🧾 Contas a Pagar",
+		       menu_relatorios: "📈 Relatórios Gerenciais",
+		       menu_rel_produtos: "📦 Gerencial Produtos (MIM / MGC)",
+		       menu_rel_entradas: "📥 Gerencial Entradas Produtos",
+		       menu_rel_saidas: "🛒 Faturamento Saídas",
+		       menu_rel_fiscal: "🧾 Escrituração Fiscal",
+		       menu_admin: "🛠️ Administração",
+		       menu_adm_log: "📝 Log do Sistema",
+		       menu_adm_imagens: "⬆️ Upload de Imagens",
+		       menu_adm_lixeira: "🗑️ Lixeira",
+		       menu_sair: "❌ Sair do Sistema",
+			   
+			   
+			   titulo_ger_cliente: "👥 Gerenciamento de Clientes",
+			           titulo_cad_cliente: "Cadastrar Cliente",
+			           titulo_lista_cliente: "Clientes Cadastrados",
+			           lbl_tipo_cliente: "Tipo de Cliente :",
+			           btn_salvar_cliente: "Salvar Cliente"
+		 
     },
+	
+	
     "es": {
         titulo_login: "🔐 Acceso al Sistema",
         opt_fisica: "Persona Física (ID)",
@@ -91,7 +127,46 @@ const DICIONARIO = {
         lbl_nota_fiscal: "Factura / Boleta",
         lbl_serie_nf: "Serie Doc.",
         lbl_origem_ativa: "Origen Activo",
-        btn_salvar_origem: "Guardar Origen"
+        btn_salvar_origem: "Guardar Origen",
+		
+		menu_titulo: "🚀 Control Híbrido",
+		       menu_subtitulo: "PANEL CENTRAL DEL SISTEMA",
+		       menu_vendas: "⚡ Registro de Ventas",
+		       menu_venda_az: "🔤 Venta - Orden A → Z (POS)",
+		       menu_venda_cat: "🧩 Venta - por Categoría (POS)",
+		       menu_entradas: "📥 Entradas / Facturas",
+		       menu_cadastros: "📦 Registros del Sistema",
+		       menu_cad_produtos: "📦 Productos",
+		       menu_cad_clientes: "👥 Clientes",
+		       menu_cad_fornecedores: "🚚 Proveedores",
+		       menu_cad_origem: "🛠️ Origen del Sistema",
+		       menu_cad_usuario: "👤 Registro de Usuario",
+		       menu_financeiro: "💰 Finanzas",
+		       menu_fin_receber: "💰 Cuentas por Cobrar",
+		       menu_fin_pagar: "🧾 Cuentas por Pagar",
+		       menu_relatorios: "📈 Informes Gerenciales",
+		       menu_rel_produtos: "📦 Gestión Productos (MIM / MGC)",
+		       menu_rel_entradas: "📥 Gestión Entradas Productos",
+		       menu_rel_saidas: "🛒 Facturación Salidas",
+		       menu_rel_fiscal: "🧾 Contabilidad Fiscal",
+		       menu_admin: "🛠️ Administración",
+		       menu_adm_log: "📝 Log del Sistema",
+		       menu_adm_imagens: "⬆️ Subir Imágenes",
+		       menu_adm_lixeira: "🗑️ Papelera",
+		       menu_sair: "❌ Salir del Sistema",
+			   
+			   titulo_ger_cliente: "👥 Gestión de Clientes",
+			          titulo_cad_cliente: "Registrar Cliente",
+			          titulo_lista_cliente: "Clientes Registrados",
+			          lbl_tipo_cliente: "Tipo de Cliente :",
+			          btn_salvar_cliente: "Guardar Cliente",
+					  
+					  titulo_ger_cliente: "👥 Customer Management",
+					         titulo_cad_cliente: "Register Customer",
+					         titulo_lista_cliente: "Registered Customers",
+					         lbl_tipo_cliente: "Customer Type :",
+					         btn_salvar_cliente: "Save Customer"	  
+		
     },
     "en": {
         titulo_login: "🔐 System Login",
@@ -138,7 +213,42 @@ const DICIONARIO = {
         lbl_nota_fiscal: "Invoice",
         lbl_serie_nf: "Invoice Series",
         lbl_origem_ativa: "Active Origin",
-        btn_salvar_origem: "Save Origin"
+        btn_salvar_origem: "Save Origin",
+		
+		
+		menu_titulo: "🚀 Hybrid Control",
+		        menu_subtitulo: "SYSTEM CENTRAL PANEL",
+		        menu_vendas: "⚡ Sales Entries",
+		        menu_venda_az: "🔤 Sale - Order A → Z (POS)",
+		        menu_venda_cat: "🧩 Sale - by Category (POS)",
+		        menu_entradas: "📥 Entries / Invoices",
+		        menu_cadastros: "📦 System Records",
+		        menu_cad_produtos: "📦 Products",
+		        menu_cad_clientes: "👥 Customers",
+		        menu_cad_fornecedores: "🚚 Suppliers",
+		        menu_cad_origem: "🛠️ System Origin",
+		        menu_cad_usuario: "👤 User Registration",
+		        menu_financeiro: "💰 Financial",
+		        menu_fin_receber: "💰 Accounts Receivable",
+		        menu_fin_pagar: "🧾 Accounts Payable",
+		        menu_relatorios: "📈 Management Reports",
+		        menu_rel_produtos: "📦 Product Report (MIM / MGC)",
+		        menu_rel_entradas: "📥 Product Entries Report",
+		        menu_rel_saidas: "🛒 Outbound Billing",
+		        menu_rel_fiscal: "🧾 Tax Bookkeeping",
+		        menu_admin: "🛠️ Administration",
+		        menu_adm_log: "📝 System Log",
+		        menu_adm_imagens: "⬆️ Image Upload",
+		        menu_adm_lixeira: "🗑️ Trash",
+		        menu_sair: "❌ Exit System",
+				
+				titulo_ger_cliente: "👥 Customer Management",
+				       titulo_cad_cliente: "Register Customer",
+				       titulo_lista_cliente: "Registered Customers",
+				       lbl_tipo_cliente: "Customer Type :",
+				       btn_salvar_cliente: "Save Customer"
+				
+		
 		
     },
 	  "it": {
@@ -186,9 +296,43 @@ const DICIONARIO = {
 	        lbl_nota_fiscal: "Fattura",
 	        lbl_serie_nf: "Serie Fatt.",
 	        lbl_origem_ativa: "Origine Attiva",
-	        btn_salvar_origem: "Salva Origine"
-	    }
-	
+	        btn_salvar_origem: "Salva Origine",
+			
+			
+			menu_titulo: "🚀 Controllo Ibrido",
+			       menu_subtitulo: "PANNELLO CENTRALE DEL SISTEMA",
+			       menu_vendas: "⚡ Registrazione Vendite",
+			       menu_venda_az: "🔤 Vendita - Ordine A → Z (POS)",
+			       menu_venda_cat: "🧩 Vendita - per Categoria (POS)",
+			       menu_entradas: "📥 Entrate / Fatture",
+			       menu_cadastros: "📦 Anagrafiche di Sistema",
+			       menu_cad_produtos: "📦 Prodotti",
+			       menu_cad_clientes: "👥 Clienti",
+			       menu_cad_fornecedores: "🚚 Fornitori",
+			       menu_cad_origem: "🛠️ Origine del Sistema",
+			       menu_cad_usuario: "👤 Registrazione Utente",
+			       menu_financeiro: "💰 Finanza",
+			       menu_fin_receber: "💰 Crediti verso Clienti",
+			       menu_fin_pagar: "🧾 Debiti verso Fornitori",
+			       menu_relatorios: "📈 Report Gestionali",
+			       menu_rel_produtos: "📦 Gestione Prodotti (MIM / MGC)",
+			       menu_rel_entradas: "📥 Gestione Entrate Prodotti",
+			       menu_rel_saidas: "🛒 Fatturazione Uscite",
+			       menu_rel_fiscal: "🧾 Contabilità Fiscale",
+			       menu_admin: "🛠️ Amministrazione",
+			       menu_adm_log: "📝 Log di Sistema",
+			       menu_adm_imagens: "⬆️ Caricamento Immagini",
+			       menu_adm_lixeira: "🗑️ Cestino",
+			       menu_sair: "❌ Esci dal Sistema",
+				   
+				   titulo_ger_cliente: "👥 Gestione Clienti",
+				          titulo_cad_cliente: "Registra Cliente",
+				          titulo_lista_cliente: "Clienti Registrati",
+				          lbl_tipo_cliente: "Tipo di Cliente :",
+				          btn_salvar_cliente: "Salva Cliente"
+			
+	    
+	}
 	
 };
 

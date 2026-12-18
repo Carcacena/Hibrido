@@ -14,71 +14,89 @@ import br.com.hibrido.repository.ClienteRepository;
 @Service
 public class ClienteService {
 
-    @Autowired
-    private ClienteRepository clienteRepository;
+	@Autowired
+	private ClienteRepository clienteRepository;
 
-    @Autowired
-    private CadastroBaseRepository cadastroBaseRepository;
+	@Autowired
+	private CadastroBaseRepository cadastroBaseRepository;
 
-    public List<Cliente> listarTodos() {
-        return clienteRepository.findAll();
-    }
+	public List<Cliente> listarTodos() {
+		return clienteRepository.findAll();
+	}
 
-    @Transactional
-    public Cliente salvar(Cliente cliente) {
-        if (cliente.getCadastroBase() == null || cliente.getCadastroBase().getDocumento() == null) {
-            throw new IllegalArgumentException("Os dados básicos e o CPF/CNPJ são obrigatórios.");
-        }
+	@Transactional
+	public Cliente salvar(Cliente cliente) {
+		if (cliente.getCadastroBase() == null || cliente.getCadastroBase().getNome() == null
+				|| cliente.getCadastroBase().getNome().isBlank()) {
+			throw new IllegalArgumentException("Os dados básicos e o Nome/Razão Social são obrigatórios.");
+		}
 
-        String docLimpo = cliente.getCadastroBase().getDocumento().replaceAll("\\D", "");
+		boolean isExterior = "EX".equalsIgnoreCase(cliente.getCadastroBase().getUf());
+		String docLimpo = normalizarDocumento(cliente.getCadastroBase().getDocumento(), isExterior);
 
-        // Se for um NOVO cliente (id == null), verifica se já existe cliente com esse CPF/CNPJ
-        if (cliente.getId() == null && clienteRepository.existsByCadastroBaseDocumento(docLimpo)) {
-            throw new IllegalArgumentException("Já existe um cliente cadastrado com este CPF/CNPJ!");
-        }
+		if (!isExterior && docLimpo == null) {
+			throw new IllegalArgumentException("O CPF/CNPJ é obrigatório para cadastros no Brasil.");
+		}
 
-        // Sincroniza (reaproveita ou cria) o CadastroBase sem dar erro de Duplicate Entry
-        CadastroBase baseSincronizada = sincronizarCadastroBase(cliente.getCadastroBase(), docLimpo);
-        cliente.setCadastroBase(baseSincronizada);
+		// Se for um NOVO cliente (id == null) e houver documento, verifica duplicidade
+		if (cliente.getId() == null && docLimpo != null && clienteRepository.existsByCadastroBaseDocumento(docLimpo)) {
+			throw new IllegalArgumentException("Já existe um cliente cadastrado com este documento!");
+		}
 
-        return clienteRepository.save(cliente);
-    }
+		// Na edição, reaproveita o CadastroBase já vinculado ao cliente se não houver
+		// documento
+		CadastroBase baseAtual = (cliente.getId() != null)
+				? clienteRepository.findById(cliente.getId()).map(Cliente::getCadastroBase).orElse(null)
+				: null;
 
-    private CadastroBase sincronizarCadastroBase(CadastroBase dadosTela, String docLimpo) {
-        CadastroBase base = cadastroBaseRepository.findByDocumento(docLimpo)
-                .orElse(new CadastroBase());
+		CadastroBase baseSincronizada = sincronizarCadastroBase(cliente.getCadastroBase(), baseAtual, docLimpo,
+				isExterior);
+		cliente.setCadastroBase(baseSincronizada);
 
-        base.setNome(dadosTela.getNome().trim());
-        base.setDocumento(docLimpo);
-        base.setTipoPessoa(docLimpo.length() == 11 ? "F" : "J");
-        base.setInscricaoEstadual(dadosTela.getInscricaoEstadual());
-        base.setEmail(dadosTela.getEmail());
-        base.setTelefone(dadosTela.getTelefone());
-        base.setCep(dadosTela.getCep() != null ? dadosTela.getCep().replaceAll("\\D", "") : null);
-        base.setLogradouro(dadosTela.getLogradouro());
-        base.setNumero(dadosTela.getNumero());
-        base.setComplemento(dadosTela.getComplemento());
-        base.setBairro(dadosTela.getBairro());
-        base.setCidade(dadosTela.getCidade());
-        base.setUf(dadosTela.getUf() != null ? dadosTela.getUf().toUpperCase().trim() : null);
+		return clienteRepository.save(cliente);
+	}
 
-        return cadastroBaseRepository.save(base);
-    }
+	private String normalizarDocumento(String doc, boolean isExterior) {
+		if (doc == null || doc.isBlank())
+			return null;
+		if (isExterior)
+			return doc.trim().toUpperCase();
+		String limpo = doc.replaceAll("\\D", "");
+		return limpo.isEmpty() ? null : limpo;
+	}
 
-    @Transactional
-    public void deletar(Long id) {
-        if (!clienteRepository.existsById(id)) {
-            throw new RuntimeException("Cliente não encontrado com o ID: " + id);
-        }
-        clienteRepository.deleteById(id);
-    }
+	private CadastroBase sincronizarCadastroBase(CadastroBase dadosTela, CadastroBase baseAtual, String docLimpo,
+			boolean isExterior) {
+		CadastroBase base = (docLimpo != null)
+				? cadastroBaseRepository.findByDocumento(docLimpo)
+						.orElse(baseAtual != null ? baseAtual : new CadastroBase())
+				: (baseAtual != null ? baseAtual : new CadastroBase());
 
-    @Transactional
-    public void excluir(Long id) {
-        deletar(id);
-    }
+		base.setNome(dadosTela.getNome().trim());
+		base.setDocumento(docLimpo);
+		if (isExterior) {
+			base.setTipoPessoa("E");
+		} else {
+			base.setTipoPessoa(docLimpo != null && docLimpo.length() == 11 ? "F" : "J");
+		}
+		base.setInscricaoEstadual(dadosTela.getInscricaoEstadual());
+		base.setEmail(dadosTela.getEmail());
+		base.setTelefone(dadosTela.getTelefone());
+		if (dadosTela.getCep() != null && !dadosTela.getCep().isBlank()) {
+			base.setCep(
+					isExterior ? dadosTela.getCep().trim().toUpperCase() : dadosTela.getCep().replaceAll("\\D", ""));
+		} else {
+			base.setCep(null);
+		}
+		base.setLogradouro(dadosTela.getLogradouro());
+		base.setNumero(dadosTela.getNumero());
+		base.setComplemento(dadosTela.getComplemento());
+		base.setBairro(dadosTela.getBairro());
+		base.setCidade(dadosTela.getCidade());
+		base.setUf(dadosTela.getUf() != null ? dadosTela.getUf().toUpperCase().trim() : null);
 
-    public Cliente buscarPorId(Long id) {
-        return clienteRepository.findById(id).orElse(null);
-    }
+		return cadastroBaseRepository.save(base);
+
+	}
+
 }
