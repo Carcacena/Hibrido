@@ -289,62 +289,63 @@
 <body>
 
 	<div class="container">
-		<h2 style="font-size: 14px;">📦 Entrada de Mercadoria (Manual)</h2>
+		<h2 style="font-size: 14px;" data-i18n="titulo_entrada_manual">📦 Entrada de Mercadoria (Manual)</h2>
 
 		<!-- Dados Gerais da Nota (Linha estilo terminal) -->
 		<div class="linha-compacta">
 			<div class="campo-inline">
-				<label>Número Nota Fiscal:</label>
-				<input type="text" id="numeroNota" placeholder="Ex: 019995" style="width: 110px;">
+				<label data-i18n="lbl_numero_nf">Número Nota Fiscal:</label>
+				<input type="text" id="numeroNota" data-i18n-placeholder="ph_numero_nf" placeholder="Ex: 019995" style="width: 110px;">
 			</div>
 			<div class="campo-inline">
-				<label>Série:</label>
-				<input type="text" id="serie" placeholder="Ex: 001" style="width: 65px;">
+				<label data-i18n="lbl_serie">Série:</label>
+				<input type="text" id="serie" data-i18n-placeholder="ph_serie" placeholder="Ex: 001" style="width: 65px;">
 			</div>
 			<div class="campo-inline" style="flex: 1;">
-				<label>Chave:</label>
-				<input type="text" id="chaveAcesso" maxlength="44" placeholder="44 números do DANFE"
+				<label data-i18n="lbl_chave">Chave:</label>
+				<input type="text" id="chaveAcesso" maxlength="44" data-i18n-placeholder="ph_chave" placeholder="44 números do DANFE"
 					style="width: 100%;">
 			</div>
 		</div>
 
 		<div class="linha-compacta">
 			<div class="campo-inline">
-				<label>Fornecedor:</label>
+				<label data-i18n="lbl_fornecedor">Fornecedor:</label>
 				<select id="fornecedorId" onchange="carregarProdutosPorFornecedor()"
 					style="width: 340px; max-width: 100%; height: 28px; padding: 2px 6px; box-sizing: border-box;">
-					<option value="">Carregando fornecedores...</option>
+					<option value="" data-i18n="opt_carregando_fornecedores">Carregando fornecedores...</option>
 				</select>
 			</div>
 			<div class="campo-inline">
-				<label>Recebimento:</label>
+				<label data-i18n="lbl_recebimento">Recebimento:</label>
 				<input type="date" id="dataRecebimento">
 			</div>
 		</div>
 	</div>
-	<h2 style="font-size: 14px;">📋 Itens Nota Fiscal</h2>
-	<!-- Seção de Adição de Itens (Produto largo + campos numéricos alinhados) -->
+
+	<h2 style="font-size: 14px;" data-i18n="titulo_itens_nf">📋 Itens Nota Fiscal</h2>
+	<!-- Seção de Adição de Itens -->
 	<div class="linha-compacta" style="background: #25422e; padding: 10px; border-radius: 4px;">
 		<div class="campo-inline" style="flex: 3; min-width: 220px;">
-			<label>Produto:</label>
+			<label data-i18n="lbl_produto">Produto:</label>
 			<select id="selectProduto" style="width: 100%; height: 28px; padding: 2px 6px; box-sizing: border-box;">
-				<option value="">Selecione o Fornecedor primeiro...</option>
+				<option value="" data-i18n="opt_selecione_fornecedor">Selecione o Fornecedor primeiro...</option>
 			</select>
 		</div>
 		<div class="campo-inline">
-			<label>Qtd:</label>
+			<label data-i18n="lbl_qtd">Qtd:</label>
 			<input type="number" id="qtdEntrada" placeholder="0" min="0" style="width: 65px;">
 		</div>
 		<div class="campo-inline">
-		    <label>Custo (R$):</label>
+		    <label data-i18n="lbl_custo">Custo (R$):</label>
 		    <input type="number" id="precoCusto" step="0.01" placeholder="0.00" style="width: 80px; text-align: right;">
 		</div>
 		<div class="campo-inline">
-		    <label style="color: #4af37a;">Venda (R$):</label>
+		    <label style="color: #4af37a;" data-i18n="lbl_venda">Venda (R$):</label>
 		    <input type="number" id="precoVendaItem" step="0.01" placeholder="0.00" style="width: 80px; text-align: right;">
 		</div>
 		<div class="campo-inline">
-			<button type="button" onclick="adicionarItem()"
+			<button type="button" onclick="adicionarItem()" data-i18n="btn_add"
 				style="background: #4af37a; border: none; padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; color: #000000; white-space: nowrap;">
 				+ Add
 			</button>
@@ -355,10 +356,10 @@
 	    <table id="tabelaItens" style="width: 100%; border-collapse: collapse;">
 	        <thead>
 	            <tr>
-	                <th style="width: 55%; text-align: left; padding: 6px 8px;">Produto</th>
-	                <th style="width: 10%; text-align: center; padding: 6px 8px;">Qtd</th>
-	                <th style="width: 17%; text-align: right; padding: 6px 8px;">Preço Custo Unit.</th>
-	                <th style="width: 18%; text-align: right; padding: 6px 8px;">Total</th>
+	                <th style="width: 55%; text-align: left; padding: 6px 8px;" data-i18n="th_produto">Produto</th>
+	                <th style="width: 10%; text-align: center; padding: 6px 8px;" data-i18n="th_qtd">Qtd</th>
+	                <th style="width: 17%; text-align: right; padding: 6px 8px;" data-i18n="th_custo_unit">Preço Custo Unit.</th>
+	                <th style="width: 18%; text-align: right; padding: 6px 8px;" data-i18n="th_total">Total</th>
 	            </tr>
 	        </thead>
 	        <tbody>
@@ -366,337 +367,211 @@
 	    </table>
 	</div>
 	
-	<button type="button" class="btn-salvar" id="btnImpostos" onclick="abrirModalImpostos()"
+	<button type="button" class="btn-salvar" id="btnImpostos" onclick="abrirModalImpostos()" data-i18n="btn_impostos_frete"
 		style="display: none; background: #ecf0f1; color: #000000; cursor: pointer; margin-top: 10px; width: auto; padding: 6px 15px; font-size: 13px;">
 		🗄️ Impostos + Frete
 	</button>
 	
-	
 	<!-- BOTÃO FLUTUANTE -->
-	<div id="botaoMenuNota" class="botao-flutuante-nota" onclick="toggleMenuNota()">
+	<div id="botaoMenuNota" class="botao-flutuante-nota" onclick="toggleMenuNota()" data-i18n="btn_acoes_flutuante">
 		⚙ AÇÕES
 	</div>
 
-
-	<!-- ========================================== -->
-	<!-- 🧭 MENU FLUTUANTE DE CONTROLE DA NOTA      -->
-	<!-- ========================================== -->
+	<!-- MENU FLUTUANTE DE CONTROLE DA NOTA -->
 	<div id="menuFlutuanteNota" class="menu-flutuante-nota">
-
-		<!-- Cabeçalho alinhado com o botão de Fechar -->
 		<div class="menu-header-nota">
-			<span>::: CONTROLE DA NOTA :::</span>
+			<span data-i18n="titulo_controle_nota">::: CONTROLE DA NOTA :::</span>
 			<button type="button" class="btn-fechar-menu" onclick="toggleMenuNota()">X</button>
 		</div>
 
-		<!-- Botões de Ação do Menu -->
-		<button class="btn-menu-nota btn-verde" onclick="salvarEntrada()">
+		<button class="btn-menu-nota btn-verde" onclick="salvarEntrada()" data-i18n="btn_gravar_nf">
 			💾 Gravar Nota Fiscal (Status 1)
 		</button>
 
-		<button class="btn-menu-nota btn-vermelho" onclick="cancelarOperacao()">
+		<button class="btn-menu-nota btn-vermelho" onclick="cancelarOperacao()" data-i18n="btn_cancelar_limpar">
 			❌ Cancelar e Limpar Tela
 		</button>
 
-		<button type="button" class="btn-menu-nota btn-cinza" onclick="window.open('/produto/crudProduto.html', '_blank')">
+		<button type="button" class="btn-menu-nota btn-cinza" onclick="window.open('/produto/crudProduto.html', '_blank')" data-i18n="btn_produtos">
 			📦 Produtos
 		</button>
 
-		<button class="btn-menu-nota btn-azul" onclick="window.location.href='/fornecedores/crudFornecedor.html'">
+		<button class="btn-menu-nota btn-azul" onclick="window.location.href='/fornecedores/crudFornecedor.html'" data-i18n="btn_fornecedores">
 			🚚 Fornecedores
 		</button>
 
-		<!-- O botão de devolução agora abre o Painel Gerencial de Notas -->
-		<button class="btn-menu-nota btn-roxo" onclick="abrirPainelGerencial()">
+		<button class="btn-menu-nota btn-roxo" onclick="abrirPainelGerencial()" data-i18n="btn_painel_devolucoes">
 			🔄 Painel de Devoluções / Estornos
 		</button>
 
-		<button type="button" onclick="window.location.href='/menu/menu.html'"
+		<button type="button" onclick="window.location.href='/menu/menu.html'" data-i18n="btn_voltar"
 			style="width: 100%; background: #455a64; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px;">
 			⬅ Voltar
 		</button>
 	</div>
 
-	<!-- ========================================== -->
-	<!-- 🔄 MODAL SELETORA DE NOTAS (ISOLADA FORA DO MENU) -->
-	<!-- ========================================== -->
+	<!-- MODAL SELETORA DE NOTAS -->
 	<div id="modalSelecaoNotaDevolucao" class="modal"
 		style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5);">
 		<div class="modal-content"
 			style="background:#fff; margin:10% auto; padding:20px; width:60%; border-radius:8px; box-shadow: 0px 4px 15px rgba(0,0,0,0.2); position: relative;">
 
-			<!-- 🔴 BOTÃO X ATUALIZADO: Forçado no topo direito com cor visível -->
 			<span onclick="fecharModalDevolucao()"
 				style="position: absolute; top: 15px; right: 20px; cursor:pointer; font-size:28px; font-weight:bold; color: #ff4a4a; line-height: 1;">&times;</span>
 
-			<h3 style="color: #333; margin-top: 0;">🔄 Selecione a Nota Fiscal para Devolução</h3>
-			<p style="color:#666;">Apenas notas com Status 1 (Ativas) são listadas abaixo:</p>
-			<!-- Dropdown ou Tabela de Notas vindas do Java -->
+			<h3 style="color: #333; margin-top: 0;" data-i18n="modal_dev_titulo">🔄 Selecione a Nota Fiscal para Devolução</h3>
+			<p style="color:#666;" data-i18n="modal_dev_subtitulo">Apenas notas com Status 1 (Ativas) são listadas abaixo:</p>
 
-			<!-- ========================================== -->
-			<!-- 🔎 FILTRO DAS NOTAS POR PERÍODO            -->
-			<!-- ========================================== -->
-
-			<div style="
-			    display:grid;
-			    grid-template-columns:1fr 1fr auto;
-			    gap:8px;
-			    align-items:end;
-			    margin:15px 0;
-			">
-
+			<div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:end; margin:15px 0;">
 				<div>
-					<label style="color:#333;">
-						<b>Data Inicial:</b>
-					</label>
-
-					<input type="date" id="dataInicioDevolucao" style="
-			                   width:100%;
-			                   padding:7px;
-			                   box-sizing:border-box;
-			               ">
+					<label style="color:#333;"><b data-i18n="lbl_data_inicial">Data Inicial:</b></label>
+					<input type="date" id="dataInicioDevolucao" style="width:100%; padding:7px; box-sizing:border-box;">
 				</div>
 
-
 				<div>
-					<label style="color:#333;">
-						<b>Data Final:</b>
-					</label>
-
-					<input type="date" id="dataFimDevolucao" style="
-			                   width:100%;
-			                   padding:7px;
-			                   box-sizing:border-box;
-			               ">
+					<label style="color:#333;"><b data-i18n="lbl_data_final">Data Final:</b></label>
+					<input type="date" id="dataFimDevolucao" style="width:100%; padding:7px; box-sizing:border-box;">
 				</div>
 
-				<button type="button" onclick="filtrarNotasDevolucao()" style="
-							                padding:8px 14px;
-							                background:#ecf0f1;
-							                color:#000000;
-							                border:none;
-							                border-radius:4px;
-							                cursor:pointer;
-							                font-weight:bold;
-							            ">
+				<button type="button" onclick="filtrarNotasDevolucao()" data-i18n="btn_buscar"
+					style="padding:8px 14px; background:#ecf0f1; color:#000000; border:none; border-radius:4px; cursor:pointer; font-weight:bold;">
 					🔎 Buscar
-
 				</button>
-
 			</div>
 
-			<!-- Seletor único e limpo -->
 			<div style="margin: 15px 0;">
-				<label for="selectNotasAtivas"
+				<label for="selectNotasAtivas" data-i18n="lbl_selecione_nota"
 					style="display: block; margin-bottom: 5px; font-weight: bold; color: #334155;">
 					Selecione a Nota:
 				</label>
 				<select id="selectNotasAtivas" class="form-control"
 					style="width:100%; padding:8px; border-radius: 6px; border: 1px solid #cbd5e1;"
 					onchange="buscarItensDaNotaSelecionada(this.value)">
-					<option value="">-- Escolha uma Nota Fiscal --</option>
+					<option value="" data-i18n="opt_escolha_nf">-- Escolha uma Nota Fiscal --</option>
 				</select>
 			</div>
-			<!-- Área para exibir os itens da nota selecionada -->
+
 			<div id="areaItensNota" style="display:none;">
-				<h4 style="margin-bottom: 8px; color: #1e293b;">Produtos desta Nota:</h4>
+				<h4 style="margin-bottom: 8px; color: #1e293b;" data-i18n="titulo_produtos_nota">Produtos desta Nota:</h4>
 				<table class="table" style="width:100%; border-collapse:collapse; table-layout: fixed;">
 					<thead>
 						<tr style="background:#ecf0f1; color:#000000; text-align:left;">
 							<th style="padding:10px 8px; width: 40px; text-align: center;">
 								<input type="checkbox" id="checkTodosProdutos" onclick="marcarTodosProdutos(this)">
 							</th>
-							<th style="padding:10px 8px; width: auto;">Produto</th>
-							<th style="padding:10px 8px; width: 120px; text-align: right;">Qtd Entrada</th>
-							<th style="padding:10px 8px; width: 140px; text-align: right;">Preço Custo</th>
+							<th style="padding:10px 8px; width: auto;" data-i18n="th_produto">Produto</th>
+							<th style="padding:10px 8px; width: 120px; text-align: right;" data-i18n="th_qtd_entrada">Qtd Entrada</th>
+							<th style="padding:10px 8px; width: 140px; text-align: right;" data-i18n="th_preco_custo">Preço Custo</th>
 						</tr>
 					</thead>
 					<tbody id="corpoTabelaItensDevolucao">
-						<!-- Gerado dinamicamente via JS -->
 					</tbody>
 				</table>
 			</div>
 
-
-
 			<div style="margin-top:20px; text-align:right;">
 				<button class="btn-roxo" style="padding:10px 20px; cursor:pointer;"
-					onclick="processarLoteSelecionado()">
+					onclick="processarLoteSelecionado()" data-i18n="btn_confirmar_devolucao">
 					💾 Confirmar Devolução do Lote
 				</button>
 			</div>
 		</div>
-	</div>
-	</div>
+	</div> <!-- Removida a div extra que estava sobrando aqui -->
 
 
-
-
-	<!-- 🌟 1. QUADRO DE IMPOSTOS FLUTUANTE E ARRASTÁVEL -->
+<!-- 🌟 1. QUADRO DE IMPOSTOS FLUTUANTE E ARRASTÁVEL -->
 	<div id="modalImpostos" class="modal-flutuante"
-		style="display: none; position: fixed; top: 15%; left: 35%; width: 340px;
-		
-		 max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+		style="display: none; position: fixed; top: 15%; left: 35%; width: 340px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 		<div id="modalImpostosHeader"
 			style="padding: 15px 20px 5px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e;">
-
-
-			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;">🧾 Impostos e Encargos (Arraste-me)</h2>
-
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_imp_titulo">🧾 Impostos e Encargos (Arraste-me)</h2>
 		</div>
 
 		<div style="padding: 20px;">
 			<div class="col" style="margin-bottom:10px;">
-				<label>Base de Cálculo ICMS</label>
+				<label data-i18n="lbl_bc_icms">Base de Cálculo ICMS</label>
 				<input type="number" step="0.01" id="baseCalculoIcms" placeholder="0.00">
 			</div>
 			<div class="col" style="margin-bottom:10px;">
-				<label>Valor ICMS</label>
+				<label data-i18n="lbl_valor_icms">Valor ICMS</label>
 				<input type="number" step="0.01" id="valorIcms" placeholder="0.00">
 			</div>
 			<div class="col" style="margin-bottom:10px;">
-				<label>Base de Cálculo ICMS Substituição</label>
+				<label data-i18n="lbl_bc_icms_st">Base de Cálculo ICMS Substituição</label>
 				<input type="number" step="0.01" id="baseCalculoIcmsSt" placeholder="0.00">
 			</div>
 			<div class="col" style="margin-bottom:10px;">
-				<label>Valor ICMS Substituição</label>
+				<label data-i18n="lbl_valor_icms_st">Valor ICMS Substituição</label>
 				<input type="number" step="0.01" id="valorIcmsSt" placeholder="0.00">
 			</div>
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Valor Total dos Produtos</label>
-
+				<label data-i18n="lbl_valor_total_produtos">Valor Total dos Produtos</label>
 				<input type="number" step="0.01" id="valorTotalProdutos" placeholder="0.00"
 					oninput="calcularTotalNota()">
-
 			</div>
 
-
-			<!-- ============================= -->
-			<!-- MODALIDADE DO FRETE            -->
-			<!-- ============================= -->
-
+			<!-- MODALIDADE DO FRETE -->
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Modalidade do Frete</label>
-
-				<select id="tipoFrete" style="
-			                width:100%;
-			                padding:8px;
-			                border-radius:4px;
-			                border:1px solid #ccc;
-			            ">
-
-					<option value="">Selecione...</option>
-
-					<option value="FOB">
-						FOB - Frete por conta do comprador
-					</option>
-
-					<option value="CIF">
-						CIF - Frete por conta do fornecedor
-					</option>
-
-					<option value="SEM_FRETE">
-						Sem Frete / Retirada
-					</option>
-
+				<label data-i18n="lbl_modalidade_frete">Modalidade do Frete</label>
+				<select id="tipoFrete" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+					<option value="" data-i18n="opt_selecione">Selecione...</option>
+					<option value="FOB" data-i18n="opt_frete_fob">FOB - Frete por conta do comprador</option>
+					<option value="CIF" data-i18n="opt_frete_cif">CIF - Frete por conta do fornecedor</option>
+					<option value="SEM_FRETE" data-i18n="opt_sem_frete">Sem Frete / Retirada</option>
 				</select>
-
 			</div>
 
-
-			<!-- ============================= -->
-			<!-- TRANSPORTADORA                 -->
-			<!-- Só aparecerá quando for FOB    -->
-			<!-- ============================= -->
-
+			<!-- TRANSPORTADORA -->
 			<div id="blocoTransportadora" class="col" style="margin-bottom:10px; display:none;">
-
-				<label>Transportadora</label>
-
-				<select id="transportadoraId" style="
-			                width:100%;
-			                padding:8px;
-			                border-radius:4px;
-			                border:1px solid #ccc;
-			            ">
-
-					<option value="">
-						Selecione a Transportadora...
-					</option>
-
+				<label data-i18n="lbl_transportadora">Transportadora</label>
+				<select id="transportadoraId" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+					<option value="" data-i18n="opt_selecione_transportadora">Selecione a Transportadora...</option>
 				</select>
-
 			</div>
 
-
-			<!-- ============================= -->
-			<!-- VALOR DO FRETE                 -->
-			<!-- ============================= -->
-
+			<!-- VALOR DO FRETE -->
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Valor do Frete</label>
-
+				<label data-i18n="lbl_valor_frete">Valor do Frete</label>
 				<input type="number" step="0.01" id="valorFrete" placeholder="0.00" oninput="calcularTotalNota()">
-
 			</div>
 
-
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Valor do Seguro</label>
-
+				<label data-i18n="lbl_valor_seguro">Valor do Seguro</label>
 				<input type="number" step="0.01" id="valorSeguro" placeholder="0.00" oninput="calcularTotalNota()">
-
 			</div>
 
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Desconto</label>
-
+				<label data-i18n="lbl_desconto">Desconto</label>
 				<input type="number" step="0.01" id="valorDesconto" placeholder="0.00" oninput="calcularTotalNota()">
-
 			</div>
 
-
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Outras Despesas Acessórias</label>
-
+				<label data-i18n="lbl_outras_despesas">Outras Despesas Acessórias</label>
 				<input type="number" step="0.01" id="outrasDespesasAcessorias" placeholder="0.00"
 					oninput="calcularTotalNota()">
-
 			</div>
-
 
 			<div class="col" style="margin-bottom:10px;">
-
-				<label>Valor do IPI</label>
-
+				<label data-i18n="lbl_valor_ipi">Valor do IPI</label>
 				<input type="number" step="0.01" id="valorIpi" placeholder="0.00" oninput="calcularTotalNota()">
-
 			</div>
 
-
 			<div class="col" style="margin-bottom:15px;">
-
-				<label>Valor Total da Nota</label>
-
+				<label data-i18n="lbl_valor_total_nota">Valor Total da Nota</label>
 				<input type="number" step="0.01" id="valorTotalNota" placeholder="0.00" readonly
 					style="background:#eee; font-weight:bold; color:#333;">
 			</div>
 
-
-			<button type="button" class="btn-salvar" onclick="salvarImpostos()" style="width: 100%;">Confirmar
-				Impostos</button>
-			<button type="button" onclick="fecharModalImpostos()"
-				style="width:100%; margin-top:8px; padding:10px; background:#7f8c8d; color:white; border:none; border-radius:4px; cursor:pointer;">Fechar</button>
+			<button type="button" class="btn-salvar" onclick="salvarImpostos()" style="width: 100%;" data-i18n="btn_confirmar_impostos">
+				Confirmar Impostos
+			</button>
+			<button type="button" onclick="fecharModalImpostos()" data-i18n="btn_fechar"
+				style="width:100%; margin-top:8px; padding:10px; background:#7f8c8d; color:white; border:none; border-radius:4px; cursor:pointer;">
+				Fechar
+			</button>
 		</div>
 	</div>
-
 
 	<!-- 🌟 2. PAINEL GERENCIAL FLUTUANTE E ARRASTÁVEL -->
 	<div id="modalPainelGerencial" class="modal-flutuante"
@@ -705,8 +580,7 @@
 		<!-- Cabeçalho do Painel -->
 		<div id="modalPainelHeader"
 			style="padding: 15px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e; display: flex; justify-content: space-between; align-items: center;">
-
-			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_ger_titulo">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>
 			<button type="button" onclick="fecharPainelGerencialFlutuante()"
 				style="background: #ff4a4a; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-weight: bold;">X</button>
 		</div>
@@ -715,19 +589,18 @@
 			<!-- Filtros de Data -->
 			<div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-end;">
 				<div style="flex: 1;">
-					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Data
-						Início:</label>
+					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_data_inicio">Data Início:</label>
 					<input type="date" id="filtroDataInicio"
 						style="width:100%; padding: 8px; border-radius:4px; border:1px solid #ccc; color:#333; background:#fff;">
 				</div>
 
 				<div style="flex: 1;">
-					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Data Fim:</label>
+					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_data_fim">Data Fim:</label>
 					<input type="date" id="filtroDataFim"
 						style="width:100%; padding: 8px; border-radius:4px; border:1px solid #ccc; color:#333; background:#fff;">
 				</div>
 
-				<button type="button" id="btnFiltrarEntradas" onclick="filtrarNotas(event)" class="btn-salvar"
+				<button type="button" id="btnFiltrarEntradas" onclick="filtrarNotas(event)" class="btn-salvar" data-i18n="btn_filtrar"
 					style="margin-left: 19px; background: #4af37a; color: #1e3525; padding: 10px 20px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; height: 48px; width: auto; margin-top: 0;">
 					🔍 Filtrar
 				</button>
@@ -735,11 +608,12 @@
 
 			<!-- Seletor de Notas Encontradas -->
 			<div style="margin-bottom: 20px;">
-				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Selecione a Nota
-					Fiscal no Período:</label>
+				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_selecione_nf_periodo">
+					Selecione a Nota Fiscal no Período:
+				</label>
 				<select id="selectNotaGerencial"
 					style="width: 100%; padding: 10px; border: 2px solid ; border-radius: 4px; font-weight: bold; color:#333; background:#fff;">
-					<option value="">-- Selecione uma Nota Fiscal --</option>
+					<option value="" data-i18n="opt_selecione_nf">-- Selecione uma Nota Fiscal --</option>
 				</select>
 			</div>
 
@@ -747,7 +621,7 @@
 			<div id="detalhesNotaGerencial"
 				style="display: none; background: #16281c; padding: 15px; border-radius: 6px; border: 1px solid #25422e; margin-top: 15px;">
 				<p style="font-weight: bold; margin-top: 0; margin-bottom: 15px; font-size: 16px; color: #fff;">
-					Fornecedor do Lote: <span id="txtFornecedorNota" style="color: #4af37a;">-</span>
+					<span data-i18n="lbl_fornecedor_lote">Fornecedor do Lote:</span> <span id="txtFornecedorNota" style="color: #4af37a;">-</span>
 				</p>
 
 				<!-- Tabela de Produtos do Lote -->
@@ -755,11 +629,10 @@
 					<table style="width: 100%; border-collapse: collapse; font-size: 14px; color: white;">
 						<thead>
 							<tr style="background: #25422e; text-align: left;">
-								<th style="padding: 10px; border-bottom: 2px solid ;">Produto</th>
-								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;">Qtd
-								</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Custo Unit.</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Total</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_produto">Produto</th>
+								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;" data-i18n="th_qtd">Qtd</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_custo_unit">Custo Unit.</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_total">Total</th>
 							</tr>
 						</thead>
 						<tbody id="tbodyItensNota"></tbody>
@@ -771,7 +644,7 @@
 					style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #25422e; padding-top: 15px;">
 					<div id="containerAcaoNota"></div>
 					<div style="text-align: right; font-weight: bold; font-size: 16px; color: #4af37a;">
-						TOTAL DO LOTE: R$ <span id="txtTotalNotaBanco">0,00</span>
+						<span data-i18n="lbl_total_lote">TOTAL DO LOTE:</span> R$ <span id="txtTotalNotaBanco">0,00</span>
 					</div>
 				</div>
 			</div>
@@ -779,28 +652,25 @@
 		</div>
 	</div>
 
-
-	<!-- Rodapé Externo com Totalizador Geral da Tela Atual -->
 	<div
 		style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; border-top: 2px solid ; padding-top: 15px; max-width: 800px; margin-left: auto; margin-right: auto;">
 		<div id="containerAcaoNotaGeral">
 			<!-- Botões globais de ação injetados via JS -->
 		</div>
 		<div style="text-align: right; font-weight: bold; font-size: 18px; color: #4af37a;">
-			TOTAL DA NF ATUAL: R$ <span id="txtTotalNotaGeral">0,00</span>
+			<span data-i18n="lbl_total_nf_atual">TOTAL DA NF ATUAL:</span> R$ <span id="txtTotalNotaGeral">0,00</span>
 		</div>
 	</div>
 
 
-	<!-- 🌟 O Painel Gerencial corrigido (Fechando nos lugares exatos) -->
+	<!-- 🌟 O Painel Gerencial corrigido (Mantenha APENAS esta versão no arquivo final) -->
 	<div id="modalPainelGerencial" class="modal-flutuante"
 		style="display: none; position: fixed; top: 10%; left: 25%; width: 650px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 		<!-- Cabeçalho Arrastável -->
 		<div id="modalPainelHeader"
 			style="padding: 15px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e; display: flex; justify-content: space-between; align-items: center;">
-			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;">🛒 Painel Gerencial de Entradas (Arraste-me)</h2> de
-			Entradas</h2>
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_ger_titulo">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>
 			<button type="button" onclick="fecharPainelGerencialFlutuante()"
 				style="background: #ff4a4a; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-weight: bold;">X</button>
 		</div>
@@ -809,71 +679,75 @@
 			<!-- Filtros de Data -->
 			<div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-end;">
 				<div style="flex: 1;">
-					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Data
-						Início:</label>
+					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_data_inicio">Data Início:</label>
 					<input type="date" id="filtroDataInicio"
 						style="width:100%; padding: 8px; border-radius:4px; border:1px solid #ccc; color:#333; background:#fff;">
 				</div>
 				<div style="flex: 1;">
-					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Data Fim:</label>
+					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_data_fim">Data Fim:</label>
 					<input type="date" id="filtroDataFim"
 						style="width:100%; padding: 8px; border-radius:4px; border:1px solid #ccc; color:#333; background:#fff;">
 				</div>
-				<button type="button" id="btnFiltrarEntradas" onclick="filtrarNotas(event)"
-					style="background:#4af37a; color:#1e3525; border:none; padding:10px 20px; border-radius:4px; font-weight:bold; cursor:pointer; height: 35px;">🔍
-					Filtrar</button>
+				<button type="button" id="btnFiltrarEntradas" onclick="filtrarNotas(event)" data-i18n="btn_filtrar"
+					style="background:#4af37a; color:#1e3525; border:none; padding:10px 20px; border-radius:4px; font-weight:bold; cursor:pointer; height: 35px;">
+					🔍 Filtrar
+				</button>
 			</div>
 
 			<!-- Seletor de Notas Encontradas -->
 			<div style="margin-bottom: 20px;">
-				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;">Selecione a Nota
-					Fiscal no Período:</label>
+				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_selecione_nf_periodo">
+					Selecione a Nota Fiscal no Período:
+				</label>
 				<select id="selectNotaGerencial"
 					style="width: 100%; padding: 10px; border: 2px solid ; border-radius: 4px; font-weight: bold; color:#333; background:#fff;">
-					<option value="">-- Selecione uma Nota Fiscal --</option>
+					<option value="" data-i18n="opt_selecione_nf">-- Selecione uma Nota Fiscal --</option>
 				</select>
 			</div>
 
 			<!-- Detalhes Dinâmicos da Nota Selecionada -->
 			<div id="detalhesNotaGerencial"
 				style="display: none; background: #16281c; padding: 15px; border-radius: 6px; border: 1px solid #25422e;">
-				<p style="font-weight: bold; margin-top: 0; margin-bottom: 15px; font-size: 16px;">Fornecedor: <span
-						id="txtFornecedorNota" style="color: #4af37a;">-</span></p>
+				<p style="font-weight: bold; margin-top: 0; margin-bottom: 15px; font-size: 16px;">
+					<span data-i18n="lbl_fornecedor">Fornecedor:</span> <span id="txtFornecedorNota" style="color: #4af37a;">-</span>
+				</p>
 
 				<div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
 					<table style="width: 100%; border-collapse: collapse; font-size: 14px; color: white;">
 						<thead>
 							<tr style="background: #25422e; text-align: left;">
-								<th style="padding: 10px; border-bottom: 2px solid ;">Produto</th>
-								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;">Qtd
-								</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Custo Unit.</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Total</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Status</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Ação</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;">Devolução</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_produto">Produto</th>
+								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;" data-i18n="th_qtd">Qtd</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_custo_unit">Custo Unit.</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_total">Total</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_status">Status</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_acao">Ação</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_devolucao">Devolução</th>
 							</tr>
 						</thead>
 						<tbody id="tbodyItensNota"></tbody>
 					</table>
 				</div>
-			</div> <!-- fecha detalhesNotaGerencial -->
-		</div> <!-- fecha a div de padding interna -->
-	</div> <!-- 🟩 DIV ENCONTRADA! Agora fecha corretamente o #modalPainelGerencial -->
+			</div>
+		</div>
+	</div>
 
+	<div id="containerFinanceiro"></div>
 
-	<!-- ========================================== -->
-	<!--  FIM DOS ELEMENTOS VISUAIS DA PÁGINA       -->
-	<!-- ========================================== -->
+	
+	
+		<!-- 1. Idiomas sempre primeiro -->
+			<script src="/idiomas/idiomas.js"></script>
 
-	<!-- Scripts de controle -->
-	<script src="/entradas/funcoesAuxiliares.js"></script>
-	<script src="/entradas/financeiro/financeiro.js"></script>
-	<script src="/entradas/entradaProduto.js"></script>
-	<script src="/entradas/appDevolucao.js?v=1.0"></script>
-	<script src="/componentes-js/drag.js"></script>
+			<!-- 2. Scripts de controle da tela de Entradas -->
+			<script src="/entradas/funcoesAuxiliares.js"></script>
+			<script src="/entradas/financeiro/financeiro.js"></script>
+			<script src="/entradas/entradaProduto.js"></script>
+			<script src="/entradas/appDevolucao.js?v=1.0"></script>
+			<script src="/componentes-js/drag.js"></script>
+		
+	
 	<script>
-		// Inicializa o campo de data de recebimento com o dia atual
 		document.addEventListener("DOMContentLoaded", function () {
 			const campoData = document.getElementById('dataRecebimento');
 			if (campoData) {
@@ -881,7 +755,6 @@
 			}
 		});
 	</script>
-
 
 	<!-- Ativação para as telas de Entrada de Produtos -->
 	<script>
@@ -891,9 +764,15 @@
 			{seletorPrincipal: "#modalPainelGerencial", seletorGatilho: "div"}
 		]);
 	</script>
-
-
-	<div id="containerFinanceiro"></div>
 </body>
 
-</html><!-- Rodapé Externo com Totalizador Geral da Tela Atual -->
+</html>
+
+
+
+
+
+
+
+
+

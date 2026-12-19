@@ -99,24 +99,26 @@ async function financeiro() {
     const container =
         document.getElementById("containerFinanceiro");
 
-  
-      if (!container) {
-          console.error("containerFinanceiro não encontrado");
-          return;
-      }
+    if (!container) {
+        console.error("containerFinanceiro não encontrado");
+        return;
+    }
 
-    const resposta = await fetch
-		("/entradas/financeiro/financeiro.html");
-   
+    const resposta = await fetch("/entradas/financeiro/financeiro.html");
     const html = await resposta.text();
 
     container.innerHTML = html;
-	if (typeof window.abrirFormaPagamento === "function") {
-	    window.abrirFormaPagamento();
-	}
 
-    const modal =
-        document.getElementById("modalFecharPedido");
+    // Aplica o idioma imediatamente no HTML do modal financeiro recém-injetado
+    if (typeof aplicarIdiomaSistema === "function") {
+        aplicarIdiomaSistema();
+    }
+
+    if (typeof window.abrirFormaPagamento === "function") {
+        window.abrirFormaPagamento();
+    }
+
+    const modal = document.getElementById("modalFecharPedido");
 
     if (modal) {
         modal.style.display = "block";

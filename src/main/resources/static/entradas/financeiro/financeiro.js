@@ -60,11 +60,11 @@ window.abrirFormaPagamento = function () {
     }
 
     const modalFinanceiro = document.getElementById("modalFecharPedido");
-    if (modalFinanceiro) {
-        modalFinanceiro.classList.add("show");
-        modalFinanceiro.style.setProperty("display", "block", "important");
-        modalFinanceiro.style.background = "transparent";
-        
+	if (modalFinanceiro) {
+	        modalFinanceiro.classList.add("show");
+	        modalFinanceiro.style.setProperty("display", "block", "important");
+	        modalFinanceiro.style.background = "transparent";
+      
         const tabelaBody = document.getElementById("tabelaParcelasDinamica");
         if (tabelaBody) tabelaBody.innerHTML = "";
         
@@ -93,6 +93,19 @@ window.processarFluxoNegociacaoBalcao = function () {
     // Limpa estados ocultando o bloco de forma prioritária contra o cache
     zonaCartao.style.setProperty('display', 'none', 'important');
     zonaCartao.classList.add("secao-oculta");
+	
+	// Se o valor base veio direto no visor pelo entradaProduto.js, captura ele aqui:
+	    if (!valorBaseOriginalPedido || valorBaseOriginalPedido === 0) {
+	        let txtVisor = inputValorFinal.textContent.replace("R$", "").replace(/\s/g, "");
+	        if (txtVisor.includes(".") && txtVisor.includes(",")) {
+	            txtVisor = txtVisor.replace(/\./g, "").replace(",", ".");
+	        } else {
+	            txtVisor = txtVisor.replace(",", ".");
+	        }
+	        valorBaseOriginalPedido = parseFloat(txtVisor) || 0;
+	    }
+	
+	
     if (containerTabela) containerTabela.classList.add("secao-oculta");
     if (labelParcelamento) labelParcelamento.textContent = "";
 
@@ -121,33 +134,29 @@ window.processarFluxoNegociacaoBalcao = function () {
         const taxaMensalPercentual = inpcAnualLimpo / 12;
         const fatorJuros = 1 + (taxaMensalPercentual / 100); 
 
-        const valorParcelaBase = valorComDesconto / parcelas;
-		// 1. Aplica o fator de juros sobre a parcela base
-		       let valorParcelaCorrigida = valorParcelaBase * fatorJuros;
-		       
-		       // 2. Trava a parcela individual em duas casas decimais comerciais (Bloqueia dízimas)
-		       valorParcelaCorrigida = Math.round(valorParcelaCorrigida * 100) / 100;
+		const valorParcelaBase = valorComDesconto / parcelas;
+		        
+		        // 1. Aplica o fator de juros sobre a parcela base
+		        let valorParcelaCorrigida = valorParcelaBase * fatorJuros;
+		        
+		        // 2. Trava a parcela individual em duas casas decimais comerciais (Bloqueia dízimas)
+		        valorParcelaCorrigida = Math.round(valorParcelaCorrigida * 100) / 100;
 
-		       // 3. Calcula o montante total multiplicando as parcelas já arredondadas (Evita erro de soma)
-		       const valorTotalFinalCorrigido = valorParcelaCorrigida * parcelas;
+		        // 3. Calcula o montante total multiplicando as parcelas já arredondadas (Evita erro de soma)
+		        const valorTotalFinalCorrigido = valorParcelaCorrigida * parcelas;
 
-		       // 4. Injeta os resultados finais calibrados nos visores da interface do modal
-		       inputValorFinal.textContent = `R$ ${valorTotalFinalCorrigido.toFixed(2).replace(".", ",")}`;
-		       if (labelParcelamento) {
-		           labelParcelamento.textContent = `${parcelas}x de R$ ${valorParcelaCorrigida.toFixed(2).replace(".", ",")}`;
-		       }
-		
-		
-       
-        inputValorFinal.textContent = `R$ ${valorTotalFinalCorrigido.toFixed(2).replace(".", ",")}`;
-        if (labelParcelamento) {
-            let legenda = `${parcelas}x de R$ ${valorParcelaCorrigida.toFixed(2).replace(".", ",")}`;
-            if (window.descontoManualMesa > 0) {
-                legenda += ` (Desconto de R$ ${window.descontoManualMesa.toFixed(2).replace(".", ",")})`;
-            }
-            labelParcelamento.textContent = legenda;
-        }
-
+		        // 4. Injeta os resultados finais calibrados nos visores da interface do modal
+				// --- DENTRO DO IF (formaPagamento === "CREDITO") ---
+				       inputValorFinal.textContent = `R$ ${valorTotalFinalCorrigido.toFixed(2).replace(".", ",")}`;
+				       if (labelParcelamento) {
+				           const txtDe = tFin("fin_txt_parcela_de", "de");
+				           let legenda = `${parcelas}x ${txtDe} R$ ${valorParcelaCorrigida.toFixed(2).replace(".", ",")}`;
+				           if (window.descontoManualMesa > 0) {
+				               const txtDesc = tFin("fin_txt_desconto_de", "Desconto de");
+				               legenda += ` (${txtDesc} R$ ${window.descontoManualMesa.toFixed(2).replace(".", ",")})`;
+				           }
+				           labelParcelamento.textContent = legenda;
+				       }
 		// --- GERADOR DE CALENDÁRIOS INDIVIDUAIS LIVRES ---
 		// --- 🌟 A ENGRENAGEM: DISPARA CONTAGEM +30 DIAS EM CASCATA ---
 
@@ -232,37 +241,61 @@ window.processarFluxoNegociacaoBalcao = function () {
 
 		    tabelaBody.appendChild(tr);
 		}
-    } else if (formaPagamento === "DEBITO") {
-        zonaCartao.style.setProperty('display', 'block', 'important');
-        zonaCartao.classList.remove("secao-oculta");
-        if (containerParcelas) containerParcelas.style.setProperty('display', 'none', 'important');
-        if (containerInpc) containerInpc.style.setProperty('display', 'none', 'important');
-        if (containerDataMaster) containerDataMaster.style.setProperty('display', 'none', 'important');
+ 
+		 // --- NOS BLOCOS DEBITO, PIX E OUTROS ---
+		    } else if (formaPagamento === "DEBITO") {
+		        zonaCartao.style.setProperty('display', 'block', 'important');
+		        zonaCartao.classList.remove("secao-oculta");
+		        if (containerParcelas) containerParcelas.style.setProperty('display', 'none', 'important');
+		        if (containerInpc) containerInpc.style.setProperty('display', 'none', 'important');
+		        if (containerDataMaster) containerDataMaster.style.setProperty('display', 'none', 'important');
 
-        if (tabelaBody) tabelaBody.innerHTML = "";
-        inputValorFinal.textContent = `R$ ${valorComDesconto.toFixed(2).replace(".", ",")}`;
-        if (labelParcelamento) labelParcelamento.textContent = "Cartão de Débito à Vista";
-    } else if (formaPagamento === "PIX") {
-        if (tabelaBody) tabelaBody.innerHTML = "";
-        inputValorFinal.textContent = `R$ ${valorComDesconto.toFixed(2).replace(".", ",")}`;
-        if (labelParcelamento) labelParcelamento.textContent = "⚡ Transferência PIX à Vista";
-    } else {
-        if (tabelaBody) tabelaBody.innerHTML = "";
-        inputValorFinal.textContent = `R$ ${valorComDesconto.toFixed(2).replace(".", ",")}`;
-    }
-};
+		        if (tabelaBody) tabelaBody.innerHTML = "";
+		        inputValorFinal.textContent = `R$ ${valorComDesconto.toFixed(2).replace(".", ",")}`;
+		        if (labelParcelamento) labelParcelamento.textContent = tFin("fin_legenda_debito", "Cartão de Débito à Vista");
+		    } else if (formaPagamento === "PIX") {
+		        if (tabelaBody) tabelaBody.innerHTML = "";
+		        inputValorFinal.textContent = `R$ ${valorComDesconto.toFixed(2).replace(".", ",")}`;
+		        if (labelParcelamento) labelParcelamento.textContent = tFin("fin_legenda_pix", "⚡ Transferência PIX à Vista");
+		    } else {
+		        if (tabelaBody) tabelaBody.innerHTML = "";
+		        inputValorFinal.textContent = `R$ ${valorComDesconto.toFixed(2).replace(".", ",")}`;
+		    }
+		};
 
 // 💡 ADICIONAL DE SEGURANÇA: Coloque essa variável no início do seu arquivo se já não estiver lá
 window.descontoManualMesa = 0.00;
 
 // 🧮 FUNÇÃO RELÂMPAGO DE DESCONTO (Chame no clique do visor se desejar)
+// --- NA FUNÇÃO DE DESCONTO RÁPIDO ---
 window.aplicarDescontoRapidoMesa = function() {
-    let valorDesconto = prompt(`Digite o valor do DESCONTO em R$:\n(Preço atual do pedido: R$ ${valorBaseOriginalPedido.toFixed(2).replace(".", ",")})`, "1.79");
+    const msgPrompt = tFin("fin_prompt_desconto", "Digite o valor do DESCONTO em R$:\n(Preço atual do pedido: R$");
+    let valorDesconto = prompt(`${msgPrompt} ${valorBaseOriginalPedido.toFixed(2).replace(".", ",")})`, "1.79");
     if (valorDesconto !== null) {
         window.descontoManualMesa = parseFloat(valorDesconto.replace(",", ".")) || 0.00;
         window.processarFluxoNegociacaoBalcao();
     }
 };
+
+// Auxiliar seguro para buscar tradução dinâmica sem quebrar o fluxo
+function tFin(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+
+    if (typeof DICIONARIO !== "undefined" && DICIONARIO[lang] && DICIONARIO[lang][chave]) {
+        return DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
+
+
+
+
+
 
 
 // ================================================================= -->
@@ -406,12 +439,12 @@ window.executarFaturamentoDefinitivoBalcao = function() {
         body: JSON.stringify(window.dadosNegociacaoAtual)
     })
     .then(response => {
-        if (response.ok) {
-            alert("✅ Faturamento Concluído com Sucesso!\nMesa de negociação salva no Contas a Receber.");
-            location.reload();
-        } else {
-            alert("❌ Erro ao enviar os dados de faturamento para o servidor.");
-        }
+		if (response.ok) {
+		           alert(tFin("fin_alert_sucesso", "✅ Faturamento Concluído com Sucesso!\nMesa de negociação salva no Contas a Receber."));
+		           location.reload();
+		       } else {
+		           alert(tFin("fin_alert_erro", "❌ Erro ao enviar os dados de faturamento para o servidor."));
+		       }
     })
     .catch(error => console.error("Erro na persistência:", error));
 };
@@ -425,6 +458,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const modal = document.getElementById("modalFecharPedido");
     const containerFechamento = document.getElementById("container-fechamento-pedido");
 
+	
+	
+	
+	
+	
     // Vincula o clique do botão físico "CONFIRMAR FATURAMENTO" da barra laranja lateral
     const btnFaturarBalcao = document.getElementById("btnConfirmarFaturamentoBalcao") || document.querySelector("button[onclick*='Confirmar Faturamento']");
     if (btnFaturarBalcao) {
@@ -449,9 +487,20 @@ document.addEventListener("DOMContentLoaded", function () {
     let offsetX = 0;
     let offsetY = 0;
 
-    header.addEventListener("mousedown", function (e) {
-        if (e.target.closest("button")) return;
+	header.addEventListener("mousedown", function (e) {
+	       if (e.target.closest("button")) return;
 
+	       isDragging = true;
+	       modal.style.position = "fixed";
+	       modalDialog.style.margin = "0";
+
+	       const rect = modalDialog.getBoundingClientRect();
+	       offsetX = e.clientX - rect.left;
+	       offsetY = e.clientY - rect.top;
+
+	       document.addEventListener("mousemove", onMouseMove);
+	       document.addEventListener("mouseup", onMouseUp);
+	   });
         isDragging = true;
         modal.style.position = "fixed";
         modalDialog.style.margin = "0";
@@ -462,8 +511,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.addEventListener("mousemove", onMouseMove);
         document.addEventListener("mouseup", onMouseUp);
-    });
-
+    
+		 const alvo = document.getElementById("containerFinanceiro");
+		    if (alvo) {
+		        const obs = new MutationObserver(function () {
+		            if (typeof aplicarIdioma === "function") aplicarIdioma();
+		            else if (typeof mudarIdioma === "function") {
+		                const lang = localStorage.getItem("idiomaSelecionado") || localStorage.getItem("idioma") || "pt";
+		                mudarIdioma(lang);
+		            }
+		        });
+		        obs.observe(alvo, { childList: true });
+		    }
+		});
+		
+		
+		
+		
     function onMouseMove(e) {
         if (!isDragging) return;
 
@@ -476,12 +540,7 @@ document.addEventListener("DOMContentLoaded", function () {
         modalDialog.style.transform = "none";
     }
 
-    function onMouseUp() {
-        isDragging = false;
-        document.removeEventListener("mousemove", onMouseMove);
-        document.removeEventListener("mouseup", onMouseUp);
-    }
-});
+  window.processarFluxoNegociacaoBalcao()
 window.alternarFinanceiro = function() {
     const modal = document.getElementById('modalFecharPedido');
     const btn = document.getElementById('btnMinMaxFinanceiro');
@@ -491,14 +550,14 @@ window.alternarFinanceiro = function() {
 
     const estaMinimizado = corpo.style.display === 'none';
 
-    if (estaMinimizado) {
-        corpo.style.display = 'block';
-        btn.textContent = '➖';
-        btn.title = 'Minimizar';
-    } else {
-        corpo.style.display = 'none';
-        btn.textContent = '➕';
-        btn.title = 'Maximizar';
-    }
+	if (estaMinimizado) {
+	        corpo.style.display = 'block';
+	        btn.textContent = '➖';
+	        btn.title = tFin('fin_title_minimizar', 'Minimizar');
+	    } else {
+	        corpo.style.display = 'none';
+	        btn.textContent = '➕';
+	        btn.title = tFin('fin_title_maximizar', 'Maximizar');
+	    }
 };
 
