@@ -38,12 +38,13 @@ function obterOuCriarPainelArvoreProduto() {
         painel.style.cssText = "display: none; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 3600;";
         const btnStyle = "background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: bold; cursor: pointer; line-height: 1.2;";
         painel.innerHTML = `
-            <button type="button" onclick="acaoArvoreAlterar()" style="${btnStyle}">Alterar</button>
-            <button type="button" onclick="acaoArvoreExcluir()" style="${btnStyle} color: #b91c1c;">Excluir</button>
-            <button type="button" onclick="acaoArvoreFoto()" style="${btnStyle}">Foto</button>
-            <button type="button" onclick="fecharPainelArvoreProduto()" style="${btnStyle} background: #cbd5e1;">Voltar</button>
+            <button type="button" data-i18n="arv_btn_alterar" onclick="acaoArvoreAlterar()" style="${btnStyle}">Alterar</button>
+            <button type="button" data-i18n="arv_btn_excluir" onclick="acaoArvoreExcluir()" style="${btnStyle} color: #b91c1c;">Excluir</button>
+            <button type="button" data-i18n="arv_btn_foto" onclick="acaoArvoreFoto()" style="${btnStyle}">Foto</button>
+            <button type="button" data-i18n="arv_btn_voltar" onclick="fecharPainelArvoreProduto()" style="${btnStyle} background: #cbd5e1;">Voltar</button>
         `;
         document.body.appendChild(painel);
+        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
     }
     return painel;
 }
@@ -82,7 +83,6 @@ function fecharPainelArvoreProduto() {
     }
 }
 
-
 // 🟡 BOTÃO ALTERAR DO MENU FLUTUANTE
 function acionarAlterar() {
     if (!produtoSelecionadoId) {
@@ -103,8 +103,11 @@ function acionarAlterar() {
     }
 
     const titulo = document.getElementById("tituloFormulario");
-    if (titulo) titulo.innerText = "Alterar Produto";
-
+    if (titulo) {
+        titulo.setAttribute("data-i18n", "prod_titulo_cad");
+        titulo.textContent = "Cadastrar Produto";
+        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+    }
     bloquearFormulario(false);
 
     if (blocoValores && selectOrigem && selectOrigem.value === "SEM_NF") {
@@ -113,7 +116,6 @@ function acionarAlterar() {
 
     document.getElementById("nomeProduto").focus();
 }
-
 
 function acaoArvoreAlterar() {
     if (!produtoArvoreSelecionado) return;
@@ -134,7 +136,6 @@ function acaoArvoreExcluir() {
     acionarExcluir();
 }
 
-
 async function acaoArvoreFoto() {
     if (!produtoArvoreSelecionado) return;
 
@@ -154,38 +155,6 @@ async function acaoArvoreFoto() {
         await carregarFotoProduto(produtoArvoreSelecionado.id);
     }
 }
-
-
-function acaoArvoreExcluir() {
-
-    if (!produtoArvoreSelecionado) return;
-
-    carregarProdutoNoFormulario(
-        produtoArvoreSelecionado
-    );
-
-    acionarExcluir();
-
-    fecharPainelArvoreProduto();
-}
-
-
-
-
-function fecharPainelArvoreProduto() {
-
-    const painel =
-        document.getElementById("painelProdutoArvore");
-
-    if (painel) {
-        painel.style.display = "none";
-    }
-}
-
-
-
-
-
 
 if (!token) {
     window.location.href = "/login/login.html";
@@ -210,33 +179,34 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof carregarCategoriasNoSelect === "function") carregarCategoriasNoSelect();
     if (typeof carregarProdutos === "function") carregarProdutos();
 
-	const campoBarras = document.getElementById("codigoBarras");
+    const campoBarras = document.getElementById("codigoBarras");
 
-	    if (campoBarras) {
-	        campoBarras.addEventListener("keydown", (e) => {
+    if (campoBarras) {
+        campoBarras.addEventListener("keydown", (e) => {
 
-	            if (e.key === "Enter") {
-	                e.preventDefault();
-	                buscarPorCodigoBarras(e.target.value);
-	            }
+            if (e.key === "Enter") {
+                e.preventDefault();
+                buscarPorCodigoBarras(e.target.value);
+            }
 
-	        });
-	    }
+        });
+    }
 
-	    const formProduto = document.getElementById("formProduto");
+    const formProduto = document.getElementById("formProduto");
 
-	    if (formProduto) {
-	        formProduto.addEventListener("submit", cadastrarProduto);
-	    }
+    if (formProduto) {
+        formProduto.addEventListener("submit", cadastrarProduto);
+    }
 
-	    bloquearFormulario(true);
+    bloquearFormulario(true);
 
-	});
+});
 
 
-// ======================================================
-// 🛸 MÓDULO EMBUTIDO: GERENCIADOR EXPRESSO DE CATEGORIAS
-// ======================================================
+
+
+
+
 async function carregarCategoriasNoSelect(categoriaIdSelecionada = null) {
     try {
         const resposta = await fetch(`${API_URL}/api/categorias`, {
@@ -249,7 +219,7 @@ async function carregarCategoriasNoSelect(categoriaIdSelecionada = null) {
             const select = document.getElementById("selectCategoria");
             if (!select) return;
 
-            select.innerHTML = '<option value="">Selecione...</option>';
+            select.innerHTML = '<option value="" data-i18n="opt_selecione">Selecione...</option>';
             categorias.forEach(cat => {
                 const opcao = document.createElement("option");
                 opcao.value = cat.id;
@@ -259,6 +229,7 @@ async function carregarCategoriasNoSelect(categoriaIdSelecionada = null) {
                 }
                 select.appendChild(opcao);
             });
+            if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
         }
     } catch (erro) {
         console.error("Erro ao popular select de categorias:", erro);
@@ -280,17 +251,45 @@ window.abrirModalRapidoCategoria = function() {
     if (select && select.value) {
         if (inputId) inputId.value = select.value;
         inputNome.value = select.options[select.selectedIndex].text;
-        if (titulo) titulo.textContent = "::: EDITAR CATEGORIA :::";
+        if (titulo) {
+            titulo.setAttribute("data-i18n", "prod_cat_titulo_edit");
+            titulo.textContent = "::: EDITAR CATEGORIA :::";
+        }
         if (btnExcluir) btnExcluir.style.display = "block";
     } else {
         if (inputId) inputId.value = "";
         inputNome.value = "";
-        if (titulo) titulo.textContent = "::: NOVA CATEGORIA :::";
+        if (titulo) {
+            titulo.setAttribute("data-i18n", "prod_cat_titulo_nova");
+            titulo.textContent = "::: NOVA CATEGORIA :::";
+        }
         if (btnExcluir) btnExcluir.style.display = "none";
     }
 
+    if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
     modal.style.display = "flex";
     inputNome.focus();
+};
+
+
+window.prepararNovaCategoria = function() {
+    const inputId = document.getElementById("categoriaEdicaoId");
+    const inputNome = document.getElementById("inputNovaCategoriaNome");
+    const btnExcluir = document.getElementById("btnExcluirCategoria");
+    const titulo = document.getElementById("tituloModalCategoria");
+
+    if (inputId) inputId.value = "";
+    if (inputNome) {
+        inputNome.value = "";
+        inputNome.disabled = false;
+        inputNome.focus();
+    }
+    if (btnExcluir) btnExcluir.style.display = "none";
+    if (titulo) {
+        titulo.setAttribute("data-i18n", "prod_cat_titulo_nova");
+        titulo.textContent = "::: NOVA CATEGORIA :::";
+        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+    }
 };
 
 window.fecharModalRapidoCategoria = function() {
@@ -298,7 +297,8 @@ window.fecharModalRapidoCategoria = function() {
     document.getElementById("inputNovaCategoriaNome").value = "";
     document.getElementById("categoriaEdicaoId").value = "";
 };
-window.salvarCategoriaInstantanea = function () {
+
+window.salvarCategoriaInstantanea = function() {
     const inputNome = document.getElementById("inputNovaCategoriaNome");
     const inputId = document.getElementById("categoriaEdicaoId");
     const nomeTexto = inputNome.value.trim().toUpperCase();
@@ -317,7 +317,6 @@ window.salvarCategoriaInstantanea = function () {
         window.contadorIdTemp = -1;
     }
 
-    // 🔒 TRAVA 1: Se estiver tentando editar uma categoria que já é fixa na memória, bloqueia
     if (idEdicao) {
         const itemOriginal = window.categoriasMemoria.find(c => Number(c.id) === idEdicao);
         if (itemOriginal && window.ehCategoriaFixa && window.ehCategoriaFixa(itemOriginal.nome)) {
@@ -326,14 +325,12 @@ window.salvarCategoriaInstantanea = function () {
         }
     }
 
-    // 🔒 TRAVA 2: Impede cadastrar manualmente uma nova categoria com nome reservado do sistema
     if (window.ehCategoriaFixa && window.ehCategoriaFixa(nomeTexto)) {
         alert(`🔒 "${nomeTexto}" é uma categoria fixa reservada do sistema e não pode ser criada ou alterada.`);
         inputNome.focus();
         return;
     }
 
-    // Procura se já existe na memória (seja ORIGINAL do banco ou NOVA criada agora)
     const existente = window.categoriasMemoria.find(c =>
         c.status !== "EXCLUIDA" &&
         c.nome.trim().toUpperCase() === nomeTexto &&
@@ -341,7 +338,6 @@ window.salvarCategoriaInstantanea = function () {
     );
 
     if (existente) {
-        // Em vez de duplicar, apenas seleciona a que já está na memória e fecha
         renderizarSelectCategorias(existente.id);
         if (typeof verificarPainelFarmacia === "function") verificarPainelFarmacia();
         fecharModalRapidoCategoria();
@@ -371,11 +367,7 @@ window.salvarCategoriaInstantanea = function () {
     fecharModalRapidoCategoria();
 };
 
-
-
-
-
-window.excluirCategoriaSelecionada = async function () {
+window.excluirCategoriaSelecionada = async function() {
     const idEdicao = document.getElementById("categoriaEdicaoId")?.value;
     if (!idEdicao) return;
 
@@ -414,6 +406,10 @@ window.excluirCategoriaSelecionada = async function () {
 
 
 
+
+
+
+
 // ======================================================
 // 🎨 RENDERIZADOR DO SELECT DE CATEGORIAS (MEMÓRIA -> TELA)
 // ======================================================
@@ -424,7 +420,7 @@ window.renderizarSelectCategorias = function(idParaSelecionar = null) {
     const listaMem = Array.isArray(window.categoriasMemoria) ? window.categoriasMemoria : [];
     const valorAtual = idParaSelecionar !== null ? idParaSelecionar : select.value;
 
-    select.innerHTML = '<option value="">Selecione...</option>';
+    select.innerHTML = '<option value="" data-i18n="opt_selecione">Selecione...</option>';
 
     listaMem
         .filter(cat => cat.status !== "EXCLUIDA")
@@ -437,6 +433,8 @@ window.renderizarSelectCategorias = function(idParaSelecionar = null) {
             }
             select.appendChild(opcao);
         });
+
+    if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
 };
 
 // Atualiza a função inicial para abastecer sempre window.categoriasMemoria
@@ -466,13 +464,13 @@ window.carregarCategoriasNoSelect = async function(categoriaIdSelecionada = null
 (function iniciarPinturaCategoriasFixas() {
     const CORES_CATEGORIAS = {
         "AGRICULTURA FAMILIAR": "#4af37a", // Verde
-        "CERÂMICA":             "#ff9800", // Laranja
-        "FARMÁCIA":             "#ff4d4d", // Vermelho
-        "JURÍDICO":             "#facc15", // Dourado
-        "ODONTOLOGIA":          "#38bdf8", // Azul Claro
-        "PERFUME":              "#e879f9", // Magenta
-        "PSICÓLOGO":            "#a78bfa", // Violeta
-        "VETERINÁRIOS":         "#2dd4bf"  // Verde-Água
+        "CERÂMICA": "#ff9800", // Laranja
+        "FARMÁCIA": "#ff4d4d", // Vermelho
+        "JURÍDICO": "#facc15", // Dourado
+        "ODONTOLOGIA": "#38bdf8", // Azul Claro
+        "PERFUME": "#e879f9", // Magenta
+        "PSICÓLOGO": "#a78bfa", // Violeta
+        "VETERINÁRIOS": "#2dd4bf"  // Verde-Água
     };
 
     function aplicarCoresNoSelect() {
@@ -568,6 +566,13 @@ document.getElementById("formProduto")?.addEventListener("submit", function(e) {
 // FILHO = PRODUTO
 // ======================================================
 
+
+
+
+
+
+
+
 async function carregarProdutos() {
 
     try {
@@ -622,7 +627,7 @@ async function carregarProdutos() {
             Object.keys(agrupadoPorFornecedor)
                 .sort((a, b) => a.localeCompare(b, "pt-BR"));
 
-			
+
 
         // ===============================================
         // MONTA A ÁRVORE
@@ -731,13 +736,13 @@ async function carregarProdutos() {
 
                 linhaProduto.style.display = "flex";
                 linhaProduto.style.alignItems = "center";
-				
-				
-					
-					
-					
-				linhaProduto.style.justifyContent = "flex-start";
-				linhaProduto.style.gap = "10px";
+
+
+
+
+
+                linhaProduto.style.justifyContent = "flex-start";
+                linhaProduto.style.gap = "10px";
                 linhaProduto.style.padding = "6px 8px";
                 linhaProduto.style.borderRadius = "5px";
                 linhaProduto.style.cursor = "pointer";
@@ -751,53 +756,56 @@ async function carregarProdutos() {
                 esquerda.style.gap = "7px";
 
 
+
+                const localeAtivo = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+                const langAtiva = localeAtivo.startsWith("es") ? "es"
+                    : localeAtivo.startsWith("en") ? "en"
+                        : localeAtivo.startsWith("it") ? "it" : "pt";
+                const dic = (typeof DICIONARIO !== "undefined" && DICIONARIO[langAtiva]) ? DICIONARIO[langAtiva] : {};
+
                 const codigo =
                     p.codigoBarras
                         ? ` [${p.codigoBarras}]`
-                        : " [Sem Código]";
-
+                        : ` [${dic.arv_sem_codigo || "Sem Código"}]`;
 
                 const alertaVencimento =
                     p.proximoVencimento
                         ? `<span style="
-                            background:#c0392b;
-                            color:white;
-                            font-size:9px;
-                            padding:1px 4px;
-                            border-radius:3px;">
-                            ⚠️
-                           </span>`
+				                           background:#c0392b;
+				                           color:white;
+				                           font-size:9px;
+				                           padding:1px 4px;
+				                           border-radius:3px;">
+				                           ⚠️
+				                          </span>`
                         : "";
 
-
                 esquerda.innerHTML = `
+				                   <span style="
+				                       color:#ff9800;
+				                       font-size:12px;">
+				                       └─
+				                   </span>
 
-                    <span style="
-                        color:#ff9800;
-                        font-size:12px;">
-                        └─
-                    </span>
+				                   <span>
+				                       📦 <strong>${p.nome}</strong>
 
-                    <span>
-                        📦 <strong>${p.nome}</strong>
+				                       <span style="
+				                           color:#9eb3a4;
+				                           font-size:11px;">
+				                           ${codigo}
+				                       </span>
 
-                        <span style="
-                            color:#9eb3a4;
-                            font-size:11px;">
-                            ${codigo}
-                        </span>
+				                       ${alertaVencimento}
 
-                        ${alertaVencimento}
-
-                        <span style="
-                            color:#b7d5bd;
-                            font-size:11px;
-                            margin-left:8px;">
-                            Estoque: ${p.estoqueAtual ?? 0}
-                        </span>
-                    </span>
-                `;
-
+				                       <span style="
+				                           color:#b7d5bd;
+				                           font-size:11px;
+				                           margin-left:8px;">
+				                           ${dic.arv_estoque || "Estoque:"} ${p.estoqueAtual ?? 0}
+				                       </span>
+				                   </span>
+				               `;
 
                 // -------------------------------------------
                 // ENGRENAGEM DO PRODUTO
@@ -816,10 +824,8 @@ async function carregarProdutos() {
                 btnAcoes.style.fontSize = "15px";
                 btnAcoes.style.padding = "2px 6px";
 
-
                 linhaProduto.appendChild(esquerda);
                 linhaProduto.appendChild(btnAcoes);
-
 
                 // -------------------------------------------
                 // DETALHES DO PRODUTO
@@ -841,73 +847,73 @@ async function carregarProdutos() {
                 detalhes.style.borderRadius = "4px";
                 detalhes.style.fontSize = "11px";
 
+                const custoFmt = (typeof formatarMoedaSistema === "function")
+                    ? formatarMoedaSistema(p.precoCusto || 0)
+                    : `R$ ${Number(p.precoCusto || 0).toFixed(2)}`;
 
-                const custo =
-                    Number(p.precoCusto || 0).toFixed(2);
+                const vendaFmt = (typeof formatarMoedaSistema === "function")
+                    ? formatarMoedaSistema(p.precoVenda || 0)
+                    : `R$ ${Number(p.precoVenda || 0).toFixed(2)}`;
 
-                const venda =
-                    Number(p.precoVenda || 0).toFixed(2);
-
-                const margem =
-                    Number(p.margemLucro || 0).toFixed(1);
-
+                const margem = Number(p.margemLucro || 0).toFixed(1);
 
                 detalhes.innerHTML = `
+				                   <div style="
+				                       display:flex;
+				                       gap:18px;
+				                       flex-wrap:wrap;
+				                       color:white;">
 
-                    <div style="
-                        display:flex;
-                        gap:18px;
-                        flex-wrap:wrap;
-                        color:white;">
+				                       <span>
+				                           📌 ID:
+				                           <strong>${p.id}</strong>
+				                       </span>
 
-                        <span>
-                            📌 ID:
-                            <strong>${p.id}</strong>
-                        </span>
+				                       <span>
+				                           📅 ${dic.arv_validade || "Validade:"}
+				                           <strong>
+				                               ${p.dataValidade || (dic.arv_nao_informada || "Não Informada")}
+				                           </strong>
+				                       </span>
 
-                        <span>
-                            📅 Validade:
-                            <strong>
-                                ${p.dataValidade || "Não Informada"}
-                            </strong>
-                        </span>
+				                       <span>
+				                           📥 ${dic.arv_entrada || "Entrada:"}
+				                           <strong>
+				                               ${p.qteEntrada ?? 0}
+				                           </strong>
+				                       </span>
 
-                        <span>
-                            📥 Entrada:
-                            <strong>
-                                ${p.qteEntrada ?? 0}
-                            </strong>
-                        </span>
+				                       <span style="color:#ffaa66;">
+				                           💰 ${dic.arv_custo || "Custo:"}
+				                           ${custoFmt}
+				                       </span>
 
-                        <span style="color:#ffaa66;">
-                            💰 Custo:
-                            R$ ${custo}
-                        </span>
+				                       <span style="color:#5eff5e;">
+				                           🏷️ ${dic.arv_venda || "Venda:"}
+				                           ${vendaFmt}
+				                       </span>
 
-                        <span style="color:#5eff5e;">
-                            🏷️ Venda:
-                            R$ ${venda}
-                        </span>
+				                       <span style="color:#00ffff;">
+				                           📈 ${dic.arv_margem || "Margem:"}
+				                           ${margem}%
+				                       </span>
 
-                        <span style="color:#00ffff;">
-                            📈 Margem:
-                            ${margem}%
-                        </span>
+				                   </div>
+				               `;
 
-                    </div>
-                `;
+
 
 
                 // -------------------------------------------
                 // MENU CONTEXTUAL - ESTILO GENEALOGIA
                 // -------------------------------------------
 
-              
-               
 
-             
 
-             
+
+
+
+
                 // -------------------------------------------
                 // CLIQUE NO PRODUTO
                 // -------------------------------------------
@@ -947,19 +953,19 @@ async function carregarProdutos() {
                 // CLIQUE NA ENGRENAGEM
                 // -------------------------------------------
 
-				btnAcoes.addEventListener("click", e => {
+                btnAcoes.addEventListener("click", e => {
 
-				    abrirPainelArvoreProduto(
-				        p,
-				        btnAcoes,
-				        e
-				    );
+                    abrirPainelArvoreProduto(
+                        p,
+                        btnAcoes,
+                        e
+                    );
 
-				});
+                });
 
 
-				blocoProduto.appendChild(linhaProduto);
-				blocoProduto.appendChild(detalhes);
+                blocoProduto.appendChild(linhaProduto);
+                blocoProduto.appendChild(detalhes);
                 areaProdutos.appendChild(blocoProduto);
             });
 
@@ -980,7 +986,13 @@ async function carregarProdutos() {
     }
 }
 
- 
+
+
+
+
+
+
+
 
 // 🛠️ AUXILIAR DE CONTROLE DOS CAMPOS (Afinado com o Código de Barras e novos estoques)
 function bloquearFormulario(status) {
@@ -1015,52 +1027,31 @@ function calcularMargem() {
 }
 
 // 🟢 BOTÃO INCLUIR DO MENU (Afinado para limpar o formulário completo)
+
+// 🟢 BOTÃO INCLUIR DO MENU (Afinado para limpar o formulário completo)
 function acionarIncluir() {
-
     produtoSelecionadoId = null;
-
     document.getElementById("formProduto").reset();
 
-    document.getElementById("tituloFormulario").innerText = "Cadastrar Produto";
+    const titulo = document.getElementById("tituloFormulario");
+    if (titulo) {
+        titulo.setAttribute("data-i18n", "prod_titulo_cad");
+        titulo.innerText = "Cadastrar Produto";
+        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+    }
 
     document.getElementById("valorMargem").textContent = "0.00";
-
-    document.querySelectorAll(".produto-item")
-        .forEach(r => r.classList.remove("selecionado"));
+    document.querySelectorAll(".produto-item").forEach(r => r.classList.remove("selecionado"));
 
     bloquearFormulario(false);
-
-    // Reaplica a regra COM_NF / SEM_NF
     alternarBloqueioCampos();
 
     document.getElementById("codigoBarras").focus();
 }
 
-// 🟡 BOTÃO ALTERAR DO MENU FLUTUANTE
-function acionarAlterar() {
-    if (!produtoSelecionadoId) {
-        alert("Selecione um produto na lista antes de alterar!");
-        return;
-    }
 
-    const produtoAtual = listaProdutosGeral.find(p => Number(p.id) === Number(produtoSelecionadoId));
-    const selectOrigem = document.getElementById("origemCadastro");
-    const blocoValores = document.getElementById("blocoValoresArtesanal");
 
-    // Se o produto já tem preço de custo/venda cadastrado (sem NF), abre o painel financeiro automaticamente
-    const temPrecoCadastrado = produtoAtual && (Number(produtoAtual.precoCusto) > 0 || Number(produtoAtual.precoVenda) > 0);
-    if (selectOrigem && temPrecoCadastrado) {
-        selectOrigem.value = "SEM_NF";
-    }
 
-    bloquearFormulario(false);
-
-    if (blocoValores && selectOrigem && selectOrigem.value === "SEM_NF") {
-        blocoValores.style.display = "block";
-    }
-
-    document.getElementById("nomeProduto").focus();
-}
 // 🔴 BOTÃO EXCLUIR DO MENU FLUTUANTE
 async function acionarExcluir() {
     if (!produtoSelecionadoId) {
@@ -1211,10 +1202,10 @@ async function carregarFornecedores() {
             || document.getElementById("selectFornecedor")
             || document.getElementById("fornecedor")
             || document.getElementById("fornecedorId");
-        
+
         if (!selectFornecedor) return;
 
-        selectFornecedor.innerHTML = `<option value="">Selecione...</option>`;
+        selectFornecedor.innerHTML = `<option value="" data-i18n="opt_selecione">Selecione...</option>`;
         fornecedores.forEach(f => {
             const nomeForn = (f.cadastroBase && f.cadastroBase.nome) ? f.cadastroBase.nome : "Sem Nome";
             const option = document.createElement("option");
@@ -1222,6 +1213,7 @@ async function carregarFornecedores() {
             option.textContent = nomeForn;
             selectFornecedor.appendChild(option);
         });
+        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
     } catch (erro) {
         console.error("Erro ao carregar fornecedores no select:", erro);
     }
@@ -1283,10 +1275,20 @@ function carregarProdutoNoFormulario(p) {
         blocoValores.style.display = temPreco ? "block" : "none";
     }
 
-    document.getElementById("tituloFormulario").innerText = "Visualizando Produto";
+    const titulo = document.getElementById("tituloFormulario");
+    if (titulo) {
+        titulo.setAttribute("data-i18n", "prod_titulo_vis");
+        titulo.innerText = "Visualizando Produto";
+        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+    }
     calcularMargem();
     bloquearFormulario(true);
 }
+
+
+
+
+
 
 // 🔍 LOCALIZA O PRODUTO VIA CÓDIGO DE BARRAS DO LEITOR USB (MAGIA DO HARDWARE)
 function buscarPorCodigoBarras(codigo) {
@@ -1507,7 +1509,7 @@ async function carregarFotoProduto(produtoId) {
     }
 }
 
-window.preVisualizarEEnviarFoto = async function () {
+window.preVisualizarEEnviarFoto = async function() {
     const input = document.getElementById("inputFotoProduto");
     const img = document.getElementById("imgPreviewProduto");
     const textoSemFoto = document.getElementById("textoSemFoto");
@@ -1515,9 +1517,9 @@ window.preVisualizarEEnviarFoto = async function () {
 
     if (!input || !input.files || input.files.length === 0) return;
 
-	const arquivo = input.files.item(0);
-	   if (!arquivo) return;
-  
+    const arquivo = input.files.item(0);
+    if (!arquivo) return;
+
     const leitor = new FileReader();
     leitor.onload = (e) => {
         img.src = e.target.result;
@@ -1568,9 +1570,7 @@ async function enviarArquivoFotoParaServidor(produtoId, arquivo) {
 
 
 
-
-
-function limparVitrineFoto(mensagem = "Selecione um produto no catálogo abaixo ou anexe uma foto") {
+function limparVitrineFoto(mensagem = null) {
     arquivoFotoPendente = null;
     const img = document.getElementById("imgPreviewProduto");
     const textoSemFoto = document.getElementById("textoSemFoto");
@@ -1581,16 +1581,25 @@ function limparVitrineFoto(mensagem = "Selecione um produto no catálogo abaixo 
         img.style.display = "none";
     }
     if (textoSemFoto) {
-        textoSemFoto.textContent = mensagem;
+        if (mensagem) {
+            textoSemFoto.removeAttribute("data-i18n");
+            textoSemFoto.textContent = mensagem;
+        } else {
+            textoSemFoto.setAttribute("data-i18n", "prod_txt_sem_foto");
+            textoSemFoto.textContent = "Selecione um produto no catálogo abaixo ou anexe uma foto";
+            if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+        }
         textoSemFoto.style.display = "block";
     }
     if (status) status.textContent = "";
 }
 
+
+
 // ======================================================
 // 🔍 CONSULTA RÁPIDA EM ÁRVORE POR CATEGORIA + FOTOS
 // ======================================================
-window.abrirConsultaVitrine = function () {
+window.abrirConsultaVitrine = function() {
     const modal = document.getElementById("modalConsultaVitrine");
     const input = document.getElementById("inputFiltroVitrine");
     if (!modal) return;
@@ -1601,12 +1610,12 @@ window.abrirConsultaVitrine = function () {
     if (input) input.focus();
 };
 
-window.fecharConsultaVitrine = function () {
+window.fecharConsultaVitrine = function() {
     const modal = document.getElementById("modalConsultaVitrine");
     if (modal) modal.style.display = "none";
 };
 
-window.filtrarArvoreVitrine = function () {
+window.filtrarArvoreVitrine = function() {
     const termo = document.getElementById("inputFiltroVitrine")?.value || "";
     renderizarArvoreVitrine(termo);
 };
@@ -1663,16 +1672,21 @@ function renderizarArvoreVitrine(filtroTexto) {
 
 
     if (filtrados.length === 0) {
+        const localeAtivo = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+        const langAtiva = localeAtivo.startsWith("es") ? "es"
+            : localeAtivo.startsWith("en") ? "en"
+                : localeAtivo.startsWith("it") ? "it" : "pt";
+        const dic = (typeof DICIONARIO !== "undefined" && DICIONARIO[langAtiva]) ? DICIONARIO[langAtiva] : {};
 
         corpo.innerHTML = `
-            <p style="
-                color:#9eb3a4;
-                text-align:center;
-                padding:30px;">
-                Nenhum produto encontrado para
-                "${filtroTexto}".
-            </p>
-        `;
+	          <p style="
+	              color:#9eb3a4;
+	              text-align:center;
+	              padding:30px;">
+	              ${dic.prod_vit_vazio || "Nenhum produto encontrado para"}
+	              "${filtroTexto}".
+	          </p>
+	      `;
 
         return;
     }
@@ -1714,6 +1728,8 @@ function renderizarArvoreVitrine(filtroTexto) {
 
 
     corpo.innerHTML = "";
+
+  
 
 
     // ======================================================
@@ -1863,76 +1879,82 @@ function renderizarArvoreVitrine(filtroTexto) {
             `;
 
 
+            const localeAtivo = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+            const langAtiva = localeAtivo.startsWith("es") ? "es"
+                : localeAtivo.startsWith("en") ? "en"
+                    : localeAtivo.startsWith("it") ? "it" : "pt";
+            const dic = (typeof DICIONARIO !== "undefined" && DICIONARIO[langAtiva]) ? DICIONARIO[langAtiva] : {};
+
             const textoProduto =
                 document.createElement("span");
 
             textoProduto.innerHTML = `
-                <span style="color:#ff9800;">└─</span>
+			                <span style="color:#ff9800;">└─</span>
 
-                <strong>${prod.nome}</strong>
+			                <strong>${prod.nome}</strong>
 
-                <span style="
-                    color:#9eb3a4;
-                    font-size:11px;">
-                    ${prod.codigoBarras
-                        ? `[${prod.codigoBarras}]`
-                        : "[Sem Código]"}
-                </span>
+			                <span style="
+			                    color:#9eb3a4;
+			                    font-size:11px;">
+			                    ${prod.codigoBarras
+                    ? `[${prod.codigoBarras}]`
+                    : `[${dic.arv_sem_codigo || "Sem Código"}]`}
+			                </span>
 
-                <span style="
-                    color:#4af37a;
-                    font-size:11px;
-                    margin-left:8px;">
-                    Estoque:
-                    ${prod.estoqueAtual ?? 0}
-                </span>
-            `;
+			                <span style="
+			                    color:#4af37a;
+			                    font-size:11px;
+			                    margin-left:8px;">
+			                    ${dic.arv_estoque || "Estoque:"}
+			                    ${prod.estoqueAtual ?? 0}
+			                </span>
+			            `;
 
-		
+
             // ------------------------------------------------
             // ⚙ ENGRENAGEM
             // ------------------------------------------------
 
-			areaNome.appendChild(miniatura);
+            areaNome.appendChild(miniatura);
 
-			areaNome.appendChild(textoProduto);
+            areaNome.appendChild(textoProduto);
 
-			// ------------------------------------------------
-			// ⚙ ENGRENAGEM
-			// ------------------------------------------------
-			const btnAcoes = document.createElement("button");
+            // ------------------------------------------------
+            // ⚙ ENGRENAGEM
+            // ------------------------------------------------
+            const btnAcoes = document.createElement("button");
 
-			btnAcoes.type = "button";
-			btnAcoes.textContent = "⚙";
+            btnAcoes.type = "button";
+            btnAcoes.textContent = "⚙";
 
-			btnAcoes.style.background = "transparent";
-			btnAcoes.style.border = "none";
-			btnAcoes.style.color = "#ffffff";
-			btnAcoes.style.cursor = "pointer";
-			btnAcoes.style.fontSize = "15px";
-			btnAcoes.style.padding = "2px 6px";
-			btnAcoes.style.marginLeft = "4px";
-			btnAcoes.style.transform = "translateY(2px)";
+            btnAcoes.style.background = "transparent";
+            btnAcoes.style.border = "none";
+            btnAcoes.style.color = "#ffffff";
+            btnAcoes.style.cursor = "pointer";
+            btnAcoes.style.fontSize = "15px";
+            btnAcoes.style.padding = "2px 6px";
+            btnAcoes.style.marginLeft = "4px";
+            btnAcoes.style.transform = "translateY(2px)";
 
-			areaNome.appendChild(btnAcoes);
-			linhaProduto.appendChild(areaNome);
+            areaNome.appendChild(btnAcoes);
+            linhaProduto.appendChild(areaNome);
 
-			btnAcoes.addEventListener("click", e => {
+            btnAcoes.addEventListener("click", e => {
 
-			    e.stopPropagation();
+                e.stopPropagation();
 
-			    if (typeof abrirPainelArvoreProduto === "function") {
-			        abrirPainelArvoreProduto(
-			            prod,
-			            btnAcoes,
-			            e
-			        );
-			    }
+                if (typeof abrirPainelArvoreProduto === "function") {
+                    abrirPainelArvoreProduto(
+                        prod,
+                        btnAcoes,
+                        e
+                    );
+                }
 
-			});
+            });
 
-			areaProdutos.appendChild(linhaProduto);
-	
+            areaProdutos.appendChild(linhaProduto);
+
             // ==================================================
             // 📷 FOTO DO PRODUTO
             // Mantém exatamente a API já existente
@@ -1947,30 +1969,30 @@ function renderizarArvoreVitrine(filtroTexto) {
                     }
                 }
             )
-            .then(r =>
-                r.ok ? r.json() : null
-            )
-            .then(dados => {
+                .then(r =>
+                    r.ok ? r.json() : null
+                )
+                .then(dados => {
 
-                if (!dados || !dados.url) return;
+                    if (!dados || !dados.url) return;
 
-                miniatura.innerHTML = "";
+                    miniatura.innerHTML = "";
 
-                const img =
-                    document.createElement("img");
+                    const img =
+                        document.createElement("img");
 
-                img.src =
-                    `${API_URL}${dados.url}`;
+                    img.src =
+                        `${API_URL}${dados.url}`;
 
-                img.alt = prod.nome;
+                    img.alt = prod.nome;
 
-                img.style.width = "100%";
-                img.style.height = "100%";
-                img.style.objectFit = "cover";
+                    img.style.width = "100%";
+                    img.style.height = "100%";
+                    img.style.objectFit = "cover";
 
-                miniatura.appendChild(img);
-            })
-            .catch(() => {});
+                    miniatura.appendChild(img);
+                })
+                .catch(() => {});
         });
 
 
@@ -1995,7 +2017,7 @@ function renderizarArvoreVitrine(filtroTexto) {
 // ======================================================
 let novosPrecosApv = {};
 
-window.abrirModalApv = function () {
+window.abrirModalApv = function() {
     const modal = document.getElementById("modalApvPreco");
     if (!modal) return;
 
@@ -2019,12 +2041,12 @@ window.abrirModalApv = function () {
     if (inputDoc) inputDoc.focus();
 };
 
-window.fecharModalApv = function () {
+window.fecharModalApv = function() {
     const modal = document.getElementById("modalApvPreco");
     if (modal) modal.style.display = "none";
 };
 
-window.registrarDigitacaoApv = function (produtoId, valorStr) {
+window.registrarDigitacaoApv = function(produtoId, valorStr) {
     const val = parseFloat(valorStr);
     if (!isNaN(val) && val > 0) {
         novosPrecosApv[produtoId] = val;
@@ -2033,7 +2055,7 @@ window.registrarDigitacaoApv = function (produtoId, valorStr) {
     }
 };
 
-window.renderizarListaApv = function () {
+window.renderizarListaApv = function() {
     const tbody = document.getElementById("tbodyApvProdutos");
     if (!tbody) return;
 
@@ -2048,166 +2070,177 @@ window.renderizarListaApv = function () {
 
     tbody.innerHTML = "";
 
+    const localeAtivo = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    const langAtiva = localeAtivo.startsWith("es") ? "es"
+        : localeAtivo.startsWith("en") ? "en"
+            : localeAtivo.startsWith("it") ? "it" : "pt";
+    const dic = (typeof DICIONARIO !== "undefined" && DICIONARIO[langAtiva]) ? DICIONARIO[langAtiva] : {};
+
     if (filtrados.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:#9eb3a4;">Nenhum produto encontrado.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:#9eb3a4;">${dic.apv_vazio || "Nenhum produto encontrado."}</td></tr>`;
         return;
     }
 
     filtrados.forEach(p => {
         const custo = Number(p.precoCusto || 0);
         const vendaAtual = Number(p.precoVenda || 0);
+        const custoFmt = (typeof formatarMoedaSistema === "function") ? formatarMoedaSistema(custo) : `R$ ${custo.toFixed(2)}`;
+        const vendaFmt = (typeof formatarMoedaSistema === "function") ? formatarMoedaSistema(vendaAtual) : `R$ ${vendaAtual.toFixed(2)}`;
         const valorDigitado = novosPrecosApv[p.id] !== undefined ? novosPrecosApv[p.id] : "";
 
         const tr = document.createElement("tr");
         tr.style.borderBottom = "1px solid #22382a";
         tr.innerHTML = `
-            <td style="padding: 10px 8px;">
-                <strong>${p.nome}</strong>
-                <div style="font-size: 11px; color: #9eb3a4;">Cód: ${p.codigoBarras || "S/N"} | Estoque: ${p.estoqueAtual} Un.</div>
-            </td>
-            <td style="padding: 10px 8px; text-align: center; color: #ffaa66;">R$ ${custo.toFixed(2)}</td>
-            <td style="padding: 10px 8px; text-align: center; color: #4af37a; font-weight: bold;">R$ ${vendaAtual.toFixed(2)}</td>
-            <td style="padding: 10px 8px; text-align: center;">
-                <input type="number" step="0.01" min="0.01"
-                    value="${valorDigitado}"
-                    placeholder="0,00"
-                    oninput="registrarDigitacaoApv(${p.id}, this.value)"
-                    style="width: 120px; padding: 6px 8px; border-radius: 5px; border: 1px solid #f59e0b; background: #0c140f; color: #facc15; font-weight: bold; text-align: right;">
-            </td>
-        `;
+	            <td style="padding: 10px 8px;">
+	                <strong>${p.nome}</strong>
+	                <div style="font-size: 11px; color: #9eb3a4;">${dic.apv_cod || "Cód:"} ${p.codigoBarras || "S/N"} | ${dic.arv_estoque || "Estoque:"} ${p.estoqueAtual} Un.</div>
+	            </td>
+	            <td style="padding: 10px 8px; text-align: center; color: #ffaa66;">${custoFmt}</td>
+	            <td style="padding: 10px 8px; text-align: center; color: #4af37a; font-weight: bold;">${vendaFmt}</td>
+	            <td style="padding: 10px 8px; text-align: center;">
+	                <input type="number" step="0.01" min="0.01"
+	                    value="${valorDigitado}"
+	                    placeholder="0,00"
+	                    oninput="registrarDigitacaoApv(${p.id}, this.value)"
+	                    style="width: 120px; padding: 6px 8px; border-radius: 5px; border: 1px solid #f59e0b; background: #0c140f; color: #facc15; font-weight: bold; text-align: right;">
+	            </td>
+	        `;
         tbody.appendChild(tr);
     });
-};
 
-window.processarApvPrecos = async function () {
-    const inputDoc = document.getElementById("inputDocApv");
-    const docDiretoria = (inputDoc?.value || "").trim().toUpperCase();
+    window.processarApvPrecos = async function() {
+        const inputDoc = document.getElementById("inputDocApv");
+        const docDiretoria = (inputDoc?.value || "").trim().toUpperCase();
 
-    // 1. Validação obrigatória do número da APV
-    if (!docDiretoria) {
-        alert("⚠️ Atenção: Informe o Número da APV / Autorização antes de processar.");
-        if (inputDoc) inputDoc.focus();
-        return;
-    }
-
-    // 2. Verifica se algum preço foi digitado
-    const idsAlterados = Object.keys(novosPrecosApv).map(Number);
-    if (idsAlterados.length === 0) {
-        alert("Informe pelo menos um Novo Preço de Venda antes de processar o APV.");
-        return;
-    }
-
-    // 3. Trava de segurança: Novo preço não pode ser menor que o custo
-    for (const id of idsAlterados) {
-        const prod = listaProdutosGeral.find(p => Number(p.id) === id);
-        if (prod && novosPrecosApv[id] < Number(prod.precoCusto || 0)) {
-            alert(`❌ Bloqueado: O novo preço de "${prod.nome}" (R$ ${novosPrecosApv[id].toFixed(2)}) não pode ser menor que o Custo (R$ ${Number(prod.precoCusto).toFixed(2)}).`);
+        // 1. Validação obrigatória do número da APV
+        if (!docDiretoria) {
+            alert("⚠️ Atenção: Informe o Número da APV / Autorização antes de processar.");
+            if (inputDoc) inputDoc.focus();
             return;
         }
-    }
 
-    if (!confirm(`Confirma o processamento da APV [ ${docDiretoria} ] para ${idsAlterados.length} produto(s)?`)) {
-        return;
-    }
+        // 2. Verifica se algum preço foi digitado
+        const idsAlterados = Object.keys(novosPrecosApv).map(Number);
+        if (idsAlterados.length === 0) {
+            alert("Informe pelo menos um Novo Preço de Venda antes de processar o APV.");
+            return;
+        }
 
-    const btn = document.getElementById("btnProcessarApv");
-    if (btn) {
-        btn.disabled = true;
-        btn.textContent = "⏳ Processando APV...";
-    }
-
-    let sucessos = 0;
-
-    try {
+        // 3. Trava de segurança: Novo preço não pode ser menor que o custo
         for (const id of idsAlterados) {
             const prod = listaProdutosGeral.find(p => Number(p.id) === id);
-            if (!prod) continue;
-
-            const dtoAtualizado = {
-                nome: prod.nome,
-                codigoBarras: prod.codigoBarras || null,
-                aGranel: Boolean(prod.aGranel),
-                precoCusto: prod.precoCusto,
-                precoVenda: novosPrecosApv[id],
-                documentoApv: docDiretoria,
-                dataValidade: prod.dataValidade || null,
-                qteEntrada: prod.qteEntrada,
-                estoqueAtual: prod.estoqueAtual,
-                fornecedor: prod.fornecedor ? { id: prod.fornecedor.id } : null,
-                categoria: prod.categoria ? { id: prod.categoria.id } : null,
-                ...(prod.dadosFarmacia || {})
-            };
-
-            const resp = await fetch(`${API_URL}/produtos/${id}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                },
-                body: JSON.stringify(dtoAtualizado)
-            });
-
-            if (resp.ok) {
-                sucessos++;
+            if (prod && novosPrecosApv[id] < Number(prod.precoCusto || 0)) {
+                alert(`❌ Bloqueado: O novo preço de "${prod.nome}" (R$ ${novosPrecosApv[id].toFixed(2)}) não pode ser menor que o Custo (R$ ${Number(prod.precoCusto).toFixed(2)}).`);
+                return;
             }
         }
 
-        alert(`✅ APV [ ${docDiretoria} ] processada com sucesso!\n${sucessos} produto(s) tiveram o Preço de Venda atualizado.`);
-        fecharModalApv();
-        await carregarProdutos();
-    } catch (e) {
-        console.error("Erro ao processar APV:", e);
-        alert("Erro de comunicação ao processar o APV.");
-    } finally {
+        if (!confirm(`Confirma o processamento da APV [ ${docDiretoria} ] para ${idsAlterados.length} produto(s)?`)) {
+            return;
+        }
+
+        const btn = document.getElementById("btnProcessarApv");
         if (btn) {
-            btn.disabled = false;
-            btn.textContent = "✅ Processar APV";
+            btn.disabled = true;
+            btn.textContent = "⏳ Processando APV...";
+        }
+
+        let sucessos = 0;
+
+        try {
+            for (const id of idsAlterados) {
+                const prod = listaProdutosGeral.find(p => Number(p.id) === id);
+                if (!prod) continue;
+
+                const dtoAtualizado = {
+                    nome: prod.nome,
+                    codigoBarras: prod.codigoBarras || null,
+                    aGranel: Boolean(prod.aGranel),
+                    precoCusto: prod.precoCusto,
+                    precoVenda: novosPrecosApv[id],
+                    documentoApv: docDiretoria,
+                    dataValidade: prod.dataValidade || null,
+                    qteEntrada: prod.qteEntrada,
+                    estoqueAtual: prod.estoqueAtual,
+                    fornecedor: prod.fornecedor ? { id: prod.fornecedor.id } : null,
+                    categoria: prod.categoria ? { id: prod.categoria.id } : null,
+                    ...(prod.dadosFarmacia || {})
+                };
+
+                const resp = await fetch(`${API_URL}/produtos/${id}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(dtoAtualizado)
+                });
+
+                if (resp.ok) {
+                    sucessos++;
+                }
+            }
+
+            alert(`✅ APV [ ${docDiretoria} ] processada com sucesso!\n${sucessos} produto(s) tiveram o Preço de Venda atualizado.`);
+            fecharModalApv();
+            await carregarProdutos();
+        } catch (e) {
+            console.error("Erro ao processar APV:", e);
+            alert("Erro de comunicação ao processar o APV.");
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = "✅ Processar APV";
+            }
+        }
+    };
+
+
+    function posicionarVitrinePorOrigem() {
+
+        const origem = document.getElementById("origemCadastro").value;
+        const vitrine = document.getElementById("vitrineProduto");
+
+        const areaNormal = document.getElementById("areaVitrineNormal");
+        const areaArtesanal = document.getElementById("areaVitrineArtesanal");
+
+        if (origem === "ARTESANAL") {
+            areaArtesanal.appendChild(vitrine);
+        } else {
+            areaNormal.appendChild(vitrine);
         }
     }
-};
-
-
-function posicionarVitrinePorOrigem() {
-
-    const origem = document.getElementById("origemCadastro").value;
-    const vitrine = document.getElementById("vitrineProduto");
-
-    const areaNormal = document.getElementById("areaVitrineNormal");
-    const areaArtesanal = document.getElementById("areaVitrineArtesanal");
-
-    if (origem === "ARTESANAL") {
-        areaArtesanal.appendChild(vitrine);
-    } else {
-        areaNormal.appendChild(vitrine);
-    }
-}
-function fecharVitrineProduto() {
-    document.getElementById("vitrineProduto").style.display = "none";
-}
-
-function limparFotoVitrine() {
-    arquivoFotoPendente = null;
-    const img = document.getElementById("imgPreviewProduto");
-    const textoSemFoto = document.getElementById("textoSemFoto");
-    const status = document.getElementById("statusFotoProduto");
-
-    if (img) {
-        img.src = "";
-        img.style.display = "none";
-    }
-    if (textoSemFoto) {
-        textoSemFoto.textContent = "Selecione um produto ou anexe uma foto";
-        textoSemFoto.style.display = "block";
-    }
-    if (status) {
-        status.textContent = "";
+    function fecharVitrineProduto() {
+        document.getElementById("vitrineProduto").style.display = "none";
     }
 
-    const painelVitrine = document.getElementById("painelVitrineProduto");
-    if (painelVitrine) {
-        painelVitrine.style.display = "none";
+    function limparFotoVitrine() {
+        arquivoFotoPendente = null;
+        const img = document.getElementById("imgPreviewProduto");
+        const textoSemFoto = document.getElementById("textoSemFoto");
+        const status = document.getElementById("statusFotoProduto");
+
+        if (img) {
+            img.src = "";
+            img.style.display = "none";
+        }
+        if (textoSemFoto) {
+            textoSemFoto.setAttribute("data-i18n", "prod_txt_sem_foto");
+            textoSemFoto.textContent = "Selecione um produto no catálogo abaixo ou anexe uma foto";
+            if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+            textoSemFoto.style.display = "block";
+        }
+
+
+        if (status) {
+            status.textContent = "";
+        }
+
+        const painelVitrine = document.getElementById("painelVitrineProduto");
+        if (painelVitrine) {
+            painelVitrine.style.display = "none";
+        }
     }
-}
 
-
+    }
 

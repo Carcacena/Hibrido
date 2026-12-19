@@ -323,10 +323,6 @@ async function cadastrarFornecedor(event) {
 }
 
 
-parte - 1
-
-
-
 function acionarAlterar() {
     if (!fornecedorSelecionadoId) {
         alert("⚠️ Selecione um fornecedor na tabela primeiro!");
@@ -579,6 +575,6 @@ function validarDocumentoFornecedor(valorDocumento) {
 }
 
 
-final
+
 
 
