@@ -6,15 +6,27 @@ if (typeof window.urlServidor === 'undefined') {
         ? "http://localhost:8080"
         : window.location.origin;
 }
+function tCar(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
 
-// Vincula a função de confirmação ao escopo global de forma segura 
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
 window.confirmarExclusao = function(numeroPedido) {
-    const mensagem = `Atenção, piá!\n\nConfirma a exclusão COMPLETA do lote ${numeroPedido}?\nESTA OPÇÃO É IRREVERSÍVEL.`;
+    const mensagem = `${tCar("car_confirma_exc_1", "Confirma a exclusão COMPLETA do lote")} ${numeroPedido}?\n${tCar("car_confirma_exc_2", "ESTA OPÇÃO É IRREVERSÍVEL.")}`;
     if (confirm(mensagem)) {
-        // Dispara a sua função existente passando o número do lote 
         excluirPedidoPendente(numeroPedido);
     }
 };
+
+
 
 async function pesquisaCarrinho() {
     console.log("🔍 [Filtro Avançado] Abrindo painel de tráfego por período...");
@@ -27,61 +39,54 @@ async function pesquisaCarrinho() {
         document.body.appendChild(painelConsulta);
     }
 
-    painelConsulta.innerHTML = ` 
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2c3e50; padding-bottom: 8px; margin-bottom: 15px;"> 
-            <h3 style="margin: 0; color: #2c3e50; display: flex; align-items: center; gap: 8px;"> <span>🛒</span> Painel Gerencial de Pedidos </h3> 
-            <button onclick="document.getElementById('painelConsultaCarrinho').style.display='none'" style="background: #c0392b; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">X</button> 
-        </div> 
-        <!-- 🔥 ESTRUTURA BLINDADA COM ALINHAMENTO LADO A LADO --> 
-        <div style="display: flex; gap: 10px; align-items: flex-end; background: #f8f9fa; padding: 12px; border-radius: 4px; margin-bottom: 15px; border: 1px solid #ddd; flex-wrap: nowrap;"> 
-            <div style="width: 28%;"> 
-                <label style="display: block; font-size: 11px; font-weight: bold; color: #555; margin-bottom: 4px;">Data Início:</label> 
-                <input type="date" id="filtroDataInicio" style="width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; height: 32px; box-sizing: border-box;"> 
-            </div> 
-            <div style="width: 28%;"> 
-                <label style="display: block; font-size: 11px; font-weight: bold; color: #555; margin-bottom: 4px;">Data Fim:</label> 
-                <input type="date" id="filtroDataFim" style="width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; height: 32px; box-sizing: border-box;"> 
-            </div> 
-            <!-- BOTÃO FILTRAR --> 
-            <button onclick="buscarPedidosPorPeriodo()" style="width: 22%; background: #2980b9; color: white; border: none; padding: 0 10px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; height: 32px; box-sizing: border-box;"> 🔍 Filtrar </button> 
-            <!-- BOTÃO IMPRIMIR PDF --> 
-            <button id="btnImprimirRelatorioPdf" onclick="imprimirPedidoPdfAtual()" disabled style="width: 22%; background: #27ae60; color: white; border: none; padding: 0 10px; border-radius: 4px; font-weight: bold; cursor: not-allowed; opacity: 0.5; font-size: 11px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 3px;"> <span>🖨️</span> Imprimir PDF </button> 
-        </div> 
-        <!-- SEÇÃO DROPDOWN SELECTIVE --> 
-        <div id="secaoDropdownPedidos" style="display: none; background: #eef2f5; padding: 12px; border-radius: 4px; margin-bottom: 15px; border-left: 4px solid #2980b9;"> 
-            <label style="display: block; font-size: 12px; font-weight: bold; color: #2c3e50; margin-bottom: 6px;">Selecione o Pedido Cadastrado no Período:</label> 
-            <select id="dropdownPedidosLocalizados" onchange="carregarDetalhesDoPedidoSelecionado()" style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: white; font-weight: bold; color: #2c3e50;"> 
-                <option value="">Aguardando selection...</option> 
-            </select> 
-        </div> 
-        <!-- TABELA DE EXIBIÇÃO DOS PRODUTOS --> 
-        <div id="areaGridProdutosPesquisa" style="display: none;"> 
-            <div style="margin-bottom: 10px; font-size: 12px; color: #333;" id="infoClientePedidoSelecionado"></div> 
-            <div style="max-height: 180px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px;"> 
-                <table style="width: 100%; border-collapse: collapse; font-size: 12px;"> 
-                    <thead> 
-                        <tr style="background: #2c3e50; color: white; position: sticky; top: 0;"> 
-                            <th style="padding: 6px; text-align: left;">Produto</th> 
-                            <th style="padding: 6px; text-align: center;">Qtd</th> 
-                            <th style="padding: 6px; text-align: right;">Preço</th> 
-                            <th style="padding: 6px; text-align: right;">Subtotal</th> 
-                            <th style="padding: 6px; text-align: center;">Situação (C/C)</th> 
-                            <th style="padding: 6px; text-align: center;">Ação</th> 
-                        </tr> 
-                    </thead> 
-                    <tbody id="corpoTabelaPesquisaAvancada"></tbody> 
-                </table> 
-            </div> 
-			<div style="margin-top: 10px; text-align: right; font-size: 14px; font-weight: bold; color: #27ae60;" id="totalizadorPesquisaAvancada"></div> 
-			           <div style="margin-top: 10px; text-align: right;">
-			               <button id="btnConfirmarDevolucao" onclick="devolucaoCarrinho()" style="display: none; background: #8e44ad; color: white; border: none; padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer;">
-			                   🔄 Confirmar Devolução dos Itens Marcados
-			               </button>
-			           </div>
-			       </div> 
-			
-        </div> 
-    `;
+	painelConsulta.innerHTML = ` 
+	        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2c3e50; padding-bottom: 8px; margin-bottom: 15px;"> 
+	            <h3 style="margin: 0; color: #2c3e50; display: flex; align-items: center; gap: 8px;"> <span>🛒</span> ${tCar("car_painel_titulo", "Painel Gerencial de Pedidos")} </h3> 
+	            <button onclick="document.getElementById('painelConsultaCarrinho').style.display='none'" style="background: #c0392b; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">X</button> 
+	        </div> 
+	        <div style="display: flex; gap: 10px; align-items: flex-end; background: #f8f9fa; padding: 12px; border-radius: 4px; margin-bottom: 15px; border: 1px solid #ddd; flex-wrap: nowrap;"> 
+	            <div style="width: 28%;"> 
+	                <label style="display: block; font-size: 11px; font-weight: bold; color: #555; margin-bottom: 4px;">${tCar("lbl_data_inicio", "Data Início:")}</label> 
+	                <input type="date" id="filtroDataInicio" style="width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; height: 32px; box-sizing: border-box;"> 
+	            </div> 
+	            <div style="width: 28%;"> 
+	                <label style="display: block; font-size: 11px; font-weight: bold; color: #555; margin-bottom: 4px;">${tCar("lbl_data_fim", "Data Fim:")}</label> 
+	                <input type="date" id="filtroDataFim" style="width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; height: 32px; box-sizing: border-box;"> 
+	            </div> 
+	            <button onclick="buscarPedidosPorPeriodo()" style="width: 22%; background: #2980b9; color: white; border: none; padding: 0 10px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; height: 32px; box-sizing: border-box;"> ${tCar("btn_filtrar", "🔍 Filtrar")} </button> 
+	            <button id="btnImprimirRelatorioPdf" onclick="imprimirPedidoPdfAtual()" disabled style="width: 22%; background: #27ae60; color: white; border: none; padding: 0 10px; border-radius: 4px; font-weight: bold; cursor: not-allowed; opacity: 0.5; font-size: 11px; height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 3px;"> <span>🖨️</span> ${tCar("car_btn_imprimir_pdf", "Imprimir PDF")} </button> 
+	        </div> 
+	        <div id="secaoDropdownPedidos" style="display: none; background: #eef2f5; padding: 12px; border-radius: 4px; margin-bottom: 15px; border-left: 4px solid #2980b9;"> 
+	            <label style="display: block; font-size: 12px; font-weight: bold; color: #2c3e50; margin-bottom: 6px;">${tCar("car_lbl_selecione_pedido", "Selecione o Pedido Cadastrado no Período:")}</label> 
+	            <select id="dropdownPedidosLocalizados" onchange="carregarDetalhesDoPedidoSelecionado()" style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: white; font-weight: bold; color: #2c3e50;"> 
+	                <option value="">${tCar("car_opt_aguardando", "Aguardando seleção...")}</option> 
+	            </select> 
+	        </div> 
+	        <div id="areaGridProdutosPesquisa" style="display: none;"> 
+	            <div style="margin-bottom: 10px; font-size: 12px; color: #333;" id="infoClientePedidoSelecionado"></div> 
+	            <div style="max-height: 180px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px;"> 
+	                <table style="width: 100%; border-collapse: collapse; font-size: 12px;"> 
+	                    <thead> 
+	                        <tr style="background: #2c3e50; color: white; position: sticky; top: 0;"> 
+	                            <th style="padding: 6px; text-align: left;">${tCar("th_produto", "Produto")}</th> 
+	                            <th style="padding: 6px; text-align: center;">${tCar("th_qtd", "Qtd")}</th> 
+	                            <th style="padding: 6px; text-align: right;">${tCar("car_th_preco", "Preço")}</th> 
+	                            <th style="padding: 6px; text-align: right;">${tCar("vnd_th_subtotal", "Subtotal")}</th> 
+	                            <th style="padding: 6px; text-align: center;">${tCar("car_th_situacao", "Situação (C/C)")}</th> 
+	                            <th style="padding: 6px; text-align: center;">${tCar("th_acao", "Ação")}</th> 
+	                        </tr> 
+	                    </thead> 
+	                    <tbody id="corpoTabelaPesquisaAvancada"></tbody> 
+	                </table> 
+	            </div> 
+	            <div style="margin-top: 10px; text-align: right; font-size: 14px; font-weight: bold; color: #27ae60;" id="totalizadorPesquisaAvancada"></div> 
+	            <div style="margin-top: 10px; text-align: right;">
+	                <button id="btnConfirmarDevolucao" onclick="devolucaoCarrinho()" style="display: none; background: #8e44ad; color: white; border: none; padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+	                    ${tCar("car_btn_confirmar_dev", "🔄 Confirmar Devolução dos Itens Marcados")}
+	                </button>
+	            </div>
+	        </div> 
+	    `;
     painelConsulta.style.display = "block";
 
     const hoje = new Date().toISOString().split('T')[0];
@@ -96,14 +101,10 @@ window.pesquisaCarrinho = pesquisaCarrinho;
 // 4. FUNÇÃO AUXILIAR: ACIONADA AO CLICAR NO BOTÃO DE IMPRESSÃO (PDF) 
 // ============================================================================ 
 
-// parte -1 
 async function buscarPedidosPorPeriodo() {
     const dtInicio = document.getElementById("filtroDataInicio").value;
     const dtFim = document.getElementById("filtroDataFim").value;
 
-    console.log(`🔍 [Quebra de Nível + Data] Agrupando pedidos entre ${dtInicio} e ${dtFim}`);
-
-    // 🔥 CORREÇÃO: Usando a URL global inteligente definida na Parte 1
     const urlServidorAtual = window.API_URL || window.urlServidor || window.location.origin;
     let tokenSeguro = window.token || "";
 
@@ -121,7 +122,7 @@ async function buscarPedidosPorPeriodo() {
 
     try {
         const selectPedidos = document.getElementById("dropdownPedidosLocalizados");
-        selectPedidos.innerHTML = '<option value="">-- Selecione o Pedido Abaixo --</option>';
+        selectPedidos.innerHTML = `<option value="">${tCar("car_opt_selecione_abaixo", "-- Selecione o Pedido Abaixo --")}</option>`;
 
         const response = await fetch(
             `${urlServidorAtual}/carrinho/pesquisa/periodo?dataInicio=${dtInicio}&dataFim=${dtFim}`,
@@ -132,111 +133,98 @@ async function buscarPedidosPorPeriodo() {
         );
 
         if (!response.ok) {
-            const mensagem = await response.text();
-            console.error("Erro ao pesquisar período:", response.status, mensagem);
-            alert("Não foi possível pesquisar os pedidos.");
+            alert(tCar("car_alert_erro_pesquisa", "Não foi possível pesquisar os pedidos."));
             return;
         }
 
         const linesCarrinho = await response.json();
         if (!linesCarrinho || linesCarrinho.length === 0) {
-            selectPedidos.innerHTML = '<option value="">Nenhum pedido no período</option>';
+            selectPedidos.innerHTML = `<option value="">${tCar("car_opt_nenhum_periodo", "Nenhum pedido no período")}</option>`;
             document.getElementById("secaoDropdownPedidos").style.display = "block";
             document.getElementById("areaGridProdutosPesquisa").style.display = "none";
             return;
         }
 
-		// ==================================================================== 
-		        // AGRUPAMENTO EM ÁRVORE COM ACUMULADOR + NF / SÉRIE
-		        // ==================================================================== 
-		        const arvoreClientes = {};
+        const arvoreClientes = {};
 
-		        linesCarrinho.forEach(item => {
-		            const clienteNome = item.cliente?.nome || item.nomeCliente || item.nome_cliente || `Cliente Código ${item.clienteId || 1}`;
-		            const numPedido = item.numeroPedido || item.numero_pedido || (item.pedido && item.pedido.numero);
-		            if (!numPedido) return;
+        linesCarrinho.forEach(item => {
+            const clienteNome = item.cliente?.nome || item.nomeCliente || item.nome_cliente || `Cliente Código ${item.clienteId || 1}`;
+            const numPedido = item.numeroPedido || item.numero_pedido || (item.pedido && item.pedido.numero);
+            if (!numPedido) return;
 
-		            if (!arvoreClientes[clienteNome]) {
-		                arvoreClientes[clienteNome] = [];
-		            }
+            if (!arvoreClientes[clienteNome]) {
+                arvoreClientes[clienteNome] = [];
+            }
 
-		            const preco = Number(item.precoPraticado || item.preco_praticado || item.preco || 0);
-		            const qtd = Number(item.quantidade || 0);
-		            const subtotalLinha = qtd * preco;
+            const preco = Number(item.precoPraticado || item.preco_praticado || item.preco || 0);
+            const qtd = Number(item.quantidade || 0);
+            const subtotalLinha = qtd * preco;
 
-		            const dataBruta = item.dataCriacao || item.data_criacao || "";
-		            let dataFormatada = "";
-		            if (dataBruta) {
-		                const d = new Date(dataBruta);
-		                if (!isNaN(d.getTime())) {
-		                    dataFormatada = d.toLocaleDateString('pt-BR') + " " + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-		                }
-		            }
+            const dataBruta = item.dataCriacao || item.data_criacao || "";
+            let dataFormatada = "";
+            if (dataBruta) {
+                const d = new Date(dataBruta);
+                if (!isNaN(d.getTime())) {
+                    dataFormatada = d.toLocaleDateString('pt-BR') + " " + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                }
+            }
 
-		            const nfBruta = item.numeroNotaFiscal || item.numero_nota_fiscal || item.notaFiscal || "";
-		            const serieBruta = item.serie || "";
+            const nfBruta = item.numeroNotaFiscal || item.numero_nota_fiscal || item.notaFiscal || "";
+            const serieBruta = item.serie || "";
 
-		            const pedidoExistente = arvoreClientes[clienteNome].find(p => p.numero === numPedido);
-		            if (!pedidoExistente) {
-		                arvoreClientes[clienteNome].push({
-		                    numero: numPedido,
-		                    notaFiscal: nfBruta,
-		                    serie: serieBruta,
-		                    status: Number(item.status),
-		                    totalPedido: subtotalLinha,
-		                    data: dataFormatada || "Sem Data"
-		                });
-		            } else {
-		                pedidoExistente.totalPedido += subtotalLinha;
-		                if (!pedidoExistente.notaFiscal && nfBruta) pedidoExistente.notaFiscal = nfBruta;
-		                if (!pedidoExistente.serie && serieBruta) pedidoExistente.serie = serieBruta;
-		            }
-		        });
+            const pedidoExistente = arvoreClientes[clienteNome].find(p => p.numero === numPedido);
+            if (!pedidoExistente) {
+                arvoreClientes[clienteNome].push({
+                    numero: numPedido,
+                    notaFiscal: nfBruta,
+                    serie: serieBruta,
+                    status: Number(item.status),
+                    totalPedido: subtotalLinha,
+                    data: dataFormatada || tCar("car_sem_data", "Sem Data")
+                });
+            } else {
+                pedidoExistente.totalPedido += subtotalLinha;
+                if (!pedidoExistente.notaFiscal && nfBruta) pedidoExistente.notaFiscal = nfBruta;
+                if (!pedidoExistente.serie && serieBruta) pedidoExistente.serie = serieBruta;
+            }
+        });
 
-		        // ==================================================================== 
-		        // INJEÇÃO HIERÁRQUICA COM NF, VALORES, DATAS E STATUS 
-		        // ==================================================================== 
-		        selectPedidos.innerHTML = '<option value="">-- SELECIONE UM PEDIDO --</option>';
+        selectPedidos.innerHTML = `<option value="">${tCar("car_opt_selecione_abaixo", "-- Selecione o Pedido Abaixo --")}</option>`;
 
-		        Object.keys(arvoreClientes).forEach(nomeCliente => {
-		            const optCliente = document.createElement("option");
-		            optCliente.disabled = true;
-		            optCliente.style = "background: #2c3e50; color: white; font-weight: bold; padding: 4px;";
-		            optCliente.textContent = `👤 CLIENTE: ${nomeCliente.toUpperCase()}`;
-		            selectPedidos.appendChild(optCliente);
+        Object.keys(arvoreClientes).forEach(nomeCliente => {
+            const optCliente = document.createElement("option");
+            optCliente.disabled = true;
+            optCliente.style = "background: #2c3e50; color: white; font-weight: bold; padding: 4px;";
+            optCliente.textContent = `👤 ${tCar("car_lbl_cliente_combo", "CLIENTE:")} ${nomeCliente.toUpperCase()}`;
+            selectPedidos.appendChild(optCliente);
 
-		            arvoreClientes[nomeCliente].forEach(p => {
-		                const optPedido = document.createElement("option");
-		                optPedido.value = p.numero;
+            arvoreClientes[nomeCliente].forEach(p => {
+                const optPedido = document.createElement("option");
+                optPedido.value = p.numero;
 
-		                let statusTxt = p.status === 1 ? "🟢 Faturado" : "🟡 Pendente";
-		                if (p.status === 2) statusTxt = "🔴 Devolução";
+                let statusTxt = p.status === 1 ? tCar("car_status_faturado", "🟢 Faturado") : tCar("car_status_pendente", "🟡 Pendente");
+                if (p.status === 2) statusTxt = tCar("car_status_devolucao", "🔴 Devolução");
 
-		                const valorFormatado = Number(p.totalPedido).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-		                const nfTexto = p.notaFiscal
-		                    ? `NF: ${String(p.notaFiscal).padStart(6, "0")}${p.serie ? "-" + p.serie : ""}`
-		                    : "Sem NF";
+                const valorFormatado = Number(p.totalPedido).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const nfTexto = p.notaFiscal
+                    ? `${tCar("car_abrev_nf", "NF:")} ${String(p.notaFiscal).padStart(6, "0")}${p.serie ? "-" + p.serie : ""}`
+                    : tCar("car_sem_nf", "Sem NF");
 
-		                optPedido.textContent = ` ┗━━ Pedido: ${p.numero} | ${nfTexto} | Dt: ${p.data} | ${valorFormatado} | [${statusTxt}]`;
-		                optPedido.style = "padding-left: 15px; font-weight: normal; color: #333;";
-		                selectPedidos.appendChild(optPedido);
-		            });
-		        });
-				
-				 document.getElementById("secaoDropdownPedidos").style.display = "block";
-				        document.getElementById("areaGridProdutosPesquisa").style.display = "none";
+                optPedido.textContent = ` ┗━━ ${tCar("dev_lbl_pedido", "Pedido:")} ${p.numero} | ${nfTexto} | Dt: ${p.data} | ${valorFormatado} | [${statusTxt}]`;
+                optPedido.style = "padding-left: 15px; font-weight: normal; color: #333;";
+                selectPedidos.appendChild(optPedido);
+            });
+        });
 
-				    } catch (e) {
-				        console.error("Erro ao carregar período:", e);
-				    }
-				}	
-				
-				
-				
-				
-// 🔥 VINCULAÇÃO GLOBAL PARA FAZER O FILTRO DA PARTE 1 FUNCIONAR DE PRIMEIRA
+        document.getElementById("secaoDropdownPedidos").style.display = "block";
+        document.getElementById("areaGridProdutosPesquisa").style.display = "none";
+
+    } catch (e) {
+        console.error("Erro ao carregar período:", e);
+    }
+}
+
 window.buscarPedidosPorPeriodo = buscarPedidosPorPeriodo;
-
 
 
 
@@ -283,19 +271,15 @@ async function carregarDetalhesDoPedidoSelecionado() {
         if (btnDevolucao) btnDevolucao.style.display = "none";
     };
 
-
-    // PARTE 1: VALIDAÇÃO DE SEGURANÇA 
     if (!numPedido) {
         resetarInterface();
         return;
     }
 
-    // 🔥 CORREÇÃO: Usando a URL global inteligente unificada com o Railway
     const urlServidorAtual = window.API_URL || window.urlServidor || window.location.origin;
-    let tokenSeguro = obterTokenSeguro(); // Reutiliza a sua função perfeita acima
+    let tokenSeguro = obterTokenSeguro();
 
     try {
-        console.log(`📦 [Dropdown Selective] Buscando dados do lote: ${numPedido}`);
         const response = await fetch(
             `${urlServidorAtual}/carrinho/pedido/${encodeURIComponent(numPedido)}`,
             {
@@ -304,13 +288,12 @@ async function carregarDetalhesDoPedidoSelecionado() {
             }
         );
 
-        // PARTE 2: MAPEAMENTO DO PRODUTO E INJEÇÃO NO GRID VISUAL 
         if (response.ok) {
             const itens = await response.json();
             const tbody = document.getElementById("corpoTabelaPesquisaAvancada");
             tbody.innerHTML = "";
             let totalAcumuladoLote = 0;
-            let nomeCliente = "Consumidor Geral";
+            let nomeCliente = tCar("car_consumidor_geral", "Consumidor Geral");
 
             if (itens && itens.length > 0) {
                 const primeiro = itens[0];
@@ -319,14 +302,11 @@ async function carregarDetalhesDoPedidoSelecionado() {
                 }
             }
 
-            // Varre o lote de registros e desenha as linhas na tabela 
-            // Varre o lote de registros e desenha as linhas na tabela
             const loteJaFoiDevolvido = itens.some(
                 item => Number(item.status) === 2
             );
 
             itens.forEach((item, index) => {
-                // 1. Cálculos de valores (Devem ficar obrigatoriamente dentro do loop)
                 const preco = Number(item.precoPraticado || 0);
                 const qtd = Number(item.quantidade || 0);
                 const sub = qtd * preco;
@@ -336,134 +316,87 @@ async function carregarDetalhesDoPedidoSelecionado() {
                 let ehLinhaFilhaPendente = false;
                 let ehLinhaFilhaDevolucao = false;
 
-                // --- TRATAMENTO STATUS 1: EXCLUSÃO DE LOTE PENDENTE --- 
-                // --- STATUS 0: ORÇAMENTO ---
                 if (Number(item.status) === 0) {
-
                     if (index === 0) {
-
                         acao = `<td rowspan="${itens.length}" style="padding: 6px; text-align: center; vertical-align: middle;">
-				                    <button onclick="window.confirmarExclusao('${item.numeroPedido}')"
-				                        style="background-color: #dc3545; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
-				                        Excluir Lote
-				                    </button>
-				                </td>`;
-
+                                    <button onclick="window.confirmarExclusao('${item.numeroPedido}')"
+                                        style="background-color: #dc3545; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                                        ${tCar("car_btn_excluir_lote", "Excluir Lote")}
+                                    </button>
+                                </td>`;
                     } else {
-
                         ehLinhaFilhaPendente = true;
                     }
-
-
-                    // --- STATUS 1: FATURADO ---
                 } else if (Number(item.status) === 1) {
-
                     if (index === 0) {
-
-						if (loteJaFoiDevolvido) {
-
-						                           acao = `<td rowspan="${itens.length}" style="padding: 6px; text-align: center; vertical-align: middle;">
-						                                       <button type="button"
-						                                           onclick="window.enviarSaidaParaLixeira('${item.numeroPedido}')"
-						                                           style="background-color: #c62828; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
-						                                           🗑 Enviar para Lixeira
-						                                       </button>
-						                                   </td>`;
-
-						                       } else {
-
+                        if (loteJaFoiDevolvido) {
                             acao = `<td rowspan="${itens.length}" style="padding: 6px; text-align: center; vertical-align: middle;">
-				                        <button onclick="window.devolucaoCarrinhoLoteCompleto()"
-				                            style="background-color: #9b59b6; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
-				                            Devolver Lote
-				                        </button>
-				                    </td>`;
+                                        <button type="button"
+                                            onclick="window.enviarSaidaParaLixeira('${item.numeroPedido}')"
+                                            style="background-color: #c62828; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                                            ${tCar("dev_btn_lixeira", "🗑 Enviar para Lixeira")}
+                                        </button>
+                                    </td>`;
+                        } else {
+                            acao = `<td rowspan="${itens.length}" style="padding: 6px; text-align: center; vertical-align: middle;">
+                                        <button onclick="window.devolucaoCarrinhoLoteCompleto()"
+                                            style="background-color: #9b59b6; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                                            ${tCar("car_btn_devolver_lote", "Devolver Lote")}
+                                        </button>
+                                    </td>`;
                         }
-
                     } else {
-
-                        ehLinhaFilhaDevolucao = true;
-                    }
-
-                    // --- TRATAMENTO STATUS 2: DEVOLUÇÃO DO LOTE FATURADO ---
-                } else if (Number(item.status) === 1) {
-
-                    if (index === 0) {
-
-                        acao = `<td rowspan="${itens.length}" style="padding: 6px; text-align: center; vertical-align: middle;">
-				                    <button onclick="window.devolucaoCarrinhoLoteCompleto()" style="background-color: #9b59b6; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">
-				                        Devolver Lote
-				                    </button>
-				                </td>`;
-
-                    } else {
-
                         ehLinhaFilhaDevolucao = true;
                     }
                 }
-                // --- TRADUÇÃO DO STATUS (Dentro do loop, usando 'item.status') --- 
+
                 let bStatus = "";
                 if (typeof traduzirStatusCarrinho === "function") {
                     bStatus = traduzirStatusCarrinho(item.status);
                 }
-                if (!bStatus || bStatus.includes("não identificada")) {
-                    if (item.status === 1) bStatus = "🟡 Pendente";
-                    else if (item.status === 2) bStatus = "🟢 Faturado";
-                    else if (item.status === 3) bStatus = "🔴 Devolucao";
-                    else bStatus = `Status ${item.status}`;
+                if (!bStatus) {
+                    bStatus = `Status ${item.status}`;
                 }
 
-                // 2. Criação dos elementos visuais da linha
-                const nomeProd = item.produto && item.produto.nome ? item.produto.nome : "Produto sem Nome";
+                const nomeProd = item.produto && item.produto.nome ? item.produto.nome : tCar("car_prod_sem_nome", "Produto sem Nome");
                 const tr = document.createElement("tr");
                 tr.style.borderBottom = "1px solid #eee";
 
-                // Adiciona uma caixinha oculta (hidden) para a sua função 'devolucaoCarrinho()' ler os IDs se necessário
                 const checkboxInvisivel = `<input type="checkbox" class="check-produto-devolucao" value="${item.id}" checked style="display:none;">`;
 
-                // Monta o esqueleto da linha respeitando o design original 
                 let htmlColunas = ` 
-			                   <td style="padding: 6px; text-align: left; color: #333;"> 
-			                       <strong>${index + 1}</strong> - ${nomeProd} ${checkboxInvisivel}
-			                   </td> 
-			                   <td style="padding: 6px; text-align: center; color: #333;"> ${Number(qtd).toFixed(3)} </td> 
-			                   <td style="padding: 6px; text-align: right; color: #333;"> R$ ${Number(preco).toFixed(2)} </td> 
-			                   <td style="padding: 6px; text-align: right; font-weight: bold; color: #27ae60;"> R$ ${sub.toFixed(2)} </td> 
-			                   <td style="padding: 6px; text-align: center; color: #333;"> ${bStatus} </td> 
-			               `;
+                    <td style="padding: 6px; text-align: left; color: #333;"> 
+                        <strong>${index + 1}</strong> - ${nomeProd} ${checkboxInvisivel}
+                    </td> 
+                    <td style="padding: 6px; text-align: center; color: #333;"> ${Number(qtd).toFixed(3)} </td> 
+                    <td style="padding: 6px; text-align: right; color: #333;"> R$ ${Number(preco).toFixed(2)} </td> 
+                    <td style="padding: 6px; text-align: right; font-weight: bold; color: #27ae60;"> R$ ${sub.toFixed(2)} </td> 
+                    <td style="padding: 6px; text-align: center; color: #333;"> ${bStatus} </td> 
+                `;
 
-                // Injeta o botão mestre correspondente e ignora as linhas filhas do rowspan
                 if (!ehLinhaFilhaPendente && !ehLinhaFilhaDevolucao) {
                     htmlColunas += acao;
                 }
 
                 tr.innerHTML = htmlColunas;
                 tbody.appendChild(tr);
-            }); // <--- CHAVE DE FECHAMENTO DO FOREACH POSICIONADA NO LOCAL EXATO!
-
-
+            });
 
             document.getElementById("infoClientePedidoSelecionado").innerHTML = ` 
-                <strong>Cliente do Lote:</strong> <span style="text-transform: uppercase; color: #2980b9; font-weight: bold;">${nomeCliente}</span> 
+                <strong>${tCar("car_lbl_cliente_lote", "Cliente do Lote:")}</strong> <span style="text-transform: uppercase; color: #2980b9; font-weight: bold;">${nomeCliente}</span> 
             `;
 
+            document.getElementById("totalizadorPesquisaAvancada").textContent = `${tCar("car_lbl_valor_lote", "VALOR DO LOTE NO BANCO:")} R$ ${totalAcumuladoLote.toFixed(2)}`;
 
-
-            document.getElementById("totalizadorPesquisaAvancada").textContent = `VALOR DO LOTE NO BANCO: R$ ${totalAcumuladoLote.toFixed(2)}`;
-
-            // Faz o bloco do grid aparecer na interface 
             document.getElementById("areaGridProdutosPesquisa").style.display = "block";
 
-            // SEÇÃO: Destrava o botão verde de Impressão 
             if (btnPrint) {
                 btnPrint.disabled = false;
                 btnPrint.removeAttribute("disabled");
                 btnPrint.style.cursor = "pointer";
                 btnPrint.style.opacity = "1";
-                console.log("🟢 [Botão PDF] Botão de impressão liberado com sucesso para o operador!");
             }
         } else {
-            // 🔥 CORREÇÃO: Removido termo fantasma do corretor automático
             console.error("Servidor respondeu com erro ao buscar os itens do pedido:", response.status);
             document.getElementById("areaGridProdutosPesquisa").style.display = "none";
         }
@@ -471,10 +404,6 @@ async function carregarDetalhesDoPedidoSelecionado() {
         console.error("Erro crítico ao renderizar o select do dropdown:", err);
     }
 }
-
-// ============================================================================ 
-// 5. FUNÇÃO ASSÍNCRONA DE EXCLUSÃO DO LOTE NO BANCO (MATEIRO DO BRUTO)
-// ============================================================================ 
 async function excluirPedidoPendente(numeroPedido) {
     try {
         const token = obterTokenSeguro();
@@ -489,64 +418,52 @@ async function excluirPedidoPendente(numeroPedido) {
         });
 
         if (!resposta.ok) {
-            throw new Error("O servidor backend recusou a exclusão do lote.");
+            throw new Error(tCar("car_erro_servidor_exc", "O servidor backend recusou a exclusão do lote."));
         }
 
-        alert("Lote pendente removido com sucesso do MySQL!");
+        alert(tCar("car_alert_lote_removido", "Lote pendente removido com sucesso!"));
 
-        // Perfumaria: Limpa o grid visual na hora
         document.getElementById("corpoTabelaPesquisaAvancada").innerHTML = "";
-        document.getElementById("totalizadorPesquisaAvancada").textContent = "VALOR DO LOTE NO BANCO: R$ 0,00";
+        document.getElementById("totalizadorPesquisaAvancada").textContent = `${tCar("car_lbl_valor_lote", "VALOR DO LOTE NO BANCO:")} R$ 0,00`;
 
-        // Recarrega o dropdown para sumir com o pedido deletado
         if (typeof buscarPedidosPorPeriodo === "function") {
             await buscarPedidosPorPeriodo();
         }
 
     } catch (erro) {
         console.error("Erro ao processar delete:", erro);
-        alert("Falha ao excluir o pedido completo: " + erro.message);
+        alert(`${tCar("car_alert_falha_exc", "Falha ao excluir o lote:")} ${erro.message}`);
     }
 }
 
-// 🔥 SECO GERAL: Vinculações de escopo definitivas para as telas
 window.obterTokenSeguro = obterTokenSeguro;
 window.carregarDetalhesDoPedidoSelecionado = carregarDetalhesDoPedidoSelecionado;
 window.excluirPedidoPendente = excluirPedidoPendente;
 
-// parte 3		
-
 function traduzirStatusCarrinho(status) {
     switch (Number(status)) {
-        case 0: return "0 - Orçamento";
-        case 1: return "1 - Faturado";
-        case 2: return "2 - Devolução";
-        default: return "Situação não identificada";
+        case 0: return tCar("car_st_0", "0 - Orçamento");
+        case 1: return tCar("car_st_1", "1 - Faturado");
+        case 2: return tCar("car_st_2", "2 - Devolução");
+        default: return tCar("car_st_desc", "Situação não identificada");
     }
 }
 
-// --- 2. CONFIGURAÇÃO DA URL GLOBAL INTELIGENTE --- 
-// Detecta automaticamente se está no Fedora (localhost) ou na nuvem (Railway)
 if (typeof window.urlServidor === 'undefined') {
     window.urlServidor = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
         ? "http://localhost:8080"
         : window.location.origin;
 }
 
-// --- 3. VINCULAÇÃO GLOBAL DO BOTÃO DO GRID VISUAL ---
 window.confirmarExclusao = function(numeroPedido) {
-    // Envia o comando direto para a função assíncrona que apaga o lote completo
     excluirPedidoPendenteCompleto(numeroPedido);
 };
 
-// --- 4. FUNÇÃO ASSÍNCRONA DE EXCLUSÃO COMPLETA DO LOTE NO BANCO ---
 async function excluirPedidoPendenteCompleto(numeroPedido) {
-    // Alerta irreversível com a confirmação Sim/Não (confirm) padrão do caixa
-    const mensagem = `Atenção, piá!\n\nConfirma a exclusão COMPLETA do lote ${numeroPedido}?\nESTA OPÇÃO É IRREVERSÍVEL E VAI REMOVER OS PRODUTOS DA LISTA.`;
+    const mensagem = `${tCar("car_confirma_exc_1", "Confirma a exclusão COMPLETA do lote")} ${numeroPedido}?\n${tCar("car_confirma_exc_2", "ESTA OPÇÃO É IRREVERSÍVEL.")}`;
     const confirmar = confirm(mensagem);
 
     if (!confirmar) {
-        console.log("Exclusão do lote cancelada pelo operador.");
         return;
     }
 
@@ -554,9 +471,6 @@ async function excluirPedidoPendenteCompleto(numeroPedido) {
         const token = obterTokenSeguro();
         const urlServidorAtual = window.urlServidor;
 
-        console.log(`🔥 [Delete Massa] Executando deleção no MySQL para o lote: ${numeroPedido}`);
-
-        // Envia o Número do Pedido para o Spring Boot limpar todas as linhas de uma vez no MySQL 
         const resposta = await fetch(`${urlServidorAtual}/carrinho/pedido/${encodeURIComponent(numeroPedido)}`, {
             method: 'DELETE',
             headers: {
@@ -566,64 +480,51 @@ async function excluirPedidoPendenteCompleto(numeroPedido) {
         });
 
         if (!resposta.ok) {
-            throw new Error("Erro ao remover o lote do banco de dados.");
+            throw new Error(tCar("car_erro_servidor_exc", "Erro ao remover o lote do banco de dados."));
         }
 
-        alert("Lote pendente removido com sucesso!");
+        alert(tCar("car_alert_lote_removido", "Lote pendente removido com sucesso!"));
 
-        // 4. PERFUMARIA: Limpa a tela inteira em nanossegundos para o piá ver o resultado 
-        // Limpa as linhas dos produtos no grid correto que montamos na Parte 3
         const tbodyPesquisa = document.getElementById("corpoTabelaPesquisaAvancada");
         if (tbodyPesquisa) tbodyPesquisa.innerHTML = "";
 
-        // Zera o totalizador verde do modal
         const totalizador = document.getElementById("totalizadorPesquisaAvancada");
-        if (totalizador) totalizador.textContent = "VALOR DO LOTE NO BANCO: R$ 0,00";
+        if (totalizador) totalizador.textContent = `${tCar("car_lbl_valor_lote", "VALOR DO LOTE NO BANCO:")} R$ 0,00`;
 
-        // Oculta o grid de produtos já que o lote deixou de existir
         const areaGrid = document.getElementById("areaGridProdutosPesquisa");
         if (areaGrid) areaGrid.style.display = "none";
 
-        // Atualiza a lista suspensa (dropdown) para sumir com o pedido excluído de lá 
         if (typeof buscarPedidosPorPeriodo === "function") {
             await buscarPedidosPorPeriodo();
         }
 
     } catch (erro) {
         console.error("Erro crítico na deleção:", erro);
-        alert("Falha ao excluir o lote: " + erro.message);
+        alert(`${tCar("car_alert_falha_exc", "Falha ao excluir o lote:")} ${erro.message}`);
     }
 }
 
-
-
-// Registro final das funções no escopo global para o navegador não dar 'undefined'
 window.traduzirStatusCarrinho = traduzirStatusCarrinho;
 window.excluirPedidoPendenteCompleto = excluirPedidoPendenteCompleto;
 
-// Função ponte que o botão unificado 'Devolver Lote' vai chamar na tela
 window.devolucaoCarrinhoLoteCompleto = function() {
-    // Como injetamos todos os checkboxes marcados e invisíveis na tabela,
-    // a sua função original vai ler todos de uma vez e processar o lote fechado!
     if (typeof devolucaoCarrinho === "function") {
         devolucaoCarrinho();
     } else {
-        alert("Erro: O arquivo devolucao.js não foi carregado na página vendas.html");
+        alert(tCar("car_alert_sem_devolucao_js", "Erro: O arquivo devolucao.js não foi carregado."));
     }
 };
-// Corrigido o nome para manter consistência com as chamadas nativas do seu menu
+
 function fecharModalImpostos() {
     const modal = document.getElementById("modalImpostos");
     if (modal) modal.style.display = "none";
 }
 
-
 function salvarImpostos() {
     calcularTotalNota();
 
     const total = document.getElementById("valorTotalNota").value;
-
-    alert("✅ Valores aplicados na tela temporariamente! Total da Nota: R$ " + total);
+    alert(`${tCar("car_alert_impostos_aplicados", "✅ Valores aplicados na tela temporariamente! Total da Nota: R$")} ${total}`);
 
     fecharModalImpostos();
 
@@ -631,6 +532,8 @@ function salvarImpostos() {
         window.abrirFormaPagamento();
     }
 }
+
+
 
 
 

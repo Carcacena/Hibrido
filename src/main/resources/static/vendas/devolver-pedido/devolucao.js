@@ -1,3 +1,16 @@
+function tDev(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
 // =========================================================================
 // 🔄 CONTROLE DINÂMICO DO BOTÃO (DEVOLVER PEDIDO x ENVIAR PARA LIXEIRA)
 // =========================================================================
@@ -18,15 +31,8 @@ function ehPedidoDevolvidoSelecionado() {
             ? select.options[select.selectedIndex].text
             : "";
 
-    return (
-        textoTabela.includes("Devolvido") ||
-        textoTabela.includes("Devolucao") ||
-        textoTabela.includes("Devolução") ||
-        textoCombo.includes("🔴") ||
-        textoCombo.includes("Devolvido") ||
-        textoCombo.includes("Devolucao") ||
-        textoCombo.includes("Devolução")
-    );
+    const palavrasChave = ["Devolvido", "Devolucao", "Devolução", "Devolución", "Reso", "Rimborso", "Returned", "Return", "🔴"];
+    return palavrasChave.some(palavra => textoTabela.includes(palavra) || textoCombo.includes(palavra));
 }
 
 function atualizarBotaoAcaoPedido() {
@@ -35,26 +41,24 @@ function atualizarBotaoAcaoPedido() {
     if (!select || !btnAcao) return;
 
     if (select.value && ehPedidoDevolvidoSelecionado()) {
-        btnAcao.innerHTML = "🗑 Enviar para Lixeira";
-        btnAcao.style.background = "#c62828"; // Vermelho Lixeira
+        btnAcao.innerHTML = tDev("dev_btn_lixeira", "🗑 Enviar para Lixeira");
+        btnAcao.style.background = "#c62828";
     } else {
-        btnAcao.innerHTML = "↩ Confirmar Devolução";
-        btnAcao.style.background = ""; // Cor original do HTML
+        btnAcao.innerHTML = tDev("dev_btn_confirmar", "↩ Confirmar Devolução");
+        btnAcao.style.background = "";
     }
 }
 
 async function enviarSaidaParaLixeira(numeroPedido) {
     const confirmar = confirm(
-        `🗑 Deseja enviar este Pedido DEVOLVIDO (${numeroPedido}) para a Lixeira Geral?`
+        `${tDev("dev_confirma_lixeira_1", "🗑 Deseja enviar este Pedido DEVOLVIDO")} (${numeroPedido}) ${tDev("dev_confirma_lixeira_2", "para a Lixeira Geral?")}`
     );
     if (!confirmar) return;
 
-    const urlServidorAtual =
-        window.API_URL || window.urlServidor || window.location.origin;
-
+    const urlServidorAtual = window.API_URL || window.urlServidor || window.location.origin;
     const token = obterTokenSeguro();
     if (!token) {
-        alert("Sessão inválida. Faça login novamente.");
+        alert(tDev("dev_alert_sessao_invalida", "Sessão inválida. Faça login novamente."));
         return;
     }
 
@@ -74,11 +78,11 @@ async function enviarSaidaParaLixeira(numeroPedido) {
             throw new Error(mensagemErro || `Erro HTTP ${resposta.status}`);
         }
 
-        alert("✅ Pedido devolvido enviado para a Lixeira Geral com sucesso!");
+        alert(tDev("dev_alert_lixeira_sucesso", "✅ Pedido devolvido enviado para a Lixeira Geral com sucesso!"));
         location.reload();
     } catch (erro) {
         console.error("Erro ao enviar pedido para lixeira:", erro);
-        alert("❌ Falha ao enviar para a lixeira: " + erro.message);
+        alert(`${tDev("dev_alert_lixeira_erro", "❌ Falha ao enviar para a lixeira:")} ${erro.message}`);
     }
 }
 
@@ -86,25 +90,21 @@ async function devolucaoCarrinho() {
     const select = document.getElementById("dropdownPedidosLocalizados");
 
     if (!select || !select.value) {
-        alert("Selecione um pedido antes de realizar a operação.");
+        alert(tDev("dev_alert_selecione_pedido", "Selecione um pedido antes de realizar a operação."));
         return;
     }
 
     const numeroPedido = select.value;
 
-    // 🔴 SE JÁ ESTIVER DEVOLVIDO -> ENVIA PARA A LIXEIRA GERAL
     if (ehPedidoDevolvidoSelecionado()) {
         await enviarSaidaParaLixeira(numeroPedido);
         return;
     }
 
-    // -------------------------------------------------
-    // COLETA OS ITENS DO LOTE (PARA DEVOLUÇÃO NORMAL)
-    // -------------------------------------------------
     const checkboxesMarcados = document.querySelectorAll(".check-produto-devolucao");
 
     if (checkboxesMarcados.length === 0) {
-        alert("Não foram encontrados produtos válidos para processar a devolução.");
+        alert(tDev("dev_alert_sem_produtos", "Não foram encontrados produtos válidos para processar a devolução."));
         return;
     }
 
@@ -113,34 +113,29 @@ async function devolucaoCarrinho() {
         .filter(id => Number.isFinite(id) && id > 0);
 
     if (itemIds.length === 0) {
-        alert("Nenhum ID válido foi encontrado para devolução.");
+        alert(tDev("dev_alert_sem_ids", "Nenhum ID válido foi encontrado para devolução."));
         return;
     }
 
     const confirmar = confirm(
-        `Confirma a DEVOLUÇÃO TOTAL deste lote com ${itemIds.length} produto(s)?\n` +
-        `Pedido: ${numeroPedido}\n` +
-        `O estoque será estornado e o financeiro será marcado como devolvido.`
+        `${tDev("dev_confirma_lote_1", "Confirma a DEVOLUÇÃO TOTAL deste lote com")} ${itemIds.length} ${tDev("dev_confirma_lote_2", "produto(s)?")}\n` +
+        `${tDev("dev_lbl_pedido", "Pedido:")} ${numeroPedido}\n` +
+        `${tDev("dev_confirma_lote_3", "O estoque será estornado e o financeiro será marcado como devolvido.")}`
     );
 
     if (!confirmar) {
         return;
     }
 
-    const urlServidorAtual =
-        window.API_URL || window.urlServidor || window.location.origin;
-
+    const urlServidorAtual = window.API_URL || window.urlServidor || window.location.origin;
     const token = obterTokenSeguro();
 
     if (!token) {
-        alert("Sessão inválida. Faça login novamente.");
+        alert(tDev("dev_alert_sessao_invalida", "Sessão inválida. Faça login novamente."));
         return;
     }
 
     try {
-        // -------------------------------------------------
-        // 1. DEVOLVE O LOTE / ESTOQUE
-        // -------------------------------------------------
         const resposta = await fetch(`${urlServidorAtual}/carrinho/devolver/lote`, {
             method: "PUT",
             headers: {
@@ -152,12 +147,9 @@ async function devolucaoCarrinho() {
 
         if (!resposta.ok) {
             const mensagemErro = await resposta.text();
-            throw new Error(mensagemErro || "Erro ao devolver os itens.");
+            throw new Error(mensagemErro || tDev("dev_erro_itens", "Erro ao devolver os itens."));
         }
 
-        // -------------------------------------------------
-        // 2. MARCA O CONTAS A RECEBER COMO DEVOLVIDO
-        // -------------------------------------------------
         const respostaFinanceiro = await fetch(
             `${urlServidorAtual}/contas-receber/pedido/${encodeURIComponent(numeroPedido)}/devolver`,
             {
@@ -171,26 +163,22 @@ async function devolucaoCarrinho() {
         if (!respostaFinanceiro.ok) {
             const erroFinanceiro = await respostaFinanceiro.text();
             throw new Error(
-                "Estoque devolvido, mas houve falha no Contas a Receber. " + erroFinanceiro
+                `${tDev("dev_erro_financeiro", "Estoque devolvido, mas houve falha no Contas a Receber.")} ${erroFinanceiro}`
             );
         }
 
         alert(
-            "✅ Devolução realizada com sucesso!\n" +
-            "Estoque e Contas a Receber atualizados."
+            tDev("dev_alert_sucesso", "✅ Devolução realizada com sucesso!\nEstoque e Contas a Receber atualizados.")
         );
 
         if (typeof carregarDetalhesDoPedidoSelecionado === "function") {
             await carregarDetalhesDoPedidoSelecionado();
         }
     } catch (erro) {
-   
-
-  console.error("Erro na devolução:", erro);
-        alert("Falha ao devolver: " + erro.message);
+        console.error("Erro na devolução:", erro);
+        alert(`${tDev("dev_alert_falha", "Falha ao devolver:")} ${erro.message}`);
     }
 }
 
 window.devolucaoCarrinho = devolucaoCarrinho;
 window.enviarSaidaParaLixeira = enviarSaidaParaLixeira;
-

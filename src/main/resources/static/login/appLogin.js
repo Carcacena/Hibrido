@@ -16,10 +16,22 @@ async function logar(event) {
 
         const dados = await response.json();
 
-        if (!response.ok) {
-            throw new Error(dados.error || "Login ou senha inválidos.");
-        }
+		if (!response.ok) {
+		          const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+		          let lang = "pt";
+		          if (locale.startsWith("es")) lang = "es";
+		          else if (locale.startsWith("en")) lang = "en";
+		          else if (locale.startsWith("it")) lang = "it";
 
+		          const msgTraduzida = window.DICIONARIO?.[lang]?.login_alert_invalido;
+
+		          if (lang !== "pt" && msgTraduzida) {
+		              throw new Error(msgTraduzida);
+		          }
+
+		          throw new Error(dados.error || msgTraduzida || "Login ou senha inválidos.");
+		      }
+		
         localStorage.setItem("token", dados.token);
         sessionStorage.setItem("usuarioId", dados.usuarioId);
         sessionStorage.setItem("login", dados.login);

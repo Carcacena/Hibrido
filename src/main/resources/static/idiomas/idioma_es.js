@@ -335,9 +335,58 @@ window.DICIONARIO.es = {
 							      fec_alert_falha_faturar: "Error al facturar: fallo en la sincronización con la base de datos.",
 							      fec_sem_nome: "Sin Nombre",
 							      fec_opt_sem_frete_balcao: "-- Sin Flete / Retiro en Mostrador --",
-						
-			  
-	};
+			
+								  dev_btn_lixeira: "🗑 Enviar a la Papelera",
+								      dev_btn_confirmar: "↩ Confirmar Devolución",
+								      dev_confirma_lixeira_1: "🗑 ¿Desea enviar este Pedido DEVUELTO",
+								      dev_confirma_lixeira_2: "a la Papelera General?",
+								      dev_alert_sessao_invalida: "Sesión inválida. Inicie sesión nuevamente.",
+								      dev_alert_lixeira_sucesso: "✅ ¡Pedido devuelto enviado a la Papelera General con éxito!",
+								      dev_alert_lixeira_erro: "❌ Error al enviar a la papelera:",
+								      dev_alert_selecione_pedido: "Seleccione un pedido antes de realizar la operación.",
+								      dev_alert_sem_produtos: "No se encontraron productos válidos para procesar la devolución.",
+								      dev_alert_sem_ids: "No se encontró ningún ID válido para la devolución.",
+								      dev_confirma_lote_1: "¿Confirma la DEVOLUCIÓN TOTAL de este lote con",
+								      dev_confirma_lote_2: "producto(s)?",
+								      dev_lbl_pedido: "Pedido:",
+								      dev_confirma_lote_3: "El stock será reintegrado y el financiero se marcará como devuelto.",
+								      dev_erro_itens: "Error al devolver los ítems.",
+								      dev_erro_financeiro: "Stock devuelto, pero hubo un error en Cuentas por Cobrar.",
+								      dev_alert_sucesso: "✅ ¡Devolución realizada con éxito!\nStock y Cuentas por Cobrar actualizados.",
+								      dev_alert_falha: "Error al devolver:",				  
+								  
+								  
+									  car_confirma_exc_1: "¿Confirma la eliminación COMPLETA del lote",
+									     car_confirma_exc_2: "ESTA OPCIÓN ES IRREVERSIBLE.",
+									     car_painel_titulo: "Panel Gerencial de Pedidos",
+									     car_btn_imprimir_pdf: "Imprimir PDF",
+									     car_lbl_selecione_pedido: "Seleccione el Pedido Registrado en el Período:",
+									     car_opt_aguardando: "Esperando selección...",
+									     car_th_preco: "Precio",
+									     car_th_situacao: "Situación (C/C)",
+									     car_btn_confirmar_dev: "🔄 Confirmar Devolución de Ítems Marcados",
+									     car_opt_selecione_abaixo: "-- Seleccione el Pedido Abajo --",
+									     car_opt_nenhum_periodo: "Ningún pedido en el período",
+									     car_status_faturado: "🟢 Facturado",
+									     car_status_pendente: "🟡 Pendiente",
+									     car_status_devolucao: "🔴 Devolución",
+									     car_abrev_nf: "Fact:",
+									     car_sem_nf: "Sin Factura",
+									     car_consumidor_geral: "Consumidor General",
+									     car_btn_excluir_lote: "Eliminar Lote",
+									     car_btn_devolver_lote: "Devolver Lote",
+									     car_lbl_cliente_lote: "Cliente del Lote:",
+									     car_lbl_valor_lote: "VALOR DEL LOTE EN EL SISTEMA:",
+									     car_st_0: "0 - Presupuesto",
+									     car_st_1: "1 - Facturado",
+									     car_st_2: "2 - Devolución",
+									     car_st_desc: "Situación no identificada",
+									     car_alert_lote_removido: "¡Lote pendiente eliminado con éxito!",
+  
+										 car_st_desc: "Situación no identificada",
+										     car_alert_lote_removido: "¡Lote pendiente eliminado con éxito!",
+										     login_alert_invalido: "Usuario o contraseña inválidos.",
+										 };
 	
 	
 	

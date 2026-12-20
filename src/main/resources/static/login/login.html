@@ -184,35 +184,69 @@
 	</div>
 
 	<!-- 🔐 LOGIN -->
-		<div class="login-box" id="loginBox">
-			<h3 data-i18n="titulo_login">🔐 Acesso ao Sistema</h3>
-			<form id="formLogin" autocomplete="off" onsubmit="logar(event)">
-				<input type="text" id="login" placeholder="Login" data-i18n-placeholder="ph_login" autocomplete="off" required>
-				<input type="password" id="senha" placeholder="Senha" data-i18n-placeholder="ph_senha" autocomplete="new-password" required>
-				<button type="submit" data-i18n="btn_entrar">Entrar</button>
-				<button type="button" class="btn-sair" onclick="sair()" data-i18n="btn_limpar">Limpar / Sair</button>
-			</form>
-		</div>
+	<div class="login-box" id="loginBox">
+		<h3 data-i18n="titulo_login">🔐 Acesso ao Sistema</h3>
+		<form id="formLogin" autocomplete="off" onsubmit="logar(event)">
+			<input type="text" id="login" placeholder="Login" data-i18n-placeholder="ph_login" autocomplete="off"
+				required>
+			<input type="password" id="senha" placeholder="Senha" data-i18n-placeholder="ph_senha"
+				autocomplete="new-password" required>
+			<button type="submit" data-i18n="btn_entrar">Entrar</button>
+			<button type="button" class="btn-sair" onclick="sair()" data-i18n="btn_limpar">Limpar / Sair</button>
+		</form>
+	</div>
 
 	</div>
 
 	<!-- ℹ️ BOTÃO SOBRE O SISTEMA (Fora do modal, visível no canto superior direito) -->
-		<button type="button" data-i18n="btn_sobre" onclick="document.getElementById('modalSobreSistema').style.display='flex'"
-			style="position: fixed; top: 18px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6);">
-			ℹ️ Sobre o Sistema
-		</button>
+	<button type="button" data-i18n="btn_sobre"
+		onclick="document.getElementById('modalSobreSistema').style.display='flex'"
+		style="position: fixed; top: 18px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6);">
+		ℹ️ Sobre o Sistema
+	</button>
 
 	<!-- 🎵 BOTÃO MÚSICA AMBIENTE (Logo abaixo do botão "Sobre o Sistema" no canto superior direito) -->
 	<button type="button" id="btnTogglePainelMusica" onclick="alternarPainelMusica()"
 		style="position: fixed; top: 62px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); text-align: center; transition: 0.2s;">
 		🎵 Música: OFF
 	</button>
+	<!-- 🌐 BOTÃO SELETOR DE IDIOMA (Logo abaixo de Música no canto superior direito) -->
+	<div style="position: fixed; top: 106px; right: 20px; z-index: 9998; width: 175px;">
+		<button type="button" id="btnToggleIdiomaLogin" onclick="alternarMenuIdiomaLogin()"
+			style="width: 100% !important; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); text-align: center; transition: 0.2s;">
+			🌐 Idioma: <span id="lblIdiomaAtualLogin" style="color: #4af37a;">PT</span>
+		</button>
+
+		<div id="menuIdiomaLogin"
+			style="display: none; margin-top: 4px; background: rgba(24, 38, 30, 0.98); border: 1px solid #81c784; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.8);">
+
+			<button type="button" onclick="definirIdiomaPreLogin('pt-BR', 'PT')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇧🇷 Português (BR)
+			</button>
+
+			<button type="button" onclick="definirIdiomaPreLogin('it-IT', 'IT')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇮🇹 Italiano (IT)
+			</button>
+
+			<button type="button" onclick="definirIdiomaPreLogin('es-ES', 'ES')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇪🇸 Español (ES)
+			</button>
+			<button type="button" onclick="definirIdiomaPreLogin('en-US', 'EN')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇺🇸 English (US)
+			</button>
+		</div>
+	</div>
+
 
 	<!-- 📻 PAINEL DISCRETO SPOTIFY / MP3 (Abre alinhado à direita, sem cobrir a foto nem o login) -->
-	
-	
+
+
 	<div id="painelMusicaLoja"
-		style="display: none; position: fixed; top: 106px; right: 20px; width: 320px; z-index: 9998; background: rgba(24, 38, 30, 0.96); color: #eef5f0; border: 1px solid #81c784; border-radius: 8px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); font-size: 12px; box-sizing: border-box; backdrop-filter: blur(4px);">	
+		style="display: none; position: fixed; top: 106px; right: 20px; width: 320px; z-index: 9998; background: rgba(24, 38, 30, 0.96); color: #eef5f0; border: 1px solid #81c784; border-radius: 8px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); font-size: 12px; box-sizing: border-box; backdrop-filter: blur(4px);">
 		<div
 			style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dashed rgba(129, 199, 132, 0.35); padding-bottom: 8px;">
 			<div style="display: flex; gap: 6px;">
@@ -527,7 +561,45 @@
 		}
 	}
 </script>
-			<script src="/idiomas/idiomas.js"></script>
+<script src="/idiomas/idioma_pt.js"></script>
+<script src="/idiomas/idioma_it.js"></script>
+<script src="/idiomas/idioma_es.js"></script>
+<script src="/idiomas/idioma_en.js"></script>
+<script src="/idiomas/funcoes_idioma.js"></script>
+
+<script>
+	function alternarMenuIdiomaLogin() {
+		const menu = document.getElementById("menuIdiomaLogin");
+		if (menu) {
+			menu.style.display = menu.style.display === "none" ? "block" : "none";
+		}
+	}
+
+	function definirIdiomaPreLogin(locale, sigla) {
+		localStorage.setItem("origemLocale", locale);
+		const lbl = document.getElementById("lblIdiomaAtualLogin");
+		if (lbl) lbl.textContent = sigla;
+
+		const menu = document.getElementById("menuIdiomaLogin");
+		if (menu) menu.style.display = "none";
+
+		if (typeof aplicarIdiomaSistema === "function") {
+			aplicarIdiomaSistema();
+		}
+	}
+
+	// Sincroniza a sigla (PT / IT / ES / EN) assim que a tela de login abre
+	document.addEventListener("DOMContentLoaded", () => {
+		const localeSalvo = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+		const lbl = document.getElementById("lblIdiomaAtualLogin");
+		if (lbl) {
+			if (localeSalvo.startsWith("it")) lbl.textContent = "IT";
+			else if (localeSalvo.startsWith("es")) lbl.textContent = "ES";
+			else if (localeSalvo.startsWith("en")) lbl.textContent = "EN";
+			else lbl.textContent = "PT";
+		}
+	});
+</script>
 
 
 </html>
