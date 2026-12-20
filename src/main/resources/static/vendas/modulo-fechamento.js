@@ -4,7 +4,18 @@ window.API_URL = window.API_URL || (
         : window.location.origin
 );
 
+function tFec(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
 
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
 
 window.abrirModalImpostos = function() {
     console.log("👉 [modulo-fechamento.js] Capturando valores da emissão da nota...");
@@ -99,7 +110,15 @@ window.abrirModalImpostos = function() {
 
                     if (typeof window.configurarImpostosArrastavel === "function") window.configurarImpostosArrastavel();
                 }
+				
+				// Dentro de abrirModalImpostos(), logo após carregarComponente("container-impostos", "/vendas/impostos.html").then(() => {
+				   if (typeof aplicarIdiomaSistema === "function") {
+				       aplicarIdiomaSistema();
+				   }
             })
+			
+			
+			
             .catch(erro => console.error("❌ Erro ao renderizar modal de encargos:", erro));
     } else {
         modal.style.display = "block";
@@ -163,7 +182,8 @@ async function abrirPainelFechamento() {
     console.log("👉 [modulo-fechamento.js] Abrindo painel de faturamento...");
 
     if (!window.itensCupomMemoria || window.itensCupomMemoria.length === 0) {
-        alert("O carrinho está vazio!");
+		alert(tFec("fec_alert_carrinho_vazio", "O carrinho está vazio!"));
+		       return;
         return;
     }
     console.log("🔥 TESTE NOVO F10 - LINHA ALTERADA");
@@ -206,6 +226,11 @@ async function abrirPainelFechamento() {
 }
 window.abrirPainelFechamento = abrirPainelFechamento;
 
+
+
+
+
+
 // =========================================================================
 // 🏢 FUNÇÃO: Carregar UF de Origem do Sistema
 // =========================================================================
@@ -214,10 +239,13 @@ async function confirmarFaturamentoDefinitivo() {
 
     console.log("🚀 Iniciando processo de faturamento definitivo...");
 
-    if (!window.itensCupomMemoria || window.itensCupomMemoria.length === 0) {
-        alert("O carrinho está vazio.");
-        return;
-    }
+   
+	// 1. Início da função:
+	   if (!window.itensCupomMemoria || window.itensCupomMemoria.length === 0) {
+	       alert(tFec("fec_alert_carrinho_vazio", "O carrinho está vazio!"));
+	       return;
+	   }
+
 
     const selectCliente =
         document.getElementById("selectClienteModalImpostos")
@@ -643,6 +671,10 @@ async function confirmarFaturamentoDefinitivo() {
 window.confirmarFaturamentoDefinitivo = confirmarFaturamentoDefinitivo;
 
 
+
+
+
+
 async function carregarUfOrigemDoSistemaAtiva() {
     try {
         const tokenSeguro = typeof token !== "undefined" ? token : (typeof window.obterTokenSeguro === "function" ? window.obterTokenSeguro() : "");
@@ -740,20 +772,23 @@ async function carregarClientesNoModalImpostos() {
         });
         if (!response.ok) return;
 
-        const clientes = await response.json();
-        select.innerHTML = '<option value="">-- Escolha um Cliente --</option>';
+		const clientes = await response.json();
+		      select.innerHTML = `<option value="">${tFec("imp_vnd_opt_cliente", "-- Escolha um Cliente --")}</option>`;
 
-        clientes.forEach(cli => {
-            const base = cli.cadastroBase || {};
-            const nome = base.nome || "Sem Nome";
-            const uf = base.uf || "--";
+		      clientes.forEach(cli => {
+		          const base = cli.cadastroBase || {};
+		          const nome = base.nome || tFec("fec_sem_nome", "Sem Nome");
+		          const uf = base.uf || "--";
 
-            const option = document.createElement("option");
-            option.value = cli.id;
-            option.setAttribute("data-uf", uf);
-            option.textContent = `${nome} (${uf})`;
-            select.appendChild(option);
-        });
+		          const option = document.createElement("option");
+		          option.value = cli.id;
+		          option.setAttribute("data-uf", uf);
+		          option.textContent = `${nome} (${uf})`;
+		          select.appendChild(option);
+		      });
+		
+		
+		
     } catch (e) {
         console.error("❌ Erro ao carregar clientes no modal de impostos:", e);
     }
@@ -836,19 +871,19 @@ async function carregarTransportadorasPDV() {
         });
         if (!response.ok) return;
 
-        const lista = await response.json();
-        selectTransp.innerHTML = '<option value="">-- Sem Frete / Retirada no Balcão --</option>';
+		const lista = await response.json();
+		        selectTransp.innerHTML = `<option value="">${tFec("fec_opt_sem_frete_balcao", "-- Sem Frete / Retirada no Balcão --")}</option>`;
 
-        lista.forEach(item => {
-            const base = item.cadastroBase || {};
-            const nome = base.nome || "Sem Nome";
-            const uf = base.uf || "BR";
-            const option = document.createElement("option");
-            option.value = item.id;
-            option.setAttribute("data-uf-transp", uf);
-            option.textContent = `${nome} - Cliente (ID: ${item.id})`;
-            selectTransp.appendChild(option);
-        });
+		        lista.forEach(item => {
+		            const base = item.cadastroBase || {};
+		            const nome = base.nome || tFec("fec_sem_nome", "Sem Nome");
+		            const uf = base.uf || "BR";
+		            const option = document.createElement("option");
+		            option.value = item.id;
+		            option.setAttribute("data-uf-transp", uf);
+		            option.textContent = `${nome} - Cliente (ID: ${item.id})`;
+		            selectTransp.appendChild(option);
+		        });
     } catch (e) {
         console.error("❌ Erro ao carregar transportadoras no modal:", e);
     }
@@ -911,3 +946,8 @@ window.alterarModalidadeFreteSaida = function() {
     blocoTransportadora.style.display = "none";
     transportadora.value = "";
 };
+
+
+
+
+

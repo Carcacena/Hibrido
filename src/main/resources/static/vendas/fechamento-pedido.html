@@ -145,7 +145,7 @@
 <body>
 
     <!-- BOTÃO FIXO NA TELA -->
-    <button id="btnAbrirPainelCaixa" type="button" onclick="togglePainelDoCaixaDirect()" 
+    <button id="btnAbrirPainelCaixa" type="button" onclick="togglePainelDoCaixaDirect()" data-i18n="btn_acoes_flutuante"
             style="position: fixed; top: 90px; right: 25px; z-index: 1999; background: #ff9800; color: #111; border: none; border-radius: 6px; padding: 8px 13px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
         ⚙️ AÇÕES
     </button>
@@ -155,7 +155,7 @@
         
         <!-- TOPO DO CRUD COM O BOTÃO X -->
         <div id="painelCaixaHeader" class="painel-header">
-            <span style="color: #ff9800; font-weight: bold; font-family: monospace;">::: CRUD CAIXA :::</span>
+            <span style="color: #ff9800; font-weight: bold; font-family: monospace;" data-i18n="cx_titulo_crud">::: CRUD CAIXA :::</span>
             <button type="button" onclick="togglePainelDoCaixaDirect()" 
                     style="background: #e74c3c; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; padding: 4px 8px; line-height: 1;">
                 X
@@ -164,12 +164,12 @@
 
         <!-- Todos os botões usam apenas a classe base .btn-menu-vertical -->
         <div class="painel-corpo">
-            <button type="button" class="btn-menu-vertical" onclick="deixarPedidoPendente()">Orçamento (F2)</button>
-            <button type="button" class="btn-menu-vertical" onclick="abrirPainelFechamento()">Fechar Pedido (F10)</button>
-            <button type="button" class="btn-menu-vertical" onclick="limparTelaCupom()">Limpar Cupom</button>
-            <button type="button" class="btn-menu-vertical" onclick="pesquisaCarrinho()">Pesquisa Carrinho</button>
-            <button type="button" class="btn-menu-vertical" onclick="confirmarFaturamentoDefinitivo()">Confirmar Faturamento (F10)</button>
-            <button type="button" class="btn-menu-vertical" onclick="window.location.href='/menu/menu.html'"><u>V</u>oltar</button>
+            <button type="button" class="btn-menu-vertical" onclick="deixarPedidoPendente()" data-i18n="cx_btn_orcamento">Orçamento (F2)</button>
+            <button type="button" class="btn-menu-vertical" onclick="abrirPainelFechamento()" data-i18n="cx_btn_fechar_pedido">Fechar Pedido (F10)</button>
+            <button type="button" class="btn-menu-vertical" onclick="limparTelaCupom()" data-i18n="cx_btn_limpar_cupom">Limpar Cupom</button>
+            <button type="button" class="btn-menu-vertical" onclick="pesquisaCarrinho()" data-i18n="cx_btn_pesquisa_carrinho">Pesquisa Carrinho</button>
+            <button type="button" class="btn-menu-vertical" onclick="confirmarFaturamentoDefinitivo()" data-i18n="cx_btn_confirmar_faturamento">Confirmar Faturamento (F10)</button>
+            <button type="button" class="btn-menu-vertical" onclick="window.location.href='/menu/menu.html'" data-i18n="btn_voltar">⬅ Voltar</button>
         </div>
     </div>
 
@@ -188,3 +188,8 @@
 
 </body>
 </html>
+
+
+
+
+

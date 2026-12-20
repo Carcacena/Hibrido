@@ -4,19 +4,18 @@
 	<!-- Cabeçalho Arrastável -->
 	<div id="modalImpostosHeader"
 		style="padding: 15px 20px 10px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e; position: sticky; top: 0; z-index: 10;">
-		<h2 style="margin:0; font-size: 16px; color: #e67e22; display: flex; align-items: center; gap: 8px;">
+		<h2 style="margin:0; font-size: 16px; color: #e67e22; display: flex; align-items: center; gap: 8px;" data-i18n="imp_vnd_titulo">
 			🧾 Impostos e Clientes (Arraste-me)
 		</h2>
 	</div>
 
-	<!-- Formulário com Inputs Fiscais e Seleção de Cliente -->
 	<!-- Formulário com Inputs Fiscais e Seleção de Cliente -->
 	<div style="padding: 15px 20px;">
 
 	    <!-- CLIENTE -->
 	    <div style="margin-bottom: 15px; border-bottom: 1px dashed #25422e; padding-bottom: 12px;">
 
-	        <label
+	        <label data-i18n="imp_vnd_lbl_cliente"
 	            style="display: block; font-size: 13px; margin-bottom: 4px;
 	                   color: #e67e22; font-weight: bold;">
 	            Selecionar Cliente para o Pedido
@@ -28,37 +27,35 @@
 	                       border: 1px solid #e67e22; background: #ffffff;
 	                       color: #333030; font-weight: bold; cursor: pointer;">
 
-	            <option value="">-- Escolha um Cliente --</option>
+	            <option value="" data-i18n="imp_vnd_opt_cliente">-- Escolha um Cliente --</option>
 
 	        </select>
 	    </div>
 
-
 	    <!-- MODALIDADE DO FRETE -->
 	    <div class="col" style="margin-bottom:10px;">
 
-	        <label>Modalidade do Frete</label>
+	        <label data-i18n="lbl_modalidade_frete">Modalidade do Frete</label>
 
 	        <select id="tipoFrete"
 	                onchange="window.alterarModalidadeFreteSaida()"
 	                style="width:100%; padding:8px; border-radius:4px;
 	                       border:1px solid #ccc;">
 
-	            <option value="">Selecione...</option>
-	            <option value="FOB">FOB - Frete por conta do comprador</option>
-	            <option value="CIF">CIF - Frete por conta do fornecedor</option>
-	            <option value="SEM_FRETE">Sem Frete / Retirada</option>
+	            <option value="" data-i18n="opt_selecione">Selecione...</option>
+	            <option value="FOB" data-i18n="opt_frete_fob">FOB - Frete por conta do comprador</option>
+	            <option value="CIF" data-i18n="opt_frete_cif">CIF - Frete por conta do fornecedor</option>
+	            <option value="SEM_FRETE" data-i18n="opt_sem_frete">Sem Frete / Retirada</option>
 
 	        </select>
 
 	    </div>
 
-
 	    <!-- TRANSPORTADORA - SOMENTE FOB -->
 	    <div id="blocoTransportadoraModalImpostos"
 	         style="display:none; margin-bottom:15px;">
 
-	        <label
+	        <label data-i18n="imp_vnd_lbl_transp"
 	            style="display:block; font-size:13px; margin-bottom:4px;
 	                   color:#e67e22; font-weight:bold;">
 	            Selecionar Transportadora
@@ -69,7 +66,7 @@
 	                       border:1px solid #e67e22; background:#ffffff;
 	                       color:#333030; font-weight:bold; cursor:pointer;">
 
-	            <option value="">-- Escolha uma Transportadora --</option>
+	            <option value="" data-i18n="imp_vnd_opt_transp">-- Escolha uma Transportadora --</option>
 
 	        </select>
 
@@ -77,105 +74,93 @@
 
 		<!-- Bloco ICMS Normal -->
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Base de Cálculo
-				ICMS</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="lbl_bc_icms">Base de Cálculo ICMS</label>
 			<input type="number" step="0.01" id="baseCalculoIcms" placeholder="0.00"
 				oninput="window.calcularImpostoPorAliquota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030; font-weight: bold;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Alíquota ICMS
-				(%)</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_aliq_icms">Alíquota ICMS (%)</label>
 			<input type="number" step="0.1" id="aliquotaIcms" placeholder="0.0"
 				oninput="window.calcularImpostoPorAliquota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030; font-weight: bold;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Valor ICMS</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="lbl_valor_icms">Valor ICMS</label>
 			<input type="number" step="0.01" id="valorIcms" placeholder="0.00"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030; font-weight: bold;">
 		</div>
 
 		<!-- Bloco ICMS Substituição Tributária (ST) -->
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Base de Cálculo ICMS
-				ST</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_bc_st">Base de Cálculo ICMS ST</label>
 			<input type="number" step="0.01" id="baseCalculoIcmsSt" placeholder="0.00"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Valor ICMS ST</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_vl_st">Valor ICMS ST</label>
 			<input type="number" step="0.01" id="valorIcmsSt" placeholder="0.00"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<!-- Bloco de Valores Gerais do Pedido -->
 		<div style="margin-bottom: 12px; border-top: 1px dashed #25422e; padding-top: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Valor Total dos
-				Produtos</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="lbl_valor_total_produtos">Valor Total dos Produtos</label>
 			<input type="number" step="0.01" id="valorTotalProdutos" placeholder="0.00"
 				oninput="window.calcularTotalNota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030; font-weight: bold;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Valor do Frete
-				(+)</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_frete">Valor do Frete (+)</label>
 			<input type="number" step="0.01" id="valorFrete" placeholder="0.00" oninput="window.calcularTotalNota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Valor do Seguro
-				(+)</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_seguro">Valor do Seguro (+)</label>
 			<input type="number" step="0.01" id="valorSeguro" placeholder="0.00" oninput="window.calcularTotalNota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Desconto (-)</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_desconto">Desconto (-)</label>
 			<input type="number" step="0.01" id="valorDesconto" placeholder="0.00" oninput="window.calcularTotalNota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Outras Despesas
-				Acessórias (+)</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_outras">Outras Despesas Acessórias (+)</label>
 			<input type="number" step="0.01" id="outrasDespesasAcessorias" placeholder="0.00"
 				oninput="window.calcularTotalNota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<div style="margin-bottom: 12px;">
-			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;">Valor do IPI (+)</label>
+			<label style="display: block; font-size: 13px; margin-bottom: 4px; color: #bdc3c7;" data-i18n="imp_vnd_lbl_ipi">Valor do IPI (+)</label>
 			<input type="number" step="0.01" id="valorIpi" placeholder="0.00" oninput="window.calcularTotalNota()"
 				style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2c3e50; background: #ffffff; color: #333030;">
 		</div>
 
 		<!-- Resultado Final Destacado -->
 		<div style="margin-bottom: 15px; border-top: 1px solid #25422e; padding-top: 12px;">
-			<label style="display: block; font-size: 14px; margin-bottom: 4px; color: #00ff00; font-weight: bold;">Valor
-				Total da Nota Fiscal</label>
+			<label style="display: block; font-size: 14px; margin-bottom: 4px; color: #00ff00; font-weight: bold;" data-i18n="imp_vnd_lbl_total_nf">Valor Total da Nota Fiscal</label>
 			<input type="number" step="0.01" id="valorTotalNota" placeholder="0.00" readonly
 				style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #00ff00; background: #16281c; font-weight: bold; color: #00ff00; font-size: 16px;">
 		</div>
 
 		<!-- Botões de Ação Dinâmicos -->
-		<button type="button" class="btn-salvar" onclick="window.salvarImpostos()"
+		<button type="button" class="btn-salvar" onclick="window.salvarImpostos()" data-i18n="btn_confirmar_impostos"
 			style="width: 100%; padding: 10px; background: #e67e22; color: #ffffff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.2s;">
 			Confirmar Impostos
 		</button>
 
-		<button type="button" onclick="window.fecharModalImpostos()"
+		<button type="button" onclick="window.fecharModalImpostos()" data-i18n="imp_vnd_btn_fechar"
 			style="width: 100%; margin-top: 8px; padding: 8px; background: #7f8c8d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">
 			Fechar Janela
 		</button>
 	</div>
-	</div>
-	
-	
-	
-	
+</div>

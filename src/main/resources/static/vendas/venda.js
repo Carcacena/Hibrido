@@ -7,6 +7,21 @@ window.API_URL = window.API_URL || (
         : window.location.origin
 );
 
+// Auxiliar seguro de tradução dinâmica para o módulo de Vendas
+function tVnd(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
+
 
 const dadosLoginString = localStorage.getItem("token");
 window.token = window.token || null;
@@ -26,6 +41,12 @@ if (!window.token) {
 
 window.ufOrigemSistemaInstalado = null;
 window.proximaNotaFiscalPrevista = null;
+
+
+
+
+
+
 // Captura o modo vindo da URL: '?modo=categoria', '?modo=produto', etc.
 const urlParams = new URLSearchParams(window.location.search);
 const modoUrl = urlParams.get('modo');
@@ -107,10 +128,12 @@ function renderizarLoteTemporarioInterface() {
     const container = document.getElementById('lista-lote-temporario');
     if (!container) return;
 
-    if (loteTemporarioProdutos.length === 0) {
-        container.innerHTML = `<div class="mensagem-vazia" style="padding: 20px 0; font-size: 13px;">Nenhum item selecionado.</div>`;
-        return;
-    }
+  	
+	
+	if (loteTemporarioProdutos.length === 0) {
+	        container.innerHTML = `<div class="mensagem-vazia" style="padding: 20px 0; font-size: 13px;">${tVnd("vnd_nenhum_item_lote", "Nenhum item selecionado.")}</div>`;
+	        return;
+	    }
 
     let html = `<ul style="list-style: none; padding: 0; margin: 0; color: white; font-size: 13px;">`;
     loteTemporarioProdutos.forEach(item => {
@@ -127,11 +150,13 @@ function renderizarLoteTemporarioInterface() {
 
 // 3. O Botão CONFIRMA descarrega o lote no cupom definitivo lá atrás
 document.addEventListener('click', function(e) {
-    if (e.target && e.target.id === 'btn-confirma-lote-modal') {
-        if (loteTemporarioProdutos.length === 0) {
-            alert("Escolha ao menos um produto antes de confirmar!");
-            return;
-        }
+   	
+		if (e.target && e.target.id === 'btn-confirma-lote-modal') {
+		        if (loteTemporarioProdutos.length === 0) {
+		            alert(tVnd("vnd_alert_escolha_produto", "Escolha ao menos um produto antes de confirmar!"));
+		            return;
+		        }	
+		
 
         // Envia os itens selecionados em lote para o seu 'modulo-cupom.js'
         loteTemporarioProdutos.forEach(item => {
@@ -279,6 +304,8 @@ window.abrirFotoProdutoPDV = async function(prod) {
         modal.id = "modalFotoProdutoPDV";
         modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 15px;";
         modal.innerHTML = `
+		// Dentro do modal.innerHTML (troque o texto do span #msgSemFotoPDV):
+		   <span id="msgSemFotoPDV" style="color: #bdc3c7; font-size: 14px; padding: 15px;">${tVnd("vnd_carregando_img", "Carregando imagem...")}</span>	
             <div style="background: #1e293b; border: 2px solid #3498db; border-radius: 10px; padding: 16px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.8); color: white;">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 8px; margin-bottom: 12px;">
                     <strong id="tituloFotoPDV" style="color: #4af37a; font-size: 14px;"></strong>
@@ -300,36 +327,37 @@ window.abrirFotoProdutoPDV = async function(prod) {
     const msg = document.getElementById("msgSemFotoPDV");
     const codigoExibicao = prod.codigoBarras || prod.id;
 
-    titulo.textContent = `📷 ${prod.nome.toUpperCase()} (Cód: ${codigoExibicao})`;
-    img.style.display = "none";
-    img.src = "";
-    msg.style.display = "block";
-    msg.textContent = "Buscando foto no catálogo...";
-    modal.style.display = "flex";
+	// E nos textos dinâmicos da busca da foto:
+	    titulo.textContent = `📷 ${prod.nome.toUpperCase()} (${tVnd("apv_cod", "Cód:")} ${codigoExibicao})`;
+	    img.style.display = "none";
+	    img.src = "";
+	    msg.style.display = "block";
+	    msg.textContent = tVnd("vnd_buscando_foto", "Buscando foto no catálogo...");
+	    modal.style.display = "flex";
 
-    try {
-        const token = localStorage.getItem("token");
-        const baseApi = window.API_URL || window.location.origin;
-        const resp = await fetch(`${baseApi}/api/midia/produto/${prod.id}`, {
-            headers: token ? { "Authorization": `Bearer ${token}` } : {}
-        });
+	    try {
+	        const token = localStorage.getItem("token");
+	        const baseApi = window.API_URL || window.location.origin;
+	        const resp = await fetch(`${baseApi}/api/midia/produto/${prod.id}`, {
+	            headers: token ? { "Authorization": `Bearer ${token}` } : {}
+	        });
 
-        if (!resp.ok) {
-            msg.textContent = "Este produto ainda não possui foto cadastrada.";
-            return;
-        }
+	        if (!resp.ok) {
+	            msg.textContent = tVnd("vnd_sem_foto", "Este produto ainda não possui foto cadastrada.");
+	            return;
+	        }
 
-        const dados = await resp.json();
-        if (dados && dados.url) {
-            img.src = `${baseApi}${dados.url}`;
-            img.style.display = "block";
-            msg.style.display = "none";
-        } else {
-            msg.textContent = "Este produto ainda não possui foto cadastrada.";
-        }
-    } catch (e) {
-        msg.textContent = "Não foi possível carregar a foto deste produto.";
-    }
+	        const dados = await resp.json();
+	        if (dados && dados.url) {
+	            img.src = `${baseApi}${dados.url}`;
+	            img.style.display = "block";
+	            msg.style.display = "none";
+	        } else {
+	            msg.textContent = tVnd("vnd_sem_foto", "Este produto ainda não possui foto cadastrada.");
+	        }
+	    } catch (e) {
+	        msg.textContent = tVnd("vnd_erro_foto", "Não foi possível carregar a foto deste produto.");
+	    }
 };
 
 

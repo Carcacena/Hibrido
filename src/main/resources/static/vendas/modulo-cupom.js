@@ -1,17 +1,128 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function tCup(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
 window.API_URL = window.API_URL || (
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
         ? "http://localhost:8080"
         : window.location.origin
 );
 
-// Inicia o cupom na memória
 window.itensCupomMemoria = [];
-
-// Gera o número do primeiro pedido ao abrir a Mesa
 window.numeroPedidoAtual = `PED-${Date.now()}`;
 
-// --- 2. O RECEPTOR DO BOTÃO MOVER (ÁRVORE CENTRAL) ---
-// Modificado para NÃO fazer fetch. Ele apenas joga o item no array local e desenha na tela.
 async function adicionarProdutoAoCupom(
     id,
     nome,
@@ -19,51 +130,35 @@ async function adicionarProdutoAoCupom(
     precoVenda,
     precoCusto
 ) {
-
-    console.log(
-        `➡ Adicionando ao cupom local | Produto ID: ${id} | Qtd: ${quantidade}`
-    );
-
     const idLimpo = Number(id);
     const qtdeLimpa = Number(quantidade);
     const precoLimpo = Number(precoVenda);
 
     if (!Number.isFinite(idLimpo) || idLimpo <= 0) {
-        alert("Produto inválido.");
+        alert(tCup("cup_alert_prod_invalido", "Produto inválido."));
         return;
     }
 
     if (!Number.isFinite(qtdeLimpa) || qtdeLimpa <= 0) {
-        alert("Quantidade inválida.");
+        alert(tCup("cup_alert_qtd_invalida", "Quantidade inválida."));
         return;
     }
 
-    /*
-     * Número provisório apenas na memória.
-     * NÃO existe nada no MySQL neste momento.
-     */
     if (!window.numeroPedidoAtual) {
         window.numeroPedidoAtual = `PED-${Date.now()}`;
     }
 
-    const itemExistente =
-        window.itensCupomMemoria.find(
-            item => Number(item.produtoId) === idLimpo
-        );
+    const itemExistente = window.itensCupomMemoria.find(
+        item => Number(item.produtoId) === idLimpo
+    );
 
     if (itemExistente) {
-
         itemExistente.quantidade += qtdeLimpa;
-
-        itemExistente.subtotal =
-            itemExistente.quantidade *
-            itemExistente.precoPraticado;
-
+        itemExistente.subtotal = itemExistente.quantidade * itemExistente.precoPraticado;
     } else {
-
         window.itensCupomMemoria.push({
             produtoId: idLimpo,
-            nome: nome || "Produto",
+            nome: nome || tCup("th_produto", "Produto"),
             quantidade: qtdeLimpa,
             precoPraticado: precoLimpo,
             precoCusto: Number(precoCusto || 0),
@@ -71,26 +166,13 @@ async function adicionarProdutoAoCupom(
         });
     }
 
-	produtoSelecionadoId = null;
-
-	console.log(
-	    "🧠 CUPOM SOMENTE NA MEMÓRIA:",
-	    window.itensCupomMemoria
-	);
-
-	renderizarCupomDaMemoria();
-
-   
+    produtoSelecionadoId = null;
+    renderizarCupomDaMemoria();
 }
 
-
-// 🔍 CARREGA O CARRINHO PENDENTE DO MYSQL VIA REPOSITÓRIO/SERVICE
 async function carregarCarrinhoDoBanco(numeroPedido) {
-    // 1. Pega a URL de contingência do navegador
     const urlServidor = window.API_URL || (typeof API_URL !== 'undefined' ? API_URL : window.location.origin);
     const tokenSeguro = window.token || (typeof token !== 'undefined' ? token : "");
-
-    // 2. Garante o número estável da memória do payload enviado
     const pedidoAtivo = numeroPedido || window.numeroPedidoAtual;
 
     if (!pedidoAtivo) {
@@ -98,10 +180,7 @@ async function carregarCarrinhoDoBanco(numeroPedido) {
         return;
     }
 
-    console.log("🔍 BUSCANDO ITENS DO PEDIDO NO MYSQL:", pedidoAtivo);
-
     try {
-        // 3. ROTA CORRETA: Bate no endpoint novo do Spring Boot por número do pedido
         const response = await fetch(`${urlServidor}/pedido/${pedidoAtivo}`, {
             method: "GET",
             headers: {
@@ -111,9 +190,6 @@ async function carregarCarrinhoDoBanco(numeroPedido) {
 
         if (response.ok) {
             const itensSalvos = await response.json();
-            console.log("📦 ITENS RETORNADOS DO BANCO:", itensSalvos);
-
-            // Ajustado para bater exatamente com os IDs da sua tabela da direita no HTML
             const tbody = document.getElementById("corpoTabelaItens") || document.getElementById("corpoTabelaCupom");
             const divVazia = document.querySelector(".Mesa-vazia-aguardando-itens") || document.getElementById("tabelaItensVazia");
             const labelStatus = document.getElementById("labelStatusCarrinho");
@@ -125,24 +201,22 @@ async function carregarCarrinhoDoBanco(numeroPedido) {
             if (!itensSalvos || itensSalvos.length === 0) {
                 if (divVazia) divVazia.style.display = "block";
                 if (labelStatus) {
-                    labelStatus.textContent = "SEM PEDIDO";
+                    labelStatus.textContent = tCup("vnd_status_sem_pedido", "SEM PEDIDO");
                     labelStatus.className = "status-badge bg-secondary text-white";
                 }
             } else {
                 if (divVazia) divVazia.style.display = "none";
                 if (labelStatus) {
-                    labelStatus.textContent = "1 - EM ANDAMENTO";
+                    labelStatus.textContent = tCup("cup_status_andamento", "1 - EM ANDAMENTO");
                     labelStatus.className = "status-badge status-andamento";
                 }
 
-                // Varre a lista do MySQL e desenha na tela instantaneamente
                 itensSalvos.forEach((item, index) => {
                     const preco = item.precoPraticado || item.preco_praticado || 0;
                     const subtotal = item.quantidade * preco;
                     totalAcumuladoCupom += subtotal;
 
-                    // Mapeamento seguro das chaves relacionais da Entity do Java
-                    const nomeProduto = item.produto && item.produto.nome ? item.produto.nome : (item.nome || 'Produto');
+                    const nomeProduto = item.produto && item.produto.nome ? item.produto.nome : (item.nome || tCup("th_produto", "Produto"));
                     const nomeCliente = item.produto && item.produto.Cliente && item.produto.Cliente.nome ? item.produto.Cliente.nome : 'S/M';
 
                     const tr = document.createElement("tr");
@@ -156,7 +230,6 @@ async function carregarCarrinhoDoBanco(numeroPedido) {
                 });
             }
 
-            // Alimenta a memória global do F10 e sincroniza os dois visores da interface
             window.totalAcumuladoCupom = totalAcumuladoCupom;
 
             const lblTotalVenda = document.getElementById("labelTotalVenda");
@@ -175,17 +248,25 @@ async function carregarCarrinhoDoBanco() {
 }
 
 
-// 🛒 CONVERSA COM O SPRING BOOT: Salva o item da mesa direto na tabela do banco
+
+
+
+
+
+async function carregarCarrinhoDoBanco() {
+    renderizarCupomDaMemoria();
+}
+
 async function adicionarItemNaLista() {
     const clienteId = 1;
     const quantidade = parseFloat(document.getElementById("inputQuantidade").value) || 0;
 
     if (!produtoSelecionadoId) {
-        alert("Clique em uma variação de produto na árvore central primeiro!");
+        alert(tCup("cup_alert_selecione_arvore", "Clique em uma variação de produto na árvore central primeiro!"));
         return;
     }
     if (quantidade <= 0) {
-        alert("Digite uma quantidade válida!");
+        alert(tCup("cup_alert_qtd_invalida", "Quantidade inválida."));
         return;
     }
     if (!window.numeroPedidoAtual) {
@@ -197,19 +278,12 @@ async function adicionarItemNaLista() {
         produto: { id: produtoSelecionadoId },
         quantidade: quantidade,
         precoPraticado: precoPraticadoVenda,
-
         status: 1,
-
         numeroPedido: window.numeroPedidoAtual,
         numero_pedido: window.numeroPedidoAtual
     };
 
-    console.log("PAYLOAD ENVIADO AO CARRINHO:", itemPayload);
-
     try {
-
-        console.log("PAYLOAD CARRINHO:", itemPayload);
-
         const response = await fetch(`${API_URL}/carrinho`, {
             method: "POST",
             headers: {
@@ -220,33 +294,20 @@ async function adicionarItemNaLista() {
         });
 
         if (response.ok) {
-            // Limpa as seleções temporárias para deixar o caixa pronto para o próximo item
             produtoSelecionadoId = null;
             document.getElementById("inputQuantidade").value = "1";
             document.querySelectorAll(".produto-item").forEach(item => item.classList.remove("selecionado"));
-
-            // 🔥 AQUI ESTÁ A CORREÇÃO: Passa o mesmo número que foi salvo no MySQL para a listagem puxar na hora!
             carregarCarrinhoDoBanco(window.numeroPedidoAtual);
-
         } else {
-
-
             const respostaErro = await response.text();
-            console.error("STATUS HTTP:", response.status);
-            console.error("RESPOSTA DO BACKEND:", respostaErro);
-            alert(
-                `Erro ao salvar item no carrinho.\n\n` +
-                `Status: ${response.status}\n` +
-                `Resposta: ${respostaErro || "Sem detalhes do backend."}`
-            );
+            alert(`${tCup("cup_alert_erro_salvar", "Erro ao salvar item no carrinho.")}\n\nStatus: ${response.status}\n${respostaErro || ""}`);
         }
     } catch (erro) {
         console.error("Erro de comunicação com o servidor:", erro);
-        alert("Não foi possível comunicar com o servidor.");
+        alert(tCup("cup_alert_erro_comunicacao", "Não foi possível comunicar com o servidor."));
     }
 }
 
-// LÓGICA COMPLEMENTAR PARA ATUALIZAÇÃO EM LOTE NA MEMÓRIA LOCAL
 function adicionarProdutoAoCupomReal(id, nome, preco, quantidade) {
     if (typeof carrinho === 'undefined') {
         window.carrinho = [];
@@ -260,7 +321,7 @@ function adicionarProdutoAoCupomReal(id, nome, preco, quantidade) {
             produtoId: id,
             nome: nome,
             precoUnitario: preco,
-            quantidade: quantity = quantidade,
+            quantidade: quantidade,
             subtotal: preco * quantidade
         });
     }
@@ -282,17 +343,16 @@ function renderizarCupomDaMemoria() {
     if (window.itensCupomMemoria.length === 0) {
         if (divVazia) divVazia.style.display = "block";
         if (labelStatus) {
-            labelStatus.textContent = "SEM PEDIDO";
+            labelStatus.textContent = tCup("vnd_status_sem_pedido", "SEM PEDIDO");
             labelStatus.className = "status-badge bg-secondary text-white";
         }
     } else {
         if (divVazia) divVazia.style.display = "none";
         if (labelStatus) {
-            labelStatus.textContent = "1 - EM ANDAMENTO";
+            labelStatus.textContent = tCup("cup_status_andamento", "1 - EM ANDAMENTO");
             labelStatus.className = "status-badge status-andamento";
         }
 
-        // Varre o array da memória e desenha as linhas no HTML na hora
         window.itensCupomMemoria.forEach((item, index) => {
             totalAcumuladoCupom += item.subtotal;
 
@@ -310,7 +370,6 @@ function renderizarCupomDaMemoria() {
         });
     }
 
-    // Sincroniza os totais e visores da tela
     window.totalAcumuladoCupom = totalAcumuladoCupom;
     const lblTotalVenda = document.getElementById("labelTotalVenda");
     if (lblTotalVenda) lblTotalVenda.textContent = `R$ ${totalAcumuladoCupom.toFixed(2).replace('.', ',')}`;
@@ -332,30 +391,22 @@ function atualisBadgeContadorCaixa() {
         }
     }
 }
+
 async function deixarPedidoPendente() {
-    if (
-        !window.itensCupomMemoria ||
-        window.itensCupomMemoria.length === 0
-    ) {
-        alert("Não existe pedido em andamento.");
+    if (!window.itensCupomMemoria || window.itensCupomMemoria.length === 0) {
+        alert(tCup("cup_alert_sem_pedido_andamento", "Não existe pedido em andamento."));
         return;
     }
 
     const numeroPedido = window.numeroPedidoAtual;
-
     if (!numeroPedido) {
-        alert("Número do pedido não foi gerado.");
+        alert(tCup("cup_alert_num_nao_gerado", "Número do pedido não foi gerado."));
         return;
     }
 
-    if (!confirm(
-        `Deseja deixar o pedido ${numeroPedido} pendente?`
-    )) {
+    if (!confirm(`${tCup("cup_confirma_pendente_1", "Deseja deixar o pedido")} ${numeroPedido} ${tCup("cup_confirma_pendente_2", "pendente?")}`)) {
         return;
     }
-
-    // O pedido já está gravado no MySQL com status 1.
-    // Não baixa estoque e não grava novamente.
 
     window.itensCupomMemoria = [];
 
@@ -363,23 +414,17 @@ async function deixarPedidoPendente() {
         renderizarCupomDaMemoria();
     }
 
-    const inputQuantidade =
-        document.getElementById("inputQuantidade");
-
+    const inputQuantidade = document.getElementById("inputQuantidade");
     if (inputQuantidade) {
         inputQuantidade.value = "1";
     }
 
-    const labelStatus =
-        document.getElementById("labelStatusCarrinho");
-
+    const labelStatus = document.getElementById("labelStatusCarrinho");
     if (labelStatus) {
-        labelStatus.textContent = "1 - Pendente";
-        labelStatus.className =
-            "status-badge bg-warning text-dark";
+        labelStatus.textContent = tCup("cup_status_pendente", "1 - Pendente");
+        labelStatus.className = "status-badge bg-warning text-dark";
     }
 
-    alert(`Pedido ${numeroPedido} mantido pendente no MySQL.`);
-
+    alert(`${tCup("cup_alert_mantido_pendente_1", "Pedido")} ${numeroPedido} ${tCup("cup_alert_mantido_pendente_2", "mantido pendente no MySQL.")}`);
     window.numeroPedidoAtual = `PED-${Date.now()}`;
 }

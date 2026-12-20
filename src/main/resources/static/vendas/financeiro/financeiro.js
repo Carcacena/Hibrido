@@ -3,6 +3,19 @@
 // ================================================================= -->
 
 let valorBaseOriginalPedido = 0;
+function tFin(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
 
 // Objeto de memória global que guarda as taxas negociadas até o clique no F10
 window.dadosNegociacaoAtual = {
@@ -134,11 +147,16 @@ window.processarFluxoNegociacaoBalcao = function () {
 		       const valorTotalFinalCorrigido = valorParcelaCorrigida * parcelas;
 
 		       // 4. Injeta os resultados finais calibrados nos visores da interface do modal
-		       inputValorFinal.textContent = `R$ ${valorTotalFinalCorrigido.toFixed(2).replace(".", ",")}`;
-		       if (labelParcelamento) {
-		           labelParcelamento.textContent = `${parcelas}x de R$ ${valorParcelaCorrigida.toFixed(2).replace(".", ",")}`;
-		       }
-		
+			   inputValorFinal.textContent = `R$ ${valorTotalFinalCorrigido.toFixed(2).replace(".", ",")}`;
+			       if (labelParcelamento) {
+			           const txtDe = tFin("fin_txt_parcela_de", "de");
+			           let legenda = `${parcelas}x ${txtDe} R$ ${valorParcelaCorrigida.toFixed(2).replace(".", ",")}`;
+			           if (window.descontoManualMesa > 0) {
+			               const txtDesc = tFin("fin_txt_desconto_de", "Desconto de");
+			               legenda += ` (${txtDesc} R$ ${window.descontoManualMesa.toFixed(2).replace(".", ",")})`;
+			           }
+			           labelParcelamento.textContent = legenda;
+			       }
 		
        
         inputValorFinal.textContent = `R$ ${valorTotalFinalCorrigido.toFixed(2).replace(".", ",")}`;
@@ -262,12 +280,13 @@ window.descontoManualMesa = 0.00;
 
 // 🧮 FUNÇÃO RELÂMPAGO DE DESCONTO (Chame no clique do visor se desejar)
 window.aplicarDescontoRapidoMesa = function() {
-    let valorDesconto = prompt(`Digite o valor do DESCONTO em R$:\n(Preço atual do pedido: R$ ${valorBaseOriginalPedido.toFixed(2).replace(".", ",")})`, "1.79");
-    if (valorDesconto !== null) {
-        window.descontoManualMesa = parseFloat(valorDesconto.replace(",", ".")) || 0.00;
-        window.processarFluxoNegociacaoBalcao();
-    }
-};
+	 const msgPrompt = tFin("fin_prompt_desconto", "Digite o valor do DESCONTO em R$:\n(Preço atual do pedido: R$");
+	    let valorDesconto = prompt(`${msgPrompt} ${valorBaseOriginalPedido.toFixed(2).replace(".", ",")})`, "1.79");
+	    if (valorDesconto !== null) {
+	        window.descontoManualMesa = parseFloat(valorDesconto.replace(",", ".")) || 0.00;
+	        window.processarFluxoNegociacaoBalcao();
+	    }
+	};
 
 
 // ================================================================= -->
@@ -344,12 +363,12 @@ window.executarFaturamentoDefinitivoBalcao = function () {
         body: JSON.stringify(window.dadosNegociacaoAtual)
     })
     .then(response => {
-        if (response.ok) {
-            alert("✅ Faturamento Concluído com Sucesso!\nMesa de negociação salva no Contas a Receber.");
-            location.reload();
-        } else {
-            alert("❌ Erro ao enviar os dados de faturamento para o servidor.");
-        }
+		if (response.ok) {
+		           alert(tFin("fin_alert_sucesso", "✅ Faturamento Concluído com Sucesso!\nMesa de negociação salva no Contas a Receber."));
+		           location.reload();
+		       } else {
+		           alert(tFin("fin_alert_erro", "❌ Erro ao enviar os dados de faturamento para o servidor."));
+		       }
     })
     .catch(error => console.error("Erro na persistência:", error));
 };
