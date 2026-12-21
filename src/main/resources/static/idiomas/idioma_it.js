@@ -387,6 +387,49 @@ window.DICIONARIO.it = {
     car_st_desc: "Situación no identificada",
     car_alert_lote_removido: "¡Lote pendiente eliminado con éxito!",
     login_alert_invalido: "Login o password non validi.",
+	
+	// =========================================================================
+	    // 14. FINANZA: DEBITI VERSO FORNITORI & CREDITI VERSO CLIENTI
+	    // =========================================================================
+	    cp_titulo: "💰 Debiti verso Fornitori",
+	    cp_subtitulo: "Storico finanziario — Sistema Magia",
+	    cp_card_aberto: "In Sospeso",
+	    cp_card_vincendo: "In Scadenza",
+	    cp_card_vencido: "Scaduto",
+	    cp_card_pago: "Pagato",
+	    cp_card_cancelado: "Annullato",
+	    cp_opt_todas: "Tutti gli stati",
+	    cp_opt_a_vencer: "Da Scadere",
+	    cp_opt_vincendo: "In Scadenza",
+	    cp_opt_vencido: "Scaduto",
+	    cp_opt_pago: "Pagato",
+	    cp_opt_cancelado: "Annullato",
+	    cp_painel_titulo: "🌳 Storico Titoli",
+	    cp_alert_erro_carregar: "Impossibile caricare i Debiti verso Fornitori.",
+	    cp_nenhum_titulo: "Nessun titolo trovato.",
+	    cp_abrev_nf: "Fatt.",
+	    cp_lbl_saldo: "Saldo:",
+	    cp_btn_confirmar_pag: "Conferma pagamento",
+	    cp_alert_sem_saldo: "Questo titolo non ha saldo da pagare.",
+	    cp_confirma_pag: "Confermi il pagamento di questo titolo?",
+	    cp_lbl_valor: "Importo:",
+	    cp_alert_pag_sucesso: "✅ Pagamento confermato con successo.",
+	    cp_alert_pag_erro: "Impossibile confermare il pagamento.",
+	    cp_confirma_exc_pago: "Confermi l'eliminazione definitiva di questo titolo pagato?",
+	    cp_alert_exc_sucesso: "✅ Titolo pagato eliminato con successo.",
+	    cp_alert_exc_erro: "Impossibile eliminare il titolo.",
+
+	    cr_titulo: "💰 CREDITI VERSO CLIENTI",
+	    cr_card_recebido: "Incassato",
+	    cr_card_devolvido: "Reso",
+	    cr_opt_devolvido: "Reso",
+	    cr_painel_titulo: "🌳 STORICO TITOLI",
+	    cr_alert_erro_carregar: "Impossibile caricare i Crediti verso Clienti.",
+	    cr_btn_excluir: "🗑 Elimina",
+	    cr_confirma_receb: "Confermi l'incasso di questo titolo?"
+	
+	
+	
 };
 
 

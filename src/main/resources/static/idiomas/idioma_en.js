@@ -389,6 +389,49 @@ window.DICIONARIO.en = {
 	 car_st_desc: "Situación no identificada",
 	    car_alert_lote_removido: "¡Lote pendiente eliminado con éxito!",
 		login_alert_invalido: "Invalid username or password.",
+		
+		// =========================================================================
+		    // 14. FINANCIAL: ACCOUNTS PAYABLE & ACCOUNTS RECEIVABLE
+		    // =========================================================================
+		    cp_titulo: "💰 Accounts Payable",
+		    cp_subtitulo: "Financial history — Sistema Magia",
+		    cp_card_aberto: "Open",
+		    cp_card_vincendo: "Due Today",
+		    cp_card_vencido: "Overdue",
+		    cp_card_pago: "Paid",
+		    cp_card_cancelado: "Canceled",
+		    cp_opt_todas: "All statuses",
+		    cp_opt_a_vencer: "Upcoming",
+		    cp_opt_vincendo: "Due Today",
+		    cp_opt_vencido: "Overdue",
+		    cp_opt_pago: "Paid",
+		    cp_opt_cancelado: "Canceled",
+		    cp_painel_titulo: "🌳 Title History",
+		    cp_alert_erro_carregar: "Could not load Accounts Payable.",
+		    cp_nenhum_titulo: "No titles found.",
+		    cp_abrev_nf: "Inv.",
+		    cp_lbl_saldo: "Balance:",
+		    cp_btn_confirmar_pag: "Confirm payment",
+		    cp_alert_sem_saldo: "This title has no balance due.",
+		    cp_confirma_pag: "Confirm payment for this title?",
+		    cp_lbl_valor: "Amount:",
+		    cp_alert_pag_sucesso: "✅ Payment confirmed successfully.",
+		    cp_alert_pag_erro: "Could not confirm payment.",
+		    cp_confirma_exc_pago: "Confirm permanent deletion of this paid title?",
+		    cp_alert_exc_sucesso: "✅ Paid title deleted successfully.",
+		    cp_alert_exc_erro: "Could not delete title.",
+
+		    cr_titulo: "💰 ACCOUNTS RECEIVABLE",
+		    cr_card_recebido: "Received",
+		    cr_card_devolvido: "Returned",
+		    cr_opt_devolvido: "Returned",
+		    cr_painel_titulo: "🌳 TITLE HISTORY",
+		    cr_alert_erro_carregar: "Could not load Accounts Receivable.",
+		    cr_btn_excluir: "🗑 Delete",
+		    cr_confirma_receb: "Confirm receipt for this title?"	
+		
+		
+		
 	};	
 
 

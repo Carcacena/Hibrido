@@ -62,59 +62,54 @@ const API_URL =
     }
 );
 
+function tCP(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
+function traduzirSituacaoCP(situacao) {
+    const sit = (situacao || "").toUpperCase().trim();
+    if (sit === "A VENCER") return tCP("cp_opt_a_vencer", "A Vencer");
+    if (sit === "VINCENDO") return tCP("cp_opt_vincendo", "Vincendo");
+    if (sit === "VENCIDO") return tCP("cp_opt_vencido", "Vencido");
+    if (sit === "PAGO") return tCP("cp_opt_pago", "Pago");
+    if (sit === "DEVOLVIDO" || sit === "CANCELADO") return tCP("cp_opt_cancelado", "Cancelado");
+    return situacao;
+}
+
 async function carregarContasPagar() {
-
     try {
-
-        const response =
-            await fetch(
-                `${API_URL}/contas-pagar`,
-                {
-                    headers: {
-                        "Authorization":
-                            `Bearer ${token}`
-                    }
-                }
-            );
+        const response = await fetch(`${API_URL}/contas-pagar`, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
 
         if (!response.ok) {
-
-            throw new Error(
-                `HTTP ${response.status}`
-            );
+            throw new Error(`HTTP ${response.status}`);
         }
 
-		listaContasPagar =
-		           await response.json();
-
-		       console.log(
-		           "🔥 TITULOS RECEBIDOS DO BACKEND:",
-		           listaContasPagar
-		       );
-
-		       aplicarFiltros();
-
-		atualizarResumo(
-		    listaContasPagar
-		);
-
-		montarArvore(
-		    listaContasPagar
-		);
+        listaContasPagar = await response.json();
+        aplicarFiltros();
+        atualizarResumo(listaContasPagar);
+        montarArvore(listaContasPagar);
 
     } catch (erro) {
-
-        console.error(
-            "Erro ao carregar contas:",
-            erro
-        );
-
-        alert(
-            "Não foi possível carregar " +
-            "o Contas a Pagar."
-        );
+        console.error("Erro ao carregar contas:", erro);
+        alert(tCP("cp_alert_erro_carregar", "Não foi possível carregar o Contas a Pagar."));
     }
 }
+
+
+
 
 function aplicarFiltros() {
 
@@ -163,288 +158,145 @@ function aplicarFiltros() {
     montarArvore(filtrados);
 }
 function montarArvore(lista) {
-
-    const container =
-        document.getElementById(
-            "arvoreContas"
-        );
-
+    const container = document.getElementById("arvoreContas");
     container.innerHTML = "";
 
     if (!lista.length) {
-
-        container.innerHTML =
-            `
-            <div style="
-                text-align:center;
-                color:#bdc3c7;
-                padding:40px;">
-                Nenhum título encontrado.
-            </div>
-            `;
-
+        container.innerHTML = `<div style="text-align:center; color:#bdc3c7; padding:40px;">${tCP("cp_nenhum_titulo", "Nenhum título encontrado.")}</div>`;
         return;
     }
 
-	const fornecedores = {};
-	
+    const fornecedores = {};
+
     lista.forEach(conta => {
-
-        const chaveFornecedor =
-            `${conta.fornecedorId}|${conta.fornecedorNome}`;
-
+        const chaveFornecedor = `${conta.fornecedorId}|${conta.fornecedorNome}`;
         if (!fornecedores[chaveFornecedor]) {
             fornecedores[chaveFornecedor] = {};
         }
 
-        const chaveNota =
-            `${conta.numeroNotaFiscal}|${conta.serie}`;
-
+        const chaveNota = `${conta.numeroNotaFiscal}|${conta.serie}`;
         if (!fornecedores[chaveFornecedor][chaveNota]) {
             fornecedores[chaveFornecedor][chaveNota] = [];
         }
 
-        fornecedores[chaveFornecedor][chaveNota]
-            .push(conta);
+        fornecedores[chaveFornecedor][chaveNota].push(conta);
     });
 
-    Object
-    .keys(fornecedores)
-    .sort()
-    .forEach(chaveFornecedor => {
+    Object.keys(fornecedores).sort().forEach(chaveFornecedor => {
+        const [, fornecedorNome] = chaveFornecedor.split("|");
 
-        const [
-,
-            fornecedorNome
-        ] = chaveFornecedor.split("|");
+        const blocoFornecedor = document.createElement("div");
+        blocoFornecedor.className = "fornecedor";
 
-        const blocoFornecedor =
-            document.createElement("div");
+        const cabecalhoFornecedor = document.createElement("div");
+        cabecalhoFornecedor.className = "fornecedor-cabecalho";
+        cabecalhoFornecedor.innerHTML = `▶ 👤 ${fornecedorNome}`;
 
-        blocoFornecedor.className =
-            "fornecedor";
+        const corpoFornecedor = document.createElement("div");
+        corpoFornecedor.style.display = "none";
 
-        const cabecalhoFornecedor =
-            document.createElement("div");
+        cabecalhoFornecedor.onclick = () => {
+            const aberto = corpoFornecedor.style.display !== "none";
+            corpoFornecedor.style.display = aberto ? "none" : "block";
+            cabecalhoFornecedor.innerHTML = `${aberto ? "▶" : "▼"} 👤 ${fornecedorNome}`;
+        };
 
-        cabecalhoFornecedor.className =
-            "fornecedor-cabecalho";
+        Object.keys(fornecedores[chaveFornecedor]).sort().forEach(chaveNota => {
+            const [nota, serie] = chaveNota.split("|");
 
-        cabecalhoFornecedor.innerHTML =
-            `▶ 👤 ${fornecedorNome}`;
+            const blocoNota = document.createElement("div");
+            blocoNota.className = "nota";
 
-        const corpoFornecedor =
-            document.createElement("div");
+            const cabecalhoNota = document.createElement("div");
+            cabecalhoNota.className = "nota-cabecalho";
+            cabecalhoNota.innerHTML = `▶ ${tCP("cp_abrev_nf", "NF")} ${nota} / ${serie}`;
 
-        corpoFornecedor.style.display =
-            "none";
+            const corpoParcelas = document.createElement("div");
+            corpoParcelas.className = "parcelas";
+            corpoParcelas.style.display = "none";
 
-        cabecalhoFornecedor.onclick =
-            () => {
-
-                const aberto =
-                    corpoFornecedor.style.display
-                    !== "none";
-
-                corpoFornecedor.style.display =
-                    aberto
-                    ? "none"
-                    : "block";
-
-                cabecalhoFornecedor.innerHTML =
-                    `${aberto ? "▶" : "▼"} ` +
-                    `👤 ${fornecedorNome}`;
+            cabecalhoNota.onclick = () => {
+                const aberto = corpoParcelas.style.display !== "none";
+                corpoParcelas.style.display = aberto ? "none" : "block";
+                cabecalhoNota.innerHTML = `${aberto ? "▶" : "▼"} ${tCP("cp_abrev_nf", "NF")} ${nota} / ${serie}`;
             };
 
-        Object
-        .keys(fornecedores[chaveFornecedor])
-        .sort()
-        .forEach(chaveNota => {
-
-            const [
-                nota,
-                serie
-            ] =
-                chaveNota.split("|");
-
-            const blocoNota =
-                document.createElement("div");
-
-            blocoNota.className =
-                "nota";
-
-            const cabecalhoNota =
-                document.createElement("div");
-
-            cabecalhoNota.className =
-                "nota-cabecalho";
-
-            cabecalhoNota.innerHTML =
-                `▶ NF ${nota} / ${serie}`;
-
-            const corpoParcelas =
-                document.createElement("div");
-
-            corpoParcelas.className =
-                "parcelas";
-
-            corpoParcelas.style.display =
-                "none";
-
-            cabecalhoNota.onclick =
-                () => {
-
-                    const aberto =
-                        corpoParcelas.style.display
-                        !== "none";
-
-                    corpoParcelas.style.display =
-                        aberto
-                        ? "none"
-                        : "block";
-
-                    cabecalhoNota.innerHTML =
-                        `${aberto ? "▶" : "▼"} ` +
-                        `NF ${nota} / ${serie}`;
-                };
-
             fornecedores[chaveFornecedor][chaveNota]
-            .sort(
-                (a, b) =>
-                a.numeroParcela -
-                b.numeroParcela
-            )
-            .forEach(conta => {
+                .sort((a, b) => a.numeroParcela - b.numeroParcela)
+                .forEach(conta => {
+                    corpoParcelas.appendChild(criarLinhaParcela(conta));
+                });
 
-                corpoParcelas.appendChild(
-                    criarLinhaParcela(conta)
-                );
-            });
-
-            blocoNota.appendChild(
-                cabecalhoNota
-            );
-
-            blocoNota.appendChild(
-                corpoParcelas
-            );
-
-            corpoFornecedor.appendChild(
-                blocoNota
-            );
+            blocoNota.appendChild(cabecalhoNota);
+            blocoNota.appendChild(corpoParcelas);
+            corpoFornecedor.appendChild(blocoNota);
         });
 
-        blocoFornecedor.appendChild(
-            cabecalhoFornecedor
-        );
-
-        blocoFornecedor.appendChild(
-            corpoFornecedor
-        );
-
-        container.appendChild(
-            blocoFornecedor
-        );
+        blocoFornecedor.appendChild(cabecalhoFornecedor);
+        blocoFornecedor.appendChild(corpoFornecedor);
+        container.appendChild(blocoFornecedor);
     });
 }
 
 function criarLinhaParcela(conta) {
+    const situacaoExibicao = traduzirSituacaoCP(conta.situacao);
+    const linha = document.createElement("div");
+    linha.className = "parcela";
 
-    const linha =
-        document.createElement("div");
-
-    linha.className =
-        "parcela";
-
-    const classeStatus =
-        conta.situacao
-        .replaceAll(" ", "-");
+    const classeStatus = conta.situacao.replaceAll(" ", "-");
 
     linha.innerHTML = `
-
         <div>
-            ${conta.numeroParcela}/
-            ${conta.totalParcelas}
+            ${conta.numeroParcela}/${conta.totalParcelas}
         </div>
 
         <div>
-            ${formatarData(
-                conta.dataVencimento
-            )}
+            ${formatarData(conta.dataVencimento)}
         </div>
 
         <div class="valor">
-            ${formatarMoeda(
-                conta.valorParcela
-            )}
+            ${formatarMoeda(conta.valorParcela)}
         </div>
 
         <div>
-            Saldo:
-            ${formatarMoeda(
-                conta.saldo
-            )}
-        </div>
-
-        <div>
-            <span
-                class="status ${classeStatus}">
-                ${conta.situacao}
-            </span>
-        </div>
-
+		
 		<div>
-		          ${
-		              conta.situacao === "PAGO"
-		              ?
-		              `
-		              <button
-		                  class="btn-excluir"
-		                  onclick="excluirTituloPago(${conta.id})">
-		                  🗑 Enviar para Lixeira
-		              </button>
-		              `
-		              :
-		              conta.situacao !== "Cancelado"
-		              ?
-		              `
-		              <button
-		                  class="btn-baixar"
-		                  onclick="baixarTitulo(
-		                      ${conta.id},
-		                      ${conta.saldo}
-		                  )">
-		                  Confirmar pagamento
-		              </button>
-		              `
-		              :
-		              ""
-		          }
+		          ${tCP("cp_lbl_saldo", "Saldo:")} ${formatarMoeda(conta.saldo)}
+		      </div>
 		
 		
-		
+        </div>
+
+        <div>
+		<span class="status ${classeStatus}">
+		                ${situacaoExibicao}
+		            </span>
+        </div>
+
+        <div>
+            ${conta.situacao === "PAGO"
+            ? `<button class="btn-excluir" onclick="excluirTituloPago(${conta.id})">${tCP("dev_btn_lixeira", "🗑 Enviar para Lixeira")}</button>`
+            : conta.situacao !== "Cancelado"
+                ? `<button class="btn-baixar" onclick="baixarTitulo(${conta.id}, ${conta.saldo})">${tCP("cp_btn_confirmar_pag", "Confirmar pagamento")}</button>`
+                : ""
+        }
+        </div>
     `;
 
     return linha;
 }
 
 async function baixarTitulo(id, saldo) {
+    const valor = Number(saldo || 0);
 
-    const valor =
-        Number(saldo || 0);
-
-    if (
-        !Number.isFinite(valor) ||
-        valor <= 0
-    ) {
-        alert("Este título não possui saldo para pagamento.");
+    if (!Number.isFinite(valor) || valor <= 0) {
+        alert(tCP("cp_alert_sem_saldo", "Este título não possui saldo para pagamento."));
         return;
     }
 
     const confirmar = confirm(
-       "Confirma o pagamento deste título?\n\n" +
-        "Valor: " +
-        formatarMoeda(valor)
+        `${tCP("cp_confirma_pag", "Confirma o pagamento deste título?")}\n\n` +
+        `${tCP("cp_lbl_valor", "Valor:")} ${formatarMoeda(valor)}`
     );
 
     if (!confirmar) {
@@ -452,58 +304,32 @@ async function baixarTitulo(id, saldo) {
     }
 
     try {
-
-        const response =
-            await fetch(
-                `${API_URL}/contas-pagar/${id}/baixar`,
-                {
-                    method: "PUT",
-
-                    headers: {
-                        "Content-Type":
-                            "application/json",
-
-                        "Authorization":
-                            `Bearer ${token}`
-                    },
-
-                    body:
-                        JSON.stringify({
-                            valorPago: valor
-                        })
-                }
-            );
+        const response = await fetch(`${API_URL}/contas-pagar/${id}/baixar`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({ valorPago: valor })
+        });
 
         if (!response.ok) {
-
-            const erro =
-                await response.text();
-
+            const erro = await response.text();
             throw new Error(erro);
         }
 
-        alert(
-            "✅ Pagamento confirmado com sucesso."
-        );
-		
-		await carregarContasPagar();
-
-    
+        alert(tCP("cp_alert_pag_sucesso", "✅ Pagamento confirmado com sucesso."));
+        await carregarContasPagar();
 
     } catch (erro) {
-
         console.error(erro);
-
-        alert(
-            "Não foi possível confirmar o pagamento."
-        );
+        alert(tCP("cp_alert_pag_erro", "Não foi possível confirmar o pagamento."));
     }
 }
 
 async function excluirTituloPago(id) {
-
     const confirmar = confirm(
-        "Confirma a exclusão definitiva deste título pago?"
+        tCP("cp_confirma_exc_pago", "Confirma a exclusão definitiva deste título pago?")
     );
 
     if (!confirmar) {
@@ -511,35 +337,24 @@ async function excluirTituloPago(id) {
     }
 
     try {
-
-        const response = await fetch(
-            `${API_URL}/contas-pagar/${id}`,
-            {
-                method: "DELETE",
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
+        const response = await fetch(`${API_URL}/contas-pagar/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${token}`
             }
-        );
+        });
 
         if (!response.ok) {
-
             const erro = await response.text();
-
             throw new Error(erro);
         }
 
-        alert("✅ Título pago excluído com sucesso.");
-
+        alert(tCP("cp_alert_exc_sucesso", "✅ Título pago excluído com sucesso."));
         await carregarContasPagar();
 
     } catch (erro) {
-
         console.error(erro);
-
-        alert(
-            "Não foi possível excluir o título."
-        );
+        alert(tCP("cp_alert_exc_erro", "Não foi possível excluir o título."));
     }
 }
 
