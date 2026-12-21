@@ -43,8 +43,8 @@ async function carregarLixeira() {
         const modulosConfig = [
             { codigo: "CONTAS_RECEBER", titulo: "📁 CONTAS A RECEBER" },
             { codigo: "CONTAS_PAGAR",   titulo: "📁 CONTAS A PAGAR" },
-            { codigo: "ENTRADA",        titulo: "📁 ENTRADAS DE MERCADORIA" },
-            { codigo: "SAIDA",          titulo: "📁 SAÍDAS / CARRINHO" },
+            { codigo: "ENTRADA",        titulo: "📁 ENTRADAS DE MERCADORIA / DEVOLUÇÃO" },
+            { codigo: "SAIDA",          titulo: "📁 SAÍDAS / CARRINHO / DEVOLUÇÃO" },
         ];
 
         modulosConfig.forEach(mod => {
