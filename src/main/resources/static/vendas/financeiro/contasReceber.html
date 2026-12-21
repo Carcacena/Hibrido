@@ -352,8 +352,7 @@
 </head>
 
 
-
-
+<body>
 
 	<div class="pagina">
 
@@ -361,18 +360,17 @@
 
 			<div>
 
-				<div class="titulo">
+				<div class="titulo" data-i18n="cr_titulo">
 					💰 CONTAS A RECEBER
 				</div>
 
-				<div class="subtitulo">
-					Histórico financeiro —
-					Sistema Magia
+				<div class="subtitulo" data-i18n="cp_subtitulo">
+					Histórico financeiro — Sistema Magia
 				</div>
 
 			</div>
 
-			<button class="btn-voltar" onclick="voltarMenu()">
+			<button class="btn-voltar" onclick="voltarMenu()" data-i18n="btn_voltar">
 				← Voltar
 			</button>
 
@@ -381,35 +379,35 @@
 		<div class="cards">
 
 			<div class="card">
-				<small>Em Aberto</small>
+				<small data-i18n="cp_card_aberto">Em Aberto</small>
 				<strong id="cardAberto">
 					R$ 0,00
 				</strong>
 			</div>
 
 			<div class="card">
-				<small>Vincendo</small>
+				<small data-i18n="cp_card_vincendo">Vincendo</small>
 				<strong id="cardVincendo">
 					R$ 0,00
 				</strong>
 			</div>
 
 			<div class="card">
-				<small>Vencido</small>
+				<small data-i18n="cp_card_vencido">Vencido</small>
 				<strong id="cardVencido">
 					R$ 0,00
 				</strong>
 			</div>
 
 			<div class="card">
-				<small>Recebido</small>
+				<small data-i18n="cr_card_recebido">Recebido</small>
 				<strong id="cardPago">
 					R$ 0,00
 				</strong>
 			</div>
 
 			<div class="card">
-				<small>Devolvido</small>
+				<small data-i18n="cr_card_devolvido">Devolvido</small>
 				<strong id="cardDevolvido">
 					R$ 0,00
 				</strong>
@@ -419,31 +417,29 @@
 
 		<div class="filtros">
 
-
-
 			<select id="filtroSituacao">
 
-				<option value="">
+				<option value="" data-i18n="cp_opt_todas">
 					Todas situações
 				</option>
 
-				<option value="A VENCER">
+				<option value="A VENCER" data-i18n="cp_opt_a_vencer">
 					A Vencer
 				</option>
 
-				<option value="VINCENDO">
+				<option value="VINCENDO" data-i18n="cp_opt_vincendo">
 					Vincendo
 				</option>
 
-				<option value="VENCIDO">
+				<option value="VENCIDO" data-i18n="cp_opt_vencido">
 					Vencido
 				</option>
 
-				<option value="PAGO">
+				<option value="PAGO" data-i18n="cp_opt_pago">
 					Pago
 				</option>
 
-				<option value="DEVOLVIDO">
+				<option value="DEVOLVIDO" data-i18n="cr_opt_devolvido">
 					Devolvido
 				</option>
 
@@ -457,7 +453,7 @@
 
 		<div class="painel">
 
-			<div class="painel-titulo">
+			<div class="painel-titulo" data-i18n="cr_painel_titulo">
 				🌳 HISTÓRICO DE TÍTULOS
 			</div>
 
@@ -467,9 +463,29 @@
 		</div>
 
 	</div>
-	<script src="/vendas/financeiro/contasReceber.js"></script>
 
+	<script src="/idiomas/idioma_pt.js"></script>
+	<script src="/idiomas/idioma_it.js"></script>
+	<script src="/idiomas/idioma_es.js"></script>
+	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/funcoes_idioma.js"></script>
+	<script src="/vendas/financeiro/contasReceber.js"></script>
 
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
