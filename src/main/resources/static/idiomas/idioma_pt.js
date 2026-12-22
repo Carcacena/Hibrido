@@ -26,14 +26,18 @@ window.DICIONARIO.pt = {
     // =========================================================================
     // 2. BOTÕES PADRÃO DO SISTEMA
     // =========================================================================
-    btn_salvar: "Salvar",
-    btn_incluir: "<u>I</u>ncluir",
-    btn_alterar: "<u>A</u>lterar",
-    btn_excluir: "<u>E</u>xcluir",
-    btn_voltar: "⬅ Voltar",
-    btn_fechar: "Fechar",
-    btn_x_fechar: "X Fechar",
-    opt_selecione: "Selecione...",
+	// =========================================================================
+	    // 2. BOTÕES PADRÃO DO SISTEMA
+	    // =========================================================================
+	    btn_salvar: "Salvar",
+	    btn_incluir: "<u>I</u>ncluir",
+	    btn_alterar: "<u>A</u>lterar",
+	    btn_excluir: "<u>E</u>xcluir",
+	    btn_voltar: "<u>V</u>oltar",
+	    btn_voltar_seta: "⬅ Voltar",
+	    btn_fechar: "Fechar",
+	    btn_x_fechar: "X Fechar",
+	    opt_selecione: "Selecione...",
 
     // =========================================================================
     // 3. CADASTRO DE FORNECEDORES
@@ -54,14 +58,14 @@ window.DICIONARIO.pt = {
     lbl_cidade: "Cidade",
     btn_salvar_fornecedor: "Salvar Fornecedor",
 
-    // =========================================================================
-    // 4. ORIGEM DO SISTEMA
-    // =========================================================================
-    titulo_ger_origem: "👥 Gerenciamento do Sistema",
-    titulo_cad_origem: "Cadastrar Origem",
-    titulo_lista_origem: "Origem Cadastradas",
-    lbl_tipo_origem: "Tipo de Origem :",
-    lbl_pais_moeda: "País / Moeda",
+  	// =========================================================================
+	    // 4. ORIGEM DO SISTEMA
+	    // =========================================================================
+	    titulo_ger_origem: "👥 Gerenciamento do Sistema",
+	    titulo_cad_origem: "Cadastrar Origem",
+	    titulo_lista_origem: "Origens Cadastradas",
+	    lbl_tipo_origem: "Tipo de Origem:",
+	 lbl_pais_moeda: "País / Moeda",
     lbl_nota_fiscal: "Nota Fiscal",
     lbl_serie_nf: "Série NF",
     lbl_origem_ativa: "Origem Ativa",
@@ -96,15 +100,14 @@ window.DICIONARIO.pt = {
     menu_adm_lixeira: "🗑️ Lixeira",
     menu_sair: "❌ Sair do Sistema",
 
-    // =========================================================================
-    // 6. CADASTRO DE CLIENTES
-    // =========================================================================
-    titulo_ger_cliente: "👥 Gerenciamento de Clientes",
-    titulo_cad_cliente: "Cadastrar Cliente",
-    titulo_lista_cliente: "Clientes Cadastrados",
-    lbl_tipo_cliente: "Tipo de Cliente :",
-    btn_salvar_cliente: "Salvar Cliente",
-
+	// =========================================================================
+	    // 6. CADASTRO DE CLIENTES
+	    // =========================================================================
+	    titulo_ger_cliente: "👥 Gerenciamento de Clientes",
+	    titulo_cad_cliente: "Cadastrar Cliente",
+	    titulo_lista_cliente: "Clientes Cadastrados",
+	    lbl_tipo_cliente: "Tipo de Cliente:",
+	    btn_salvar_cliente: "Salvar Cliente",
     // =========================================================================
     // 7. GERENCIAMENTO DE PRODUTOS & CATEGORIAS & APV
     // =========================================================================
@@ -461,8 +464,46 @@ window.DICIONARIO.pt = {
 	       cr_painel_titulo: "🌳 HISTÓRICO DE TÍTULOS",
 	       cr_alert_erro_carregar: "Não foi possível carregar o Contas a Receber.",
 	       cr_btn_excluir: "🗑 Excluir",
-	       cr_confirma_receb: "Confirma o recebimento deste título?"
-	   };
+	       cr_confirma_receb: "Confirma o recebimento deste título?",
+	 
+
+		   // =========================================================================
+		       // 15. RELATÓRIOS GERENCIAIS & ESCRITURAÇÃO FISCAL
+		       // =========================================================================
+		       rel_esc_titulo: "🧾 Escrituração Fiscal",
+		       rel_esc_subtitulo: "Livro Registro de Apuração de Impostos",
+		       rel_esc_btn_gerar: "📊 Gerar Relatório Consolidado (PDF)",
+		       rel_esc_btn_voltar: "⬅️ Voltar ao Menu",
+		       rel_esc_info: "Emissão em lote via processamento nativo 🛡️",
+		       rel_esc_alert_periodo: "Por favor, selecione o período completo.",
+		       rel_esc_alert_ordem: "A data inicial não pode ser maior que a data final.",
+
+		       rel_painel_titulo: "📊 Relatórios Gerenciais (PDF)",
+		       rel_painel_subtitulo: "🧾 Módulos Fiscais, Compras & Vendas",
+		       rel_sub_entradas: "📥 Painel Gerencial de Entradas (Notas Fiscais de Compra)",
+		       rel_sub_saidas: "🛒 Painel Gerencial de Saídas (Pedidos de Venda do Caixa)",
+		       rel_sub_produtos: "📦 Relatórios de Produtos & Estoque",
+		       rel_btn_danfe_entrada: "🖨️ DANFE Consolidada - Entrada de Produtos (PDF)",
+		       rel_btn_danfe_saida: "🖨️ DANFE Consolidada - Saída de Produtos (PDF)",
+		       rel_btn_voltar_menu: "⬅️ Voltar ao Menu Principal",
+
+		       rel_prod_btn_mim: "📋 MIM - Mapa de Inventário de Mercadorias",
+		       rel_prod_btn_mgc: "📈 MGC - Mapa Gerencial de Compras",
+		       rel_mim_modal_titulo: "📋 Filtro do Inventário (MIM)",
+		       rel_mim_modal_desc: "Selecione quais produtos devem constar no relatório PDF:",
+		       rel_mim_com_estoque: "📦 Produtos Com Estoque (> 0)",
+		       rel_mim_sem_estoque: "⚠️ Produtos Sem Estoque (Zerados)",
+		       rel_mim_todos: "📊 Todos os Produtos (Completo)",
+
+		       rel_js_buscando_notas: "Buscando notas no MySQL...",
+		       rel_js_nenhuma_nota: "-- NENHUMA NOTA ENCONTRADA NO PERÍODO --",
+		       rel_js_selecione_nota: "-- SELECIONE UMA NOTA FISCAL --",
+		       rel_js_alert_sel_nota: "⚠️ Por favor, selecione uma Nota Fiscal na lista antes de imprimir!",
+		       rel_js_buscando_pedidos: "Buscando pedidos no MySQL...",
+		       rel_js_nenhum_pedido: "-- NENHUM PEDIDO ENCONTRADO NO PERÍODO --",
+		       rel_js_selecione_pedido: "-- SELECIONE UM PEDIDO DE VENDA --",
+		       rel_js_alert_sel_pedido: "⚠️ Por favor, selecione um Pedido de Venda na lista antes de imprimir!",
+		   };
 
 	
 	

@@ -428,11 +428,52 @@ window.DICIONARIO.en = {
 		    cr_painel_titulo: "🌳 TITLE HISTORY",
 		    cr_alert_erro_carregar: "Could not load Accounts Receivable.",
 		    cr_btn_excluir: "🗑 Delete",
-		    cr_confirma_receb: "Confirm receipt for this title?"	
+		    cr_confirma_receb: "Confirm receipt for this title?",	
+			
+			
+			
+			 // =========================================================================
+			    // 15. MANAGEMENT REPORTS & TAX BOOKKEEPING
+			    // =========================================================================
+			    rel_esc_titulo: "🧾 Tax Bookkeeping",
+			    rel_esc_subtitulo: "Tax Assessment Registry Book",
+			    rel_esc_btn_gerar: "📊 Generate Consolidated Report (PDF)",
+			    rel_esc_btn_voltar: "⬅️ Back to Menu",
+			    rel_esc_info: "Batch issuance via native processing 🛡️",
+			    rel_esc_alert_periodo: "Please select the complete date range.",
+			    rel_esc_alert_ordem: "Start date cannot be later than end date.",
+
+			    rel_painel_titulo: "📊 Management Reports (PDF)",
+			    rel_painel_subtitulo: "🧾 Tax, Purchasing & Sales Modules",
+			    rel_sub_entradas: "📥 Inbound Management Panel (Purchase Invoices)",
+			    rel_sub_saidas: "🛒 Outbound Management Panel (POS Sales Orders)",
+			    rel_sub_produtos: "📦 Products & Inventory Reports",
+			    rel_btn_danfe_entrada: "🖨️ Consolidated Document - Product Inbound (PDF)",
+			    rel_btn_danfe_saida: "🖨️ Consolidated Document - Product Outbound (PDF)",
+			    rel_btn_voltar_menu: "⬅️ Back to Main Menu",
+
+			    rel_prod_btn_mim: "📋 MIM - Merchandise Inventory Map",
+			    rel_prod_btn_mgc: "📈 MGC - Purchasing Management Map",
+			    rel_mim_modal_titulo: "📋 Inventory Filter (MIM)",
+			    rel_mim_modal_desc: "Select which products should appear in the PDF report:",
+			    rel_mim_com_estoque: "📦 Products In Stock (> 0)",
+			    rel_mim_sem_estoque: "⚠️ Out of Stock Products (Zero)",
+			    rel_mim_todos: "📊 All Products (Complete)",
+
+			    rel_js_buscando_notas: "Searching invoices in database...",
+			    rel_js_nenhuma_nota: "-- NO INVOICES FOUND IN PERIOD --",
+			    rel_js_selecione_nota: "-- SELECT AN INVOICE --",
+			    rel_js_alert_sel_nota: "⚠️ Please select an Invoice from the list before printing!",
+			    rel_js_buscando_pedidos: "Searching orders in database...",
+			    rel_js_nenhum_pedido: "-- NO ORDERS FOUND IN PERIOD --",
+			    rel_js_selecione_pedido: "-- SELECT A SALES ORDER --",
+			    rel_js_alert_sel_pedido: "⚠️ Please select a Sales Order from the list before printing!",
+				
+			};
 		
 		
 		
-	};	
+	
 
 
 

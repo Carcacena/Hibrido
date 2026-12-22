@@ -426,12 +426,50 @@ window.DICIONARIO.it = {
 	    cr_painel_titulo: "🌳 STORICO TITOLI",
 	    cr_alert_erro_carregar: "Impossibile caricare i Crediti verso Clienti.",
 	    cr_btn_excluir: "🗑 Elimina",
-	    cr_confirma_receb: "Confermi l'incasso di questo titolo?"
-	
-	
-	
-};
+	    cr_confirma_receb: "Confermi l'incasso di questo titolo?",
+		
+		
+		  // =========================================================================
+		    // 15. REPORT GESTIONALI & CONTABILITÀ FISCALE
+		    // =========================================================================
+		    rel_esc_titulo: "🧾 Contabilità Fiscale",
+		    rel_esc_subtitulo: "Registro Liquidazione Imposte",
+		    rel_esc_btn_gerar: "📊 Genera Report Consolidato (PDF)",
+		    rel_esc_btn_voltar: "⬅️ Torna al Menu",
+		    rel_esc_info: "Emissione massiva tramite elaborazione nativa 🛡️",
+		    rel_esc_alert_periodo: "Per favore, seleziona il periodo completo.",
+		    rel_esc_alert_ordem: "La data iniziale non può essere successiva alla data finale.",
 
+		    rel_painel_titulo: "📊 Report Gestionali (PDF)",
+		    rel_painel_subtitulo: "🧾 Moduli Fiscali, Acquisti e Vendite",
+		    rel_sub_entradas: "📥 Pannello Gestionale Carichi (Fatture di Acquisto)",
+		    rel_sub_saidas: "🛒 Pannello Gestionale Uscite (Ordini di Vendita Cassa)",
+		    rel_sub_produtos: "📦 Report Prodotti e Giacenze",
+		    rel_btn_danfe_entrada: "🖨️ Documento Consolidato - Carico Prodotti (PDF)",
+		    rel_btn_danfe_saida: "🖨️ Documento Consolidato - Uscita Prodotti (PDF)",
+		    rel_btn_voltar_menu: "⬅️ Torna al Menu Principale",
+
+		    rel_prod_btn_mim: "📋 MIM - Mappa Inventario Merci",
+		    rel_prod_btn_mgc: "📈 MGC - Mappa Gestionale Acquisti",
+		    rel_mim_modal_titulo: "📋 Filtro Inventario (MIM)",
+		    rel_mim_modal_desc: "Seleziona quali prodotti includere nel report PDF:",
+		    rel_mim_com_estoque: "📦 Prodotti Con Giacenza (> 0)",
+		    rel_mim_sem_estoque: "⚠️ Prodotti Senza Giacenza (A Zero)",
+		    rel_mim_todos: "📊 Tutti i Prodotti (Completo)",
+
+		    rel_js_buscando_notas: "Ricerca fatture nel database...",
+		    rel_js_nenhuma_nota: "-- NESSUNA FATTURA TROVATA NEL PERIODO --",
+		    rel_js_selecione_nota: "-- SELEZIONA UNA FATTURA --",
+		    rel_js_alert_sel_nota: "⚠️ Seleziona una Fattura dall'elenco prima di stampare!",
+		    rel_js_buscando_pedidos: "Ricerca ordini nel database...",
+		    rel_js_nenhum_pedido: "-- NESSUN ORDINE TROVATO NEL PERIODO --",
+		    rel_js_selecione_pedido: "-- SELEZIONA UN ORDINE DI VENDITA --",
+		    rel_js_alert_sel_pedido: "⚠️ Seleziona un Ordine di Vendita dall'elenco prima di stampare!",
+		};
+		
+		
+	
+	
 
 
 

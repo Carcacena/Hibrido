@@ -4,75 +4,83 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Escrituração Fiscal - Sistema Magia</title>
-	<!-- 🔗 Conecta com o gerenciador global de tokens e PDFs do seu utils.js -->
-	<script src="../componentes-js/utils.js"></script>
+	<script src="/componentes-js/utils.js"></script>
 	<style>
 		* { box-sizing: border-box; }
 		body {
-			margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #ffffff;
+			margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #e2e8f0;
 			display: flex; justify-content: center; align-items: center;
-			background: radial-gradient(circle at top left, rgba(76, 175, 80, 0.12), transparent 30%), linear-gradient(135deg, #17202a, #273746, #1f3a2f);
+			background: linear-gradient(135deg, #2c3e50, #34495e, #2e4a3e);
 			padding: 15px;
 		}
 		.box {
-			width: 100%; max-width: 380px; background: rgba(0, 0, 0, 0.75); border-radius: 12px;
-			padding: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); position: relative;
-			overflow: hidden;
+			width: 100%; max-width: 380px; background: rgba(30, 41, 59, 0.94); border-radius: 12px;
+			padding: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); position: relative;
+			overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
 		}
 		.box::before {
 			content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px;
 			background: linear-gradient(90deg, #4caf50, #ff9800, #03a9f4);
 		}
-		.cabecalho { text-align: center; margin-bottom: 12px; }
-		.cabecalho h2 { margin: 2px 0; font-size: 16px; color: #4caf50; }
-		.cabecalho .subtitulo { font-size: 10px; color: #b8c7d0; }
-		.form-grupo { margin-bottom: 10px; }
+		.cabecalho { text-align: center; margin-bottom: 14px; }
+		.cabecalho h2 { margin: 2px 0; font-size: 17px; color: #4caf50; }
+		.cabecalho .subtitulo { font-size: 11px; color: #b8c7d0; }
+		.form-grupo { margin-bottom: 12px; }
 		label { display: block; font-size: 10px; text-transform: uppercase; color: #ffb74d; margin-bottom: 4px; font-weight: bold; }
 		input[type="date"] {
-			width: 100%; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
-			border-radius: 6px; padding: 6px; color: #ffffff; font-size: 12px; outline: none;
+			width: 100%; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+			border-radius: 6px; padding: 7px; color: #f1f5f9; font-size: 12px; outline: none;
+			color-scheme: dark;
 		}
-		.grid-acoes { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 14px; }
+		.grid-acoes { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
 		button {
-			width: 100%; border: none; border-radius: 6px; padding: 8px 6px; font-size: 12px;
-			font-weight: bold; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+			width: 100%; border: none; border-radius: 6px; padding: 10px 8px; font-size: 12px;
+			font-weight: bold; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+			transition: filter 0.2s ease, transform 0.1s ease;
 		}
+		button:hover { filter: brightness(1.12); }
+		button:active { transform: scale(0.99); }
 		.btn-gerar { background: linear-gradient(135deg, #198754, #157347); }
-		.btn-voltar { background: linear-gradient(135deg, #56606d, #4b5563); }
-		.info { margin-top: 12px; padding-top: 8px; font-size: 10px; color: #9fb0ba; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+		.btn-voltar { background: linear-gradient(135deg, #475569, #334155); }
+		.info { margin-top: 14px; padding-top: 8px; font-size: 10px; color: #9fb0ba; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 	</style>
 </head>
 <body>
 	<div class="box">
 		<div class="cabecalho">
-			<h2>🧾 Escrituração Fiscal</h2>
-			<div class="subtitulo">Livro Registro de Apuração de Impostos</div>
+			<h2 data-i18n="rel_esc_titulo">🧾 Escrituração Fiscal</h2>
+			<div class="subtitulo" data-i18n="rel_esc_subtitulo">Livro Registro de Apuração de Impostos</div>
 		</div>
 		<div class="form-grupo">
-			<label>Data Inicial</label>
+			<label for="dataInicio" data-i18n="lbl_data_inicial">Data Inicial</label>
 			<input type="date" id="dataInicio">
 		</div>
 		<div class="form-grupo">
-			<label>Data Final</label>
+			<label for="dataFim" data-i18n="lbl_data_final">Data Final</label>
 			<input type="date" id="dataFim">
 		</div>
 		<div class="grid-acoes">
-			<button class="btn-gerar" onclick="processarFaturamentoFiscal()">📊 Gerar Relatório Consolidado (PDF)</button>
-			<button class="btn-voltar" onclick="voltarMenu()">⬅️ Voltar ao Menu</button>
+			<button type="button" class="btn-gerar" onclick="processarFaturamentoFiscal()" data-i18n="rel_esc_btn_gerar">📊 Gerar Relatório Consolidado (PDF)</button>
+			<button type="button" class="btn-voltar" onclick="voltarMenu()" data-i18n="rel_esc_btn_voltar">⬅️ Voltar ao Menu</button>
 		</div>
-		<div class="info">Emissão em lote via processamento nativo 🛡️</div>
+		<div class="info" data-i18n="rel_esc_info">Emissão em lote via processamento nativo 🛡️</div>
 	</div>
+
+	<script src="/idiomas/idioma_pt.js"></script>
+	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/idioma_es.js"></script>
+	<script src="/idiomas/idioma_it.js"></script>
+	<script src="/idiomas/funcoes_idioma.js"></script>
 	<script>
 		document.addEventListener("DOMContentLoaded", () => {
 			const token = obterTokenSeguro();
-			if (!token) { window.location.href = "/Login/login.html"; return; }
+			if (!token) { window.location.href = "/login/login.html"; return; }
 			const hoje = new Date();
 			
 			const ano = hoje.getFullYear();
 			const mes = String(hoje.getMonth() + 1).padStart(2, '0');
 			const dia = String(hoje.getDate()).padStart(2, '0');
 			
-			// Define por padrão o período do mês atual em curso de forma segura
 			document.getElementById("dataInicio").value = `${ano}-${mes}-01`;
 			document.getElementById("dataFim").value = `${ano}-${mes}-${dia}`;
 		});
@@ -80,15 +88,20 @@
 		function processarFaturamentoFiscal() {
 			const inicio = document.getElementById("dataInicio").value;
 			const fim = document.getElementById("dataFim").value;
-			if (!inicio || !fim) { alert("Por favor, selecione o período completo."); return; }
 			
-			// Dispara a requisição passando o cabeçalho Authorization através do utils.js
+			if (!inicio || !fim) {
+				alert(window.t("rel_esc_alert_periodo", "Por favor, selecione o período completo."));
+				return;
+			}
+			if (inicio > fim) {
+				alert(window.t("rel_esc_alert_ordem", "A data inicial não pode ser maior que a data final."));
+				return;
+			}
+			
 			window.baixarPdf(`/api/relatorios/escrituracao-fiscal?dataInicio=${inicio}&dataFim=${fim}`, "apuracao-fiscal");
 		}
 
 		function voltarMenu() { window.location.href = "/menu/menu.html"; }
 	</script>
 </body>
-<script src="/relatorios/modulo-Relatorios.js"></script>
-
 </html>

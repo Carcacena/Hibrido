@@ -425,7 +425,45 @@ window.DICIONARIO.es = {
     cr_painel_titulo: "🌳 HISTORIAL DE TÍTULOS",
     cr_alert_erro_carregar: "No se pudieron cargar las Cuentas por Cobrar.",
     cr_btn_excluir: "🗑 Eliminar",
-    cr_confirma_receb: "¿Confirma el cobro de este título?"
-};	 
+    cr_confirma_receb: "¿Confirma el cobro de este título?",
+
+
+	// =========================================================================
+	    // 15. INFORMES GERENCIALES & CONTABILIDAD FISCAL
+	    // =========================================================================
+	    rel_esc_titulo: "🧾 Contabilidad Fiscal",
+	    rel_esc_subtitulo: "Libro Registro de Liquidación de Impuestos",
+	    rel_esc_btn_gerar: "📊 Generar Informe Consolidado (PDF)",
+	    rel_esc_btn_voltar: "⬅️ Volver al Menú",
+	    rel_esc_info: "Emisión por lotes mediante procesamiento nativo 🛡️",
+	    rel_esc_alert_periodo: "Por favor, seleccione el período completo.",
+	    rel_esc_alert_ordem: "La fecha inicial no puede ser mayor que la fecha final.",
+
+	    rel_painel_titulo: "📊 Informes Gerenciales (PDF)",
+	    rel_painel_subtitulo: "🧾 Módulos Fiscales, Compras y Ventas",
+	    rel_sub_entradas: "📥 Panel Gerencial de Entradas (Facturas de Compra)",
+	    rel_sub_saidas: "🛒 Panel Gerencial de Salidas (Pedidos de Venta de Caja)",
+	    rel_sub_produtos: "📦 Informes de Productos e Inventario",
+	    rel_btn_danfe_entrada: "🖨️ Documento Consolidado - Entrada de Productos (PDF)",
+	    rel_btn_danfe_saida: "🖨️ Documento Consolidado - Salida de Productos (PDF)",
+	    rel_btn_voltar_menu: "⬅️ Volver al Menú Principal",
+
+	    rel_prod_btn_mim: "📋 MIM - Mapa de Inventario de Mercancías",
+	    rel_prod_btn_mgc: "📈 MGC - Mapa Gerencial de Compras",
+	    rel_mim_modal_titulo: "📋 Filtro de Inventario (MIM)",
+	    rel_mim_modal_desc: "Seleccione qué productos deben aparecer en el informe PDF:",
+	    rel_mim_com_estoque: "📦 Productos Con Stock (> 0)",
+	    rel_mim_sem_estoque: "⚠️ Productos Sin Stock (En Cero)",
+	    rel_mim_todos: "📊 Todos los Productos (Completo)",
+
+	    rel_js_buscando_notas: "Buscando facturas en la base de datos...",
+	    rel_js_nenhuma_nota: "-- NINGUNA FACTURA ENCONTRADA EN EL PERÍODO --",
+	    rel_js_selecione_nota: "-- SELECCIONE UNA FACTURA --",
+	    rel_js_alert_sel_nota: "⚠️ ¡Por favor, seleccione una Factura de la lista antes de imprimir!",
+	    rel_js_buscando_pedidos: "Buscando pedidos en la base de datos...",
+	    rel_js_nenhum_pedido: "-- NINGÚN PEDIDO ENCONTRADO EN EL PERÍODO --",
+	    rel_js_selecione_pedido: "-- SELECCIONE UN PEDIDO DE VENTA --",
+	    rel_js_alert_sel_pedido: "⚠️ ¡Por favor, seleccione un Pedido de Venta de la lista antes de imprimir!",
+	};
 											 
 	

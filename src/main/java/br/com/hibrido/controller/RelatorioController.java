@@ -68,13 +68,17 @@ public class RelatorioController {
 	public ResponseEntity<byte[]> gerarRelatorioFiscal(
 			@RequestParam("dataInicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataInicio,
 			@RequestParam("dataFim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataFim) {
+		
+		if (dataInicio.isAfter(dataFim)) {
+			return ResponseEntity.badRequest().build();
+		}
+
 		try {
 			LocalDateTime inicio = dataInicio.atStartOfDay();
-			LocalDateTime fim = dataFim.atTime(23, 59, 59);
+			LocalDateTime fim = dataFim.atTime(java.time.LocalTime.MAX);
 
 			BigDecimal[] entradas = extrairValoresImpostos(impostosRepository.somarImpostosPeriodo(inicio, fim));
 			BigDecimal[] saidas = extrairValoresImpostos(carrinhoImpostosRepository.somarImpostosPeriodo(inicio, fim));
-
 			BigDecimal totalNotaEntrada = entradas[0], totalIcmsEntrada = entradas[1], totalIpiEntrada = entradas[2];
 			BigDecimal totalNotaSaida = saidas[0], totalIcmsSaida = saidas[1], totalIpiSaida = saidas[2];
 
@@ -152,18 +156,19 @@ public class RelatorioController {
 			document.add(new Paragraph(textoIpi, fonteNegrito));
 
 			// Rodapé de emissão
-			Paragraph rodape = new Paragraph("\n\nEmitido em: " + LocalDateTime.now().format(dtfHora), fonteRodape);
-			rodape.setAlignment(Element.ALIGN_RIGHT);
-			document.add(rodape);
+			// Rodapé de emissão
+						Paragraph rodape = new Paragraph("\n\nEmitido em: " + LocalDateTime.now().format(dtfHora), fonteRodape);
+						rodape.setAlignment(Element.ALIGN_RIGHT);
+						document.add(rodape);
 
-			document.close();
+						document.close();
 
-			HttpHeaders responseHeaders = new HttpHeaders();
-			responseHeaders.setContentType(MediaType.APPLICATION_PDF);
-			responseHeaders.setContentDispositionFormData("inline", "escrituracao-fiscal.pdf");
+						HttpHeaders responseHeaders = new HttpHeaders();
+						responseHeaders.setContentType(MediaType.APPLICATION_PDF);
+						responseHeaders.setContentDispositionFormData("inline", "escrituracao-fiscal.pdf");
 
-			return new ResponseEntity<>(out.toByteArray(), responseHeaders, HttpStatus.OK);
-		} catch (Exception e) {
+						return new ResponseEntity<>(out.toByteArray(), responseHeaders, HttpStatus.OK);
+					} catch (Exception e) {
 			e.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 		}

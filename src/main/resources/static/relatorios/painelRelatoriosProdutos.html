@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 	<meta charset="UTF-8">
-	<title>Painel de Relatórios - Material de Construção</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Painel de Produtos e Estoque - Material de Construção</title>
 	<style>
 		body {
 			font-family: Arial, sans-serif;
@@ -18,22 +18,17 @@
 			align-items: center;
 			box-sizing: border-box;
 		}
-
 		.box {
 			background: #18261e;
 			border: 1px solid #355241;
 			padding: 35px;
 			border-radius: 12px;
-			min-width: 480px;
+			width: 100%;
+			max-width: 480px;
 			box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
 			box-sizing: border-box;
 		}
-
-		h2 {
-			margin-top: 0;
-			margin-bottom: 20px;
-			color: #eef5f0; /* Branco suave padronizado */
-		}
+		h2 { margin-top: 0; margin-bottom: 20px; color: #eef5f0; }
 		h4 {
 			margin-top: 20px;
 			margin-bottom: 12px;
@@ -42,7 +37,6 @@
 			border-bottom: 1px solid #355241;
 			padding-bottom: 6px;
 		}
-
 		button {
 			display: block;
 			width: 100%;
@@ -59,31 +53,22 @@
 			text-align: left;
 			box-sizing: border-box;
 		}
-
-		
-		/* ⚡ Botão Voltar em verde padronizado */
+		button:hover { background: #388e3c; border-color: #81c784; }
 		button.btn-voltar {
 			background: #27ae60;
 			border-color: #1e8449;
 			text-align: center;
 			margin-top: 25px;
 		}
-		
-		
-		button.btn-voltar:hover {
-			background: #2ecc71;
-		}
-
-		
-
+		button.btn-voltar:hover { background: #2ecc71; }
 	</style>
 </head>
+
 <body>
 	<div class="box">
-		<h2>📊 Relatórios Gerenciais (PDF)</h2>
-		<h4>🧾 Módulos Fiscais, Compras & Vendas</h4>
+		<h2 data-i18n="rel_painel_titulo">📊 Relatórios Gerenciais (PDF)</h2>
+		<h4 data-i18n="rel_sub_produtos">📦 Relatórios de Produtos &amp; Estoque</h4>
 
-		<!-- 📋 BLOCO DE RELATÓRIOS GERENCIAIS -->
 		<div style="
 			background: #121d17;
 			border: 1px solid #355241;
@@ -95,66 +80,79 @@
 			flex-direction: column;
 			gap: 12px;
 		">
-		<button type="button" onclick="document.getElementById('modalFiltroMim').style.display='flex'"
-						style="width: 100%; margin: 0;">
-						📋 MIM - Mapa de Inventário de Mercadorias
-					</button>
-					<button type="button" onclick="window.baixarPdf('/api/relatorios/mgc', 'Mapa_Gerencial_Compras')"
-						style="width: 100%; margin: 0;">
-						📈 MGC - Mapa Gerencial de Compras
-					</button>
+			<button type="button" onclick="document.getElementById('modalFiltroMim').style.display='flex'"
+				data-i18n="rel_prod_btn_mim" style="width: 100%; margin: 0;">
+				📋 MIM - Mapa de Inventário de Mercadorias
+			</button>
+			<button type="button" onclick="window.baixarPdf('/api/relatorios/mgc', 'Mapa_Gerencial_Compras')"
+				data-i18n="rel_prod_btn_mgc" style="width: 100%; margin: 0;">
+				📈 MGC - Mapa Gerencial de Compras
+			</button>
 		</div>
 
-		<!-- ⚡ Botão Voltar destacado em laranja (agora fora da caixa interna) -->
-		<button type="button" class="btn-voltar" onclick="window.location.href='/menu/menu.html'">
+		<button type="button" class="btn-voltar" onclick="window.location.href='/menu/menu.html'" data-i18n="rel_btn_voltar_menu">
 			⬅️ Voltar ao Menu Principal
 		</button>
-		
-		<!-- 🎯 MODAL DE FILTRO DO RELATÓRIO MIM -->
+
 		<div id="modalFiltroMim" onclick="if(event.target === this) this.style.display='none'"
 			style="display: none; position: fixed; inset: 0; background: rgba(15, 25, 19, 0.85); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
 			<div style="background: #18261e; color: #eef5f0; border: 2px solid #81c784; border-radius: 12px; max-width: 420px; width: 100%; padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); text-align: left;">
-				
 				<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #355241; padding-bottom: 10px; margin-bottom: 16px;">
-					<h3 style="margin: 0; color: #81c784; font-size: 16px;">📋 Filtro do Inventário (MIM)</h3>
+					<h3 data-i18n="rel_mim_modal_titulo" style="margin: 0; color: #81c784; font-size: 16px;">📋 Filtro do Inventário (MIM)</h3>
 					<button type="button" onclick="document.getElementById('modalFiltroMim').style.display='none'"
 						style="width: auto !important; margin: 0; background: #c0392b; color: #eef5f0; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer;">X</button>
 				</div>
 
-				<p style="margin: 0 0 16px 0; font-size: 13px; color: #d5e2d9;">
+				<p data-i18n="rel_mim_modal_desc" style="margin: 0 0 16px 0; font-size: 13px; color: #d5e2d9;">
 					Selecione quais produtos devem constar no relatório PDF:
 				</p>
 
 				<div style="display: flex; flex-direction: column; gap: 10px;">
 					<button type="button" onclick="emitirMimComFiltro('COM_ESTOQUE', 'MIM_Com_Estoque')"
-						style="width: 100%; margin: 0; text-align: center;">
+						data-i18n="rel_mim_com_estoque" style="width: 100%; margin: 0; text-align: center;">
 						📦 Produtos Com Estoque (&gt; 0)
 					</button>
-
 					<button type="button" onclick="emitirMimComFiltro('SEM_ESTOQUE', 'MIM_Sem_Estoque')"
-						style="width: 100%; margin: 0; text-align: center; background: #22352a; border: 1px solid #81c784;">
+						data-i18n="rel_mim_sem_estoque" style="width: 100%; margin: 0; text-align: center; background: #22352a; border: 1px solid #81c784;">
 						⚠️ Produtos Sem Estoque (Zerados)
 					</button>
-
 					<button type="button" onclick="emitirMimComFiltro('TODOS', 'Mapa_Inventario_Mercadorias')"
-						style="width: 100%; margin: 0; text-align: center;">
+						data-i18n="rel_mim_todos" style="width: 100%; margin: 0; text-align: center;">
 						📊 Todos os Produtos (Completo)
 					</button>
 				</div>
 			</div>
 		</div>
+	</div>
 
-		<script>
-			function emitirMimComFiltro(filtro, nomeArquivo) {
-				document.getElementById('modalFiltroMim').style.display = 'none';
-				window.baixarPdf('/api/relatorios/mim?filtro=' + filtro, nomeArquivo);
+	<script src="/componentes-js/utils.js"></script>
+	<script src="/idiomas/idioma_pt.js"></script>
+	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/idioma_es.js"></script>
+	<script src="/idiomas/idioma_it.js"></script>
+	<script src="/idiomas/funcoes_idioma.js"></script>
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			if (typeof obterTokenSeguro === "function" && !obterTokenSeguro()) {
+				window.location.href = "/login/login.html";
 			}
-		</script>
-		
-	
-	</div> <!-- 📦 Fecha a div class="box" principal de 480px -->
-	<!-- 🌐 Conexão dos módulos externos JS -->
-		<script src="/componentes-js/utils.js"></script>
-		</body>
+		});
 
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape") {
+				const modal = document.getElementById('modalFiltroMim');
+				if (modal && modal.style.display === 'flex') modal.style.display = 'none';
+			}
+		});
+
+		function emitirMimComFiltro(filtro, nomeArquivo) {
+			document.getElementById('modalFiltroMim').style.display = 'none';
+			window.baixarPdf('/api/relatorios/mim?filtro=' + filtro, nomeArquivo);
+		}
+	</script>
+</body>
 </html>
+
+
+
+
