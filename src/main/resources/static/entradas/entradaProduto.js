@@ -1,11 +1,9 @@
 // 🌟 Carrega os fornecedores do banco assim que a página abre
-
-const API_URL =
-    window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1"
+window.API_URL = window.API_URL || window.urlServidor || (
+    window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
         ? "http://localhost:8080"
-        : window.location.origin;
-
+        : window.location.origin
+);
 
 
 async function carregarFornecedores() {
