@@ -69,6 +69,7 @@ function tCR(chave, padrao) {
     if (locale.startsWith("es")) lang = "es";
     else if (locale.startsWith("en")) lang = "en";
     else if (locale.startsWith("it")) lang = "it";
+    else if (locale.startsWith("fr")) lang = "fr";
 
     if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
         return window.DICIONARIO[lang][chave];
@@ -238,6 +239,11 @@ function montarArvore(lista) {
         container.appendChild(blocoCliente);
     });
 }
+
+
+parte - 1
+
+
 
 function criarLinhaParcela(conta) {
     const situacaoExibicao = traduzirSituacaoCR(conta.situacao);

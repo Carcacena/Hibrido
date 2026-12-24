@@ -6,6 +6,7 @@ function obterIdiomaAtivo() {
     if (locale.startsWith("es")) return "es";
     if (locale.startsWith("en")) return "en";
     if (locale.startsWith("it")) return "it";
+	if (locale.startsWith("fr")) return "fr";
     return "pt";
 }
 

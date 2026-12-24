@@ -465,6 +465,51 @@ window.DICIONARIO.it = {
 		    rel_js_nenhum_pedido: "-- NESSUN ORDINE TROVATO NEL PERIODO --",
 		    rel_js_selecione_pedido: "-- SELEZIONA UN ORDINE DI VENDITA --",
 		    rel_js_alert_sel_pedido: "⚠️ Seleziona un Ordine di Vendita dall'elenco prima di stampare!",
+		
+		
+		
+			// =========================================================================
+			    // 16. CESTINO GENERALE DEL SISTEMA
+			    // =========================================================================
+			    lix_titulo: "🗑 Cestino Generale",
+			    lix_subtitulo: "Record rimossi organizzati per modulo di sistema",
+			    lix_lbl_de: "Eliminato dal:",
+			    lix_lbl_ate: "Al:",
+			    lix_btn_limpar: "Pulisci",
+			    lix_pasta_cr: "📁 CREDITI VERSO CLIENTI",
+			    lix_pasta_cp: "📁 DEBITI VERSO FORNITORI",
+			    lix_pasta_ent: "📁 CARICHI MERCI / RESI",
+			    lix_pasta_sai: "📁 USCITE / CARRELLO / RESI",
+			    lix_itens: "Articoli",
+			    lix_pasta_vazia: "Cartella vuota.",
+			    lix_excluido_em: "Eliminato il:",
+			    lix_btn_restaurar: "↩ Ripristina",
+			    lix_btn_excluir_def: "🗑 Elimina Definitivamente",
+			    lix_confirma_restaurar: "Vuoi ripristinare questo record nel sistema?",
+			    lix_alert_restaurado: "✅ Record ripristinato con successo!",
+			    lix_confirma_excluir_def: "ATTENZIONE: Eliminare definitivamente dal cestino?",
+			    lix_alert_excluido_def: "🗑 Record eliminato definitivamente.",
+		
+		
+				// =========================================================================
+				   // 17. CARICAMENTO IMMAGINI DI INTRODUZIONE
+				   // =========================================================================
+				   mid_titulo: "🖼️ Immagini di Introduzione",
+				   mid_subtitulo: "Pannello Media - Materiali Edili",
+				   mid_lbl_titulo_img: "TITOLO O DESCRIZIONE DELL'IMMAGINE",
+				   mid_ph_titulo_img: "Es: Banner Facciata Negozio o Offerta del Mese",
+				   mid_lbl_arquivo: "SELEZIONA FILE (.PNG, .JPG O .WEBP)",
+				   mid_status_nenhuma: "Nessuna immagine selezionata.",
+				   mid_btn_enviar: "📤 Carica e Salva Immagine",
+				   mid_btn_voltar: "⬅️ Torna al Menu",
+				   mid_lbl_cadastradas: "IMMAGINI REGISTRATE (ATTIVE PRIMA DELL'ACCESSO)",
+				   mid_galeria_vazia: "Nessuna immagine ancora registrata."
+		
+		
+		
+		
+		
+		
 		};
 		
 		

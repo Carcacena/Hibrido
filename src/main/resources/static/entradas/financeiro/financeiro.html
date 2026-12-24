@@ -40,6 +40,18 @@
 			#container-fechamento-pedido .secao-oculta {
 				display: none !important;
 			}
+			
+			#container-fechamento-pedido .ia-input-sm::placeholder {
+			    color: #94a3b8 !important;
+			    opacity: 1 !important;
+			}
+
+			#container-fechamento-pedido input[type="date"] {
+			    color-scheme: dark;
+			}
+
+			
+			
 
 			#container-fechamento-pedido .progress-bar-ia {
 				height: 3px;
@@ -77,8 +89,9 @@
 						title="Minimizar">
 						➖
 					</button>
-					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"
-						style="transform: scale(0.8); opacity: 0.7;"></button>
+					<button type="button" class="btn-close btn-close-white"
+					    onclick="document.getElementById('modalFecharPedido').style.display='none'"
+					    aria-label="Close" style="transform: scale(0.8); opacity: 0.7;"></button>
 				</div>
 
 				<div style="width: 100%; background: rgba(255,255,255,0.05); height: 3px;">

@@ -913,6 +913,7 @@
 	<script src="/idiomas/idioma_it.js"></script>
 	<script src="/idiomas/idioma_es.js"></script>
 	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/idioma_fr.js"></script>
 	<script src="/idiomas/funcoes_idioma.js"></script>
 
 	<!-- 📦 SCRIPT GLOBAL INJETADO DIRETO NA MESA DE NEGOCIAÇÃO -->
@@ -969,20 +970,20 @@
 		}
 
 		async function carregarArquivoJavaScript(src) {
-				    return new Promise((resolve) => {
-				        const script = document.createElement("script");
-				        script.src = src;
-				        script.onload = resolve;
-				        script.onerror = () => {
-				            console.warn(`⚠️ Aviso: Não foi possível carregar ${src}`);
-				            resolve(); // Não trava os próximos scripts da fila!
-				        };
-				        document.body.appendChild(script);
-				    });
-				}
+			return new Promise((resolve) => {
+				const script = document.createElement("script");
+				script.src = src;
+				script.onload = resolve;
+				script.onerror = () => {
+					console.warn(`⚠️ Aviso: Não foi possível carregar ${src}`);
+					resolve(); // Não trava os próximos scripts da fila!
+				};
+				document.body.appendChild(script);
+			});
+		}
 
-				async function inicializarTela() {
-				try {
+		async function inicializarTela() {
+			try {
 				// 1. Carrega os componentes HTML primeiro
 				await Promise.all([
 					carregarComponente("container-fechamento-pedido", "/vendas/fechamento-pedido.html"),

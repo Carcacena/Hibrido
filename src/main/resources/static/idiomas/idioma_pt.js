@@ -503,6 +503,46 @@ window.DICIONARIO.pt = {
 		       rel_js_nenhum_pedido: "-- NENHUM PEDIDO ENCONTRADO NO PERÍODO --",
 		       rel_js_selecione_pedido: "-- SELECIONE UM PEDIDO DE VENDA --",
 		       rel_js_alert_sel_pedido: "⚠️ Por favor, selecione um Pedido de Venda na lista antes de imprimir!",
+			   
+			   // =========================================================================
+			       // 16. LIXEIRA GERAL DO SISTEMA
+			       // =========================================================================
+			       lix_titulo: "🗑 Lixeira Geral",
+			       lix_subtitulo: "Registros removidos organizados por módulo do sistema",
+			       lix_lbl_de: "Excluído de:",
+			       lix_lbl_ate: "Até:",
+			       lix_btn_limpar: "Limpar",
+			       lix_pasta_cr: "📁 CONTAS A RECEBER",
+			       lix_pasta_cp: "📁 CONTAS A PAGAR",
+			       lix_pasta_ent: "📁 ENTRADAS DE MERCADORIA / DEVOLUÇÃO",
+			       lix_pasta_sai: "📁 SAÍDAS / CARRINHO / DEVOLUÇÃO",
+			       lix_itens: "Itens",
+			       lix_pasta_vazia: "Pasta vazia.",
+			       lix_excluido_em: "Excluído em:",
+			       lix_btn_restaurar: "↩ Restaurar",
+			       lix_btn_excluir_def: "🗑 Excluir Definitivo",
+			       lix_confirma_restaurar: "Deseja restaurar este registro para o sistema?",
+			       lix_alert_restaurado: "✅ Registro restaurado com sucesso!",
+			       lix_confirma_excluir_def: "ATENÇÃO: Excluir permanentemente da lixeira?",
+			       lix_alert_excluido_def: "🗑 Registro excluído definitivamente.",
+			   
+				   // =========================================================================
+				       // 17. UPLOAD DE IMAGENS DE INTRODUÇÃO
+				       // =========================================================================
+				       mid_titulo: "🖼️ Imagens de Introdução",
+				       mid_subtitulo: "Painel de Mídia - Material de Construção",
+				       mid_lbl_titulo_img: "TÍTULO OU DESCRIÇÃO DA IMAGEM",
+				       mid_ph_titulo_img: "Ex: Banner Fachada da Loja ou Oferta do Mês",
+				       mid_lbl_arquivo: "SELECIONAR ARQUIVO (.PNG, .JPG OU .WEBP)",
+				       mid_status_nenhuma: "Nenhuma imagem selecionada.",
+				       mid_btn_enviar: "📤 Enviar e Gravar Imagem",
+				       mid_btn_voltar: "⬅️ Voltar ao Menu",
+				       mid_lbl_cadastradas: "IMAGENS CADASTRADAS (ATIVAS ANTES DO LOGIN)",
+				       mid_galeria_vazia: "Nenhuma imagem cadastrada ainda.",
+				   
+				   
+				   
+				   
 		   };
 
 	

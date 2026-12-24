@@ -1,5 +1,3 @@
-
-// /hibrido/src/main/resources/static/idiomas/idioma_pt.js
 window.DICIONARIO = window.DICIONARIO || {};
 
 window.DICIONARIO.es = {
@@ -464,6 +462,60 @@ window.DICIONARIO.es = {
 	    rel_js_nenhum_pedido: "-- NINGÚN PEDIDO ENCONTRADO EN EL PERÍODO --",
 	    rel_js_selecione_pedido: "-- SELECCIONE UN PEDIDO DE VENTA --",
 	    rel_js_alert_sel_pedido: "⚠️ ¡Por favor, seleccione un Pedido de Venta de la lista antes de imprimir!",
+	
+		// =========================================================================
+		   // 16. PAPELERA GENERAL DEL SISTEMA
+		   // =========================================================================
+		   lix_titulo: "🗑 Papelera General",
+		   lix_subtitulo: "Registros eliminados organizados por módulo del sistema",
+		   lix_lbl_de: "Eliminado desde:",
+		   lix_lbl_ate: "Hasta:",
+		   lix_btn_limpar: "Limpiar",
+		   lix_pasta_cr: "📁 CUENTAS POR COBRAR",
+		   lix_pasta_cp: "📁 CUENTAS POR PAGAR",
+		   lix_pasta_ent: "📁 ENTRADAS DE MERCANCÍA / DEVOLUCIÓN",
+		   lix_pasta_sai: "📁 SALIDAS / CARRITO / DEVOLUCIÓN",
+		   lix_itens: "Ítems",
+		   lix_pasta_vazia: "Carpeta vacía.",
+		   lix_excluido_em: "Eliminado el:",
+		   lix_btn_restaurar: "↩ Restaurar",
+		   lix_btn_excluir_def: "🗑 Eliminar Definitivo",
+		   lix_confirma_restaurar: "¿Desea restaurar este registro en el sistema?",
+		   lix_alert_restaurado: "✅ ¡Registro restaurado con éxito!",
+		   lix_confirma_excluir_def: "ATENCIÓN: ¿Eliminar permanentemente de la papelera?",
+		   lix_alert_excluido_def: "🗑 Registro eliminado definitivamente.",
+	
+	
+		   // =========================================================================
+		      // 17. SUBIDA DE IMÁGENES DE INTRODUCCIÓN
+		      // =========================================================================
+		      mid_titulo: "🖼️ Imágenes de Introducción",
+		      mid_subtitulo: "Panel de Medios - Materiales de Construcción",
+		      mid_lbl_titulo_img: "TÍTULO O DESCRIPCIÓN DE LA IMAGEN",
+		      mid_ph_titulo_img: "Ej: Banner Fachada de la Tienda u Oferta del Mes",
+		      mid_lbl_arquivo: "SELECCIONAR ARCHIVO (.PNG, .JPG O .WEBP)",
+		      mid_status_nenhuma: "Ninguna imagen seleccionada.",
+		      mid_btn_enviar: "📤 Subir y Guardar Imagen",
+		      mid_btn_voltar: "⬅️ Volver al Menú",
+		      mid_lbl_cadastradas: "IMÁGENES REGISTRADAS (ACTIVAS ANTES DEL ACCESO)",
+		      mid_galeria_vazia: "Ninguna imagen registrada aún."
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	};
 											 
 	

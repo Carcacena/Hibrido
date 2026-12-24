@@ -283,33 +283,32 @@
 	
 	
 </head>
-
 <body>
 
 <div class="container">
 
     <div class="topo">
         <div>
-            <h2>🗑 Lixeira Geral</h2>
-            <small>Registros removidos organizados por módulo do sistema</small>
+            <h2 data-i18n="lix_titulo">🗑 Lixeira Geral</h2>
+            <small data-i18n="lix_subtitulo">Registros removidos organizados por módulo do sistema</small>
         </div>
 
-        <button class="btn-voltar" onclick="voltarMenu()">
-            ← Voltar
+        <button class="btn-voltar" onclick="voltarMenu()" data-i18n="btn_voltar_seta">
+            ⬅ Voltar
         </button>
     </div>
 
     <div class="barra-filtro">
         <div>
-            <label for="filtroInicio">Excluído de:</label>
+            <label for="filtroInicio" data-i18n="lix_lbl_de">Excluído de:</label>
             <input type="date" id="filtroInicio">
         </div>
         <div>
-            <label for="filtroFim">Até:</label>
+            <label for="filtroFim" data-i18n="lix_lbl_ate">Até:</label>
             <input type="date" id="filtroFim">
         </div>
-        <button class="btn-filtrar" onclick="carregarLixeira()">🔍 Filtrar</button>
-        <button class="btn-limpar" onclick="limparFiltro()">Limpar</button>
+        <button class="btn-filtrar" onclick="carregarLixeira()" data-i18n="btn_filtrar">🔍 Filtrar</button>
+        <button class="btn-limpar" onclick="limparFiltro()" data-i18n="lix_btn_limpar">Limpar</button>
     </div>
 
     <div id="arvoreLixeira"></div>
@@ -317,6 +316,12 @@
 </div>
 
 <script src="/componentes-js/utils.js"></script>
+<script src="/idiomas/idioma_pt.js"></script>
+<script src="/idiomas/idioma_it.js"></script>
+<script src="/idiomas/idioma_es.js"></script>
+<script src="/idiomas/idioma_en.js"></script>
+<script src="/idiomas/idioma_fr.js"></script>
+<script src="/idiomas/funcoes_idioma.js"></script>
 <script src="/lixeira/lixeira.js"></script>
 
 </body>

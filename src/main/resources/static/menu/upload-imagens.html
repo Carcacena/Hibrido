@@ -201,43 +201,49 @@
 
 	<div class="box">
 		<div class="cabecalho">
-			<h2>🖼️ Imagens de Introdução</h2>
-			<div class="subtitulo">Painel de Mídia - Material de Construção</div>
+			<h2 data-i18n="mid_titulo">🖼️ Imagens de Introdução</h2>
+			<div class="subtitulo" data-i18n="mid_subtitulo">Painel de Mídia - Material de Construção</div>
 		</div>
 
 		<div class="campo-grupo">
-			<label for="tituloImagem">Título ou Descrição da Imagem</label>
-			<input type="text" id="tituloImagem" maxlength="150" placeholder="Ex: Banner Fachada da Loja ou Oferta do Mês">
+			<label for="tituloImagem" data-i18n="mid_lbl_titulo_img">Título ou Descrição da Imagem</label>
+			<input type="text" id="tituloImagem" maxlength="150"
+				data-i18n-placeholder="mid_ph_titulo_img"
+				placeholder="Ex: Banner Fachada da Loja ou Oferta do Mês">
 		</div>
 
 		<div class="campo-grupo">
-			<label for="inputArquivoImagem">Selecionar Arquivo (.PNG, .JPG ou .WEBP)</label>
+			<label for="inputArquivoImagem" data-i18n="mid_lbl_arquivo">Selecionar Arquivo (.PNG, .JPG ou .WEBP)</label>
 			<input type="file" id="inputArquivoImagem" accept="image/png, image/jpeg, image/webp">
 		</div>
 
 		<div class="area-preview">
 			<img id="imgPreview" alt="Pré-visualização da imagem">
-			<div id="statusArquivo">Nenhuma imagem selecionada.</div>
+			<div id="statusArquivo" data-i18n="mid_status_nenhuma">Nenhuma imagem selecionada.</div>
 		</div>
 
 		<div class="botoes-acao">
-			<button id="btnEnviarImagem" class="btn-enviar" onclick="enviarImagemIntroducao()">
+			<button type="button" id="btnEnviarImagem" class="btn-enviar" onclick="enviarImagemIntroducao()" data-i18n="mid_btn_enviar">
 				📤 Enviar e Gravar Imagem
 			</button>
-			<button class="btn-voltar" onclick="voltarMenu()">
+			<button type="button" class="btn-voltar" onclick="voltarMenu()" data-i18n="mid_btn_voltar">
 				⬅️ Voltar ao Menu
 			</button>
 		</div>
 
 		<div class="galeria-secao">
-			<label>Imagens Cadastradas (Ativas antes do Login)</label>
-			<div id="gridGaleria" class="grid-galeria">
-				<!-- Preenchido dinamicamente pelo appUploadImagens.js -->
-			</div>
+			<label data-i18n="mid_lbl_cadastradas">Imagens Cadastradas (Ativas antes do Login)</label>
+			<div id="gridGaleria" class="grid-galeria"></div>
 		</div>
 	</div>
 
+	<script src="/componentes-js/utils.js"></script>
+	<script src="/idiomas/idioma_pt.js"></script>
+	<script src="/idiomas/idioma_it.js"></script>
+	<script src="/idiomas/idioma_es.js"></script>
+	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/idioma_fr.js"></script>
+	<script src="/idiomas/funcoes_idioma.js"></script>
 	<script src="/menu/appUploadImagens.js"></script>
 </body>
-
 </html>

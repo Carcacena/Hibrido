@@ -14,24 +14,25 @@ async function logar(event) {
             body: JSON.stringify({ login: login, senha: senha })
         });
 
-        const dados = await response.json();
+        const dados = await response.json().catch(() => ({}));
 
-		if (!response.ok) {
-		          const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
-		          let lang = "pt";
-		          if (locale.startsWith("es")) lang = "es";
-		          else if (locale.startsWith("en")) lang = "en";
-		          else if (locale.startsWith("it")) lang = "it";
+        if (!response.ok) {
+            const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+            let lang = "pt";
+            if (locale.startsWith("es")) lang = "es";
+            else if (locale.startsWith("en")) lang = "en";
+            else if (locale.startsWith("it")) lang = "it";
+            else if (locale.startsWith("fr")) lang = "fr";
 
-		          const msgTraduzida = window.DICIONARIO?.[lang]?.login_alert_invalido;
+            const msgTraduzida = window.DICIONARIO?.[lang]?.login_alert_invalido;
 
-		          if (lang !== "pt" && msgTraduzida) {
-		              throw new Error(msgTraduzida);
-		          }
+            if (lang !== "pt" && msgTraduzida) {
+                throw new Error(msgTraduzida);
+            }
 
-		          throw new Error(dados.error || msgTraduzida || "Login ou senha inválidos.");
-		      }
-		
+            throw new Error(dados.error || msgTraduzida || "Login ou senha inválidos.");
+        }
+
         localStorage.setItem("token", dados.token);
         sessionStorage.setItem("usuarioId", dados.usuarioId);
         sessionStorage.setItem("login", dados.login);

@@ -1,8 +1,4 @@
 // /Entradas/funcoesAuxiliares.js
-
-// Estado global compartilhado
-//let itensNota = [];
-// Estado global compartilhado com trava de segurança anti-duplicação
 if (typeof window.itensNota === 'undefined') {
     window.itensNota = [];
 }
@@ -67,17 +63,14 @@ function adicionarItem() {
 // 🎛️ CONTROLE DOS IMPOSTOS E TELA FLUTUANTE
 // ----------------------------------------------------
 function abrirModalImpostos() {
-    // 🛡️ Trava: bloqueia se não houver itens na nota fiscal
     if (typeof itensNota === 'undefined' || !Array.isArray(itensNota) || itensNota.length === 0) {
         alert("⚠️ Selecione itens da nota fiscal!");
         const selectProduto = document.getElementById('selectProduto');
         if (selectProduto) selectProduto.focus();
         return;
     }
-
     const modal = document.getElementById("modalImpostos");
     if (modal) modal.style.display = "block";
-
     atualizarTotalProdutosDoModal();
 }
 // Corrigido o nome para manter consistência com as chamadas nativas do seu menu
@@ -86,12 +79,25 @@ function fecharModalImpostos() {
     if (modal) modal.style.display = "none";
 }
 
-function salvarImpostos() {
-    calcularTotalNota();
-    const total = document.getElementById("valorTotalNota").value;
-    alert("✅ Valores aplicados na tela temporariamente! Total da Nota: R$ " + total);
-    fecharModalImpostos();
-	financeiro();
+async function financeiro() {
+    const container = document.getElementById("containerFinanceiro");
+    if (!container) return;
+
+    const resposta = await fetch("/entradas/financeiro/financeiro.html");
+    const html = await resposta.text();
+    container.innerHTML = html;
+
+    if (typeof aplicarIdiomaSistema === "function") {
+        aplicarIdiomaSistema();
+    }
+    if (typeof window.abrirFormaPagamento === "function") {
+        window.abrirFormaPagamento();
+    }
+
+    const modal = document.getElementById("modalFecharPedido");
+    if (modal) {
+        modal.style.display = "block";
+    }
 }
 
 async function financeiro() {
@@ -132,9 +138,7 @@ function atualizarTotalProdutosDoModal() {
     });
 
     const campoProdutos = document.getElementById("valorTotalProdutos");
-    if (campoProdutos) {
-        campoProdutos.value = somaTotalProdutos.toFixed(2);
-    }
+    if (campoProdutos) campoProdutos.value = somaTotalProdutos.toFixed(2);
 
     const txtTotalGeral = document.getElementById("txtTotalNotaGeral");
     if (txtTotalGeral) {
@@ -261,22 +265,14 @@ function filtrarNotas(event) {
     if (detalhes) detalhes.style.display = "block";
 }
 
-function salvarEntrada() {
-    if (itensNota.length === 0) {
-        alert("❌ Erro: Não é possível salvar uma nota sem nenhum produto inserido!");
-        return;
-    }
-
-    const dadosNota = {
-        numero: document.getElementById("numeroNota").value,
-        serie: document.getElementById("serie").value,
-        chave: document.getElementById("chaveAcesso").value,
-        fornecedorId: document.getElementById("fornecedorId").value,
-        dataRecebimento: document.getElementById("dataRecebimento").value,
-        itens: itensNota
-    };
-    console.log("Enviando dados da nota ao servidor...", dadosNota);
+function salvarImpostos() {
+    calcularTotalNota();
+    const total = document.getElementById("valorTotalNota").value;
+    alert("✅ Valores aplicados na tela temporariamente! Total da Nota: R$ " + total);
+    fecharModalImpostos();
+	financeiro();
 }
+
 
 window.processarFluxoNegociacaoBalcao = function() {
 

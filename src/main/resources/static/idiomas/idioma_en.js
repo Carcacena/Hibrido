@@ -468,7 +468,82 @@ window.DICIONARIO.en = {
 			    rel_js_nenhum_pedido: "-- NO ORDERS FOUND IN PERIOD --",
 			    rel_js_selecione_pedido: "-- SELECT A SALES ORDER --",
 			    rel_js_alert_sel_pedido: "⚠️ Please select a Sales Order from the list before printing!",
+			
 				
+				// =========================================================================
+				   // 16. SYSTEM GENERAL TRASH
+				   // =========================================================================
+				   lix_titulo: "🗑 General Trash",
+				   lix_subtitulo: "Removed records organized by system module",
+				   lix_lbl_de: "Deleted from:",
+				   lix_lbl_ate: "To:",
+				   lix_btn_limpar: "Clear",
+				   lix_pasta_cr: "📁 ACCOUNTS RECEIVABLE",
+				   lix_pasta_cp: "📁 ACCOUNTS PAYABLE",
+				   lix_pasta_ent: "📁 GOODS RECEIPT / RETURNS",
+				   lix_pasta_sai: "📁 OUTBOUND / CART / RETURNS",
+				   lix_itens: "Items",
+				   lix_pasta_vazia: "Empty folder.",
+				   lix_excluido_em: "Deleted on:",
+				   lix_btn_restaurar: "↩ Restore",
+				   lix_btn_excluir_def: "🗑 Delete Permanently",
+				   lix_confirma_restaurar: "Do you want to restore this record to the system?",
+				   lix_alert_restaurado: "✅ Record restored successfully!",
+				   lix_confirma_excluir_def: "WARNING: Permanently delete from trash?",
+				   lix_alert_excluido_def: "🗑 Record permanently deleted.",
+				
+				
+				   // =========================================================================
+				       // 17. INTRO IMAGES UPLOAD
+				       // =========================================================================
+				       mid_titulo: "🖼️ Intro Images",
+				       mid_subtitulo: "Media Panel - Building Materials",
+				       mid_lbl_titulo_img: "IMAGE TITLE OR DESCRIPTION",
+				       mid_ph_titulo_img: "Ex: Storefront Banner or Monthly Offer",
+				       mid_lbl_arquivo: "SELECT FILE (.PNG, .JPG OR .WEBP)",
+				       mid_status_nenhuma: "No image selected.",
+				       mid_btn_enviar: "📤 Upload and Save Image",
+				       mid_btn_voltar: "⬅️ Back to Menu",
+				       mid_lbl_cadastradas: "REGISTERED IMAGES (ACTIVE BEFORE LOGIN)",
+				       mid_galeria_vazia: "No images registered yet.",
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+					
 			};
 		
 		

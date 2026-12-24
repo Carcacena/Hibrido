@@ -551,12 +551,17 @@ function ajustarPaisFormulario() {
     const partes = (document.getElementById("paisMoeda")?.value || "BRASIL|pt-BR|BRL").split("|");
     const paisAtual = partes[0];
     const idioma = partes[1] || "pt-BR";
+    const moeda = partes[2] || "BRL";
     const isBrasil = (paisAtual === "BRASIL");
+
     const grupoIE = document.getElementById("grupoInscricaoEstadual");
     const inputIE = document.getElementById("inscricaoEstadual");
     const labelCep = document.getElementById("label-cep");
     const inputCep = document.getElementById("cep");
     const selectUf = document.getElementById("uf");
+
+    localStorage.setItem("origemLocale", idioma);
+    localStorage.setItem("origemMoeda", moeda);
 
     if (isBrasil) {
         if (grupoIE) grupoIE.classList.remove("campo-oculto");
@@ -567,15 +572,14 @@ function ajustarPaisFormulario() {
     } else {
         if (grupoIE) grupoIE.classList.add("campo-oculto");
         if (inputIE) inputIE.value = "";
-        if (labelCep) labelCep.innerText = "Código Postal";
-        if (inputCep) { inputCep.placeholder = "Ex: 3130000"; inputCep.maxLength = 12; }
+        if (labelCep) labelCep.innerText = typeof window.t === "function" ? window.t("lbl_cep", "Código Postal") : "Código Postal";
+        if (inputCep) { inputCep.placeholder = "Ex: 75001"; inputCep.maxLength = 12; }
         if (selectUf) selectUf.value = "EX";
         document.querySelector('input[name="tipoPessoa"][value="EXTERIOR"]').checked = true;
     }
 
     ajustarTipoFormulario();
 
-    localStorage.setItem("origemLocale", idioma);
     if (typeof aplicarIdiomaSistema === "function") {
         aplicarIdiomaSistema();
     }

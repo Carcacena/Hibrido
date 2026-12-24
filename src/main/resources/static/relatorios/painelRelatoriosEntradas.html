@@ -1,47 +1,47 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<style>
-			* { box-sizing: border-box; }
-			body {
-				margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #f1f5f9;
-				display: flex; justify-content: center; align-items: center;
-				background: linear-gradient(135deg, #2c3e50, #34495e, #2e4a3e);
-				padding: 15px;
-			}
-			.box {
-				width: 100%; max-width: 520px; background: rgba(30, 41, 59, 0.94); border-radius: 12px;
-				padding: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); position: relative;
-				overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
-			}
-			.box::before {
-				content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px;
-				background: linear-gradient(90deg, #4caf50, #ff9800, #03a9f4);
-			}
-			h2 { margin: 2px 0; font-size: 18px; color: #4caf50; text-align: center; }
-			h4 { margin: 4px 0 12px; font-size: 12px; color: #cbd5e1; text-align: center; font-weight: normal; }
-			label { display: block; font-size: 11px; text-transform: uppercase; color: #334155; margin-bottom: 4px; font-weight: bold; }
-			input[type="date"] {
-				width: 100%; background: #ffffff; border: 1px solid #cbd5e1;
-				border-radius: 4px; padding: 6px; color: #1e293b; font-size: 12px; outline: none;
-			}
-			button {
-				width: 100%; border: none; border-radius: 6px; padding: 9px 12px; font-size: 12px;
-				font-weight: bold; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
-				transition: filter 0.2s ease;
-			}
-			button:hover { filter: brightness(1.1); }
-			.btn-voltar { background: linear-gradient(135deg, #56606d, #4b5563); }
-		</style>
+	<title>Painel de Relatórios - Material de Construção</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #f1f5f9;
+			display: flex; justify-content: center; align-items: center;
+			background: linear-gradient(135deg, #2c3e50, #34495e, #2e4a3e);
+			padding: 15px;
+		}
+		.box {
+			width: 100%; max-width: 520px; background: rgba(30, 41, 59, 0.94); border-radius: 12px;
+			padding: 20px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); position: relative;
+			overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
+		}
+		.box::before {
+			content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 3px;
+			background: linear-gradient(90deg, #4caf50, #ff9800, #03a9f4);
+		}
+		h2 { margin: 2px 0; font-size: 18px; color: #4caf50; text-align: center; }
+		h4 { margin: 4px 0 12px; font-size: 12px; color: #cbd5e1; text-align: center; font-weight: normal; }
+		label { display: block; font-size: 11px; text-transform: uppercase; color: #334155; margin-bottom: 4px; font-weight: bold; }
+		input[type="date"] {
+			width: 100%; background: #ffffff; border: 1px solid #cbd5e1;
+			border-radius: 4px; padding: 6px; color: #1e293b; font-size: 12px; outline: none;
+		}
+		button {
+			width: 100%; border: none; border-radius: 6px; padding: 9px 12px; font-size: 12px;
+			font-weight: bold; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+			transition: filter 0.2s ease;
+		}
+		button:hover { filter: brightness(1.1); }
+		.btn-voltar { background: linear-gradient(135deg, #56606d, #4b5563); }
+	</style>
 </head>
-
 <body>
 	<div class="box">
-		<h2>📊 Relatórios Gerenciais (PDF)</h2>
-		<h4>🧾 Módulos Fiscais, Compras & Vendas</h4>
-		<!-- 📥 PAINEL 1: FISCAL & COMPRAS (ENTRADAS - VERDE)          -->
+		<h2 data-i18n="rel_painel_titulo">📊 Relatórios Gerenciais (PDF)</h2>
+		<h4 data-i18n="rel_painel_subtitulo">🧾 Módulos Fiscais, Compras &amp; Vendas</h4>
+
 		<div style="
 		    background: rgba(255, 255, 255, 0.95);
 		    color: #2c3e50;
@@ -52,102 +52,68 @@
 		    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 		    border-left: 5px solid #2e7d32;
 		">
-			<h3
+			<h3 data-i18n="rel_sub_entradas"
 				style="margin-top: 0; color: #2e7d32; border-bottom: 2px solid #2e7d32; padding-bottom: 5px; font-size: 14px;">
 				📥 Painel Gerencial de Entradas (Notas Fiscais de Compra)
 			</h3>
-			<!-- DATAS + FILTRO ENTRADA -->
 
 			<div style="display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-end;">
 				<div style="flex: 1;">
-					<label style="font-size: 11px; font-weight: bold; color: #555;">Data Início:</label>
-					<input type="date" id="entradaDataInicio"
-						style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; box-sizing: border-box;">
+					<label for="entradaDataInicio" data-i18n="lbl_data_inicio">Data Início:</label>
+					<input type="date" id="entradaDataInicio">
 				</div>
 				<div style="flex: 1;">
-					<label style="font-size: 11px; font-weight: bold; color: #555;">Data Fim:</label>
-					<input type="date" id="entradaDataFim"
-						style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; box-sizing: border-box;">
+					<label for="entradaDataFim" data-i18n="lbl_data_fim">Data Fim:</label>
+					<input type="date" id="entradaDataFim">
 				</div>
-				<button type="button" onclick="filtrarEntradasPorPeriodo()"
-					style="background: #2e7d32; color: white; border: none; padding: 8px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; margin: 0; width: auto; font-size: 12px;">
+				<button type="button" onclick="filtrarEntradasPorPeriodo()" data-i18n="btn_filtrar"
+					style="background: #2e7d32; width: auto; padding: 8px 15px;">
 					🔍 Filtrar
 				</button>
 			</div>
 
-			<!-- DROPDOWN DE ENTRADAS -->
 			<div style="margin-bottom: 12px;">
-				<label style="font-size: 11px; font-weight: bold; color: #555;">Selecione a Nota Fiscal no
-					Período:</label>
+				<label for="selectEntradaDinamica" data-i18n="lbl_selecione_nf_periodo">Selecione a Nota Fiscal no Período:</label>
 				<select id="selectEntradaDinamica"
-					style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; color: #2c3e50; margin-top: 3px; font-size: 12px; background-color: #fff; box-sizing: border-box;">
-					<option value="">-- SELECIONE UMA NOTA FISCAL --</option>
+					style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; color: #2c3e50; margin-top: 3px; font-size: 12px; background-color: #fff;">
+					<option value="" data-i18n="rel_js_selecione_nota">-- SELECIONE UMA NOTA FISCAL --</option>
 				</select>
 			</div>
-			<!-- IMPRIMIR DANFE ENTRADA -->
-			<button type="button" onclick="imprimirDanfePeloPainel()"
-							style="background: #2e7d32; color: white; border: none; width: 100%; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; text-align: center; font-size: 13px; margin: 0;">
-							🖨️ DANFE Consolidada - Entrada de Produtos (PDF)
-						</button>
-					</div>
 
-					<button type="button" class="btn-voltar" onclick="window.location.href='/menu/menu.html'">
-						⬅️ Voltar ao Menu Principal
-					</button>
-				</div>
-		<!-- 🛒 PAINEL 2: VENDAS & SAÍDAS (CUPONS - AZUL)              -->
-		<div style="
-				    background: rgba(255, 255, 255, 0.95);
-				    color: #2c3e50;
-				    padding: 18px;
-				    border-radius: 8px;
-				    margin: 15px 0;
-				    text-align: left;
-				    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-				    border-left: 5px solid #0288d1;
-				">
-			
-			
-		<button type="button" class="btn-voltar" onclick="window.location.href='/menu/menu.html'">
+			<button type="button" onclick="imprimirDanfePeloPainel()" data-i18n="rel_btn_danfe_entrada"
+				style="background: #2e7d32; padding: 10px; font-size: 13px;">
+				🖨️ DANFE Consolidada - Entrada de Produtos (PDF)
+			</button>
+		</div>
+
+		<button type="button" class="btn-voltar" onclick="window.location.href='/menu/menu.html'" data-i18n="rel_btn_voltar_menu">
 			⬅️ Voltar ao Menu Principal
 		</button>
-	</div> <!-- 📦 Fecha a div class="box" principal de 480px -->
+	</div>
 
 	<script src="/componentes-js/utils.js"></script>
-		<script src="/relatorios/modulo-danfe-entradas.js"></script>
-		<script>
-			document.addEventListener("DOMContentLoaded", () => {
-				if (typeof obterTokenSeguro === "function" && !obterTokenSeguro()) {
-					window.location.href = "/Login/login.html";
-					return;
-				}
-				const agora = new Date();
-				const ano = agora.getFullYear();
-				const mes = String(agora.getMonth() + 1).padStart(2, '0');
-				const dia = String(agora.getDate()).padStart(2, '0');
-				const hojeLocal = `${ano}-${mes}-${dia}`;
+	<script src="/idiomas/idioma_pt.js"></script>
+	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/idioma_es.js"></script>
+	<script src="/idiomas/idioma_it.js"></script>
+	<script src="/idiomas/idioma_fr.js"></script>
+	<script src="/idiomas/funcoes_idioma.js"></script>
+	<script src="/relatorios/modulo-danfe-entradas.js"></script>
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			if (typeof obterTokenSeguro === "function" && !obterTokenSeguro()) {
+				window.location.href = "/login/login.html";
+				return;
+			}
+			const agora = new Date();
+			const ano = agora.getFullYear();
+			const mes = String(agora.getMonth() + 1).padStart(2, '0');
+			const dia = String(agora.getDate()).padStart(2, '0');
+			const hojeLocal = `${ano}-${mes}-${dia}`;
 
-				if (document.getElementById('entradaDataInicio')) document.getElementById('entradaDataInicio').value = hojeLocal;
-				if (document.getElementById('entradaDataFim')) document.getElementById('entradaDataFim').value = hojeLocal;
-			});
-		</script>
-	</body>
+			if (document.getElementById('entradaDataInicio')) document.getElementById('entradaDataInicio').value = hojeLocal;
+			if (document.getElementById('entradaDataFim')) document.getElementById('entradaDataFim').value = hojeLocal;
+		});
+	</script>
+</body>
 </html>
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	>

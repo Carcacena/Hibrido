@@ -332,27 +332,21 @@ window.confirmarPagamentoFinanceiro = function () {
 
     if (forma === "CREDITO") {
 
-        const inputsDatas =
-            document.querySelectorAll(
-                ".classe-data-parcela"
-            );
+		if (forma === "CREDITO") {
+		    const inputsDatas = document.querySelectorAll(".classe-data-parcela");
+		    const qtdParc = inputsDatas.length || 1;
+		    const valorParcelaUnit = Number((valorFinalCorrigido / qtdParc).toFixed(2));
 
-        inputsDatas.forEach(input => {
+		    inputsDatas.forEach(input => {
+		        parcelasNegociadas.push({
+		            numeroParcela: parseInt(input.getAttribute("data-parcela")),
+		            dataVencimento: input.value,
+		            valor: valorParcelaUnit
+		        });
+		    });
+		}
 
-            parcelasNegociadas.push({
-                numeroParcela:
-                    parseInt(
-                        input.getAttribute(
-                            "data-parcela"
-                        )
-                    ),
-
-                dataVencimento:
-                    input.value,
-
-                valor: null
-            });
-        });
+        
 
     } else {
 
@@ -488,19 +482,19 @@ document.addEventListener("DOMContentLoaded", function () {
     let offsetY = 0;
 
 	header.addEventListener("mousedown", function (e) {
-	       if (e.target.closest("button")) return;
+	    if (e.target.closest("button")) return;
 
-	       isDragging = true;
-	       modal.style.position = "fixed";
-	       modalDialog.style.margin = "0";
+	    isDragging = true;
+	    modal.style.position = "fixed";
+	    modalDialog.style.margin = "0";
 
-	       const rect = modalDialog.getBoundingClientRect();
-	       offsetX = e.clientX - rect.left;
-	       offsetY = e.clientY - rect.top;
+	    const rect = modalDialog.getBoundingClientRect();
+	    offsetX = e.clientX - rect.left;
+	    offsetY = e.clientY - rect.top;
 
-	       document.addEventListener("mousemove", onMouseMove);
-	       document.addEventListener("mouseup", onMouseUp);
-	   });
+	    document.addEventListener("mousemove", onMouseMove);
+	    document.addEventListener("mouseup", onMouseUp);
+	});
         isDragging = true;
         modal.style.position = "fixed";
         modalDialog.style.margin = "0";
@@ -512,52 +506,54 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener("mousemove", onMouseMove);
         document.addEventListener("mouseup", onMouseUp);
     
-		 const alvo = document.getElementById("containerFinanceiro");
-		    if (alvo) {
-		        const obs = new MutationObserver(function () {
-		            if (typeof aplicarIdioma === "function") aplicarIdioma();
-		            else if (typeof mudarIdioma === "function") {
-		                const lang = localStorage.getItem("idiomaSelecionado") || localStorage.getItem("idioma") || "pt";
-		                mudarIdioma(lang);
-		            }
-		        });
-		        obs.observe(alvo, { childList: true });
-		    }
+		const alvo = document.getElementById("containerFinanceiro");
+		if (alvo) {
+		    const obs = new MutationObserver(function () {
+		        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+		        else if (typeof aplicarIdioma === "function") aplicarIdioma();
+		    });
+		    obs.observe(alvo, { childList: true });
+		}
 		});
 		
 		
 		
-		
-    function onMouseMove(e) {
-        if (!isDragging) return;
+		function onMouseMove(e) {
+		    if (!isDragging) return;
+		    let x = e.clientX - offsetX;
+		    let y = e.clientY - offsetY;
+		    modalDialog.style.position = "absolute";
+		    modalDialog.style.left = x + "px";
+		    modalDialog.style.top = y + "px";
+		    modalDialog.style.transform = "none";
+		}
 
-        let x = e.clientX - offsetX;
-        let y = e.clientY - offsetY;
+ window.processarFluxoNegociacaoBalcao()
+  
+ function onMouseUp() {
+     isDragging = false;
+     document.removeEventListener("mousemove", onMouseMove);
+     document.removeEventListener("mouseup", onMouseUp);
+ }
+  
+  
+ window.alternarFinanceiro = function () {
+     const modal = document.getElementById('modalFecharPedido');
+     const btn = document.getElementById('btnMinMaxFinanceiro');
+     const corpo = modal ? modal.querySelector('.modal-body') : null;
 
-        modalDialog.style.position = "absolute";
-        modalDialog.style.left = x + "px";
-        modalDialog.style.top = y + "px";
-        modalDialog.style.transform = "none";
-    }
+     if (!corpo || !btn) return;
 
-  window.processarFluxoNegociacaoBalcao()
-window.alternarFinanceiro = function() {
-    const modal = document.getElementById('modalFecharPedido');
-    const btn = document.getElementById('btnMinMaxFinanceiro');
-    const corpo = modal ? modal.querySelector('.modal-body') : null;
+     const estaMinimizado = corpo.style.display === 'none';
 
-    if (!corpo || !btn) return;
-
-    const estaMinimizado = corpo.style.display === 'none';
-
-	if (estaMinimizado) {
-	        corpo.style.display = 'block';
-	        btn.textContent = '➖';
-	        btn.title = tFin('fin_title_minimizar', 'Minimizar');
-	    } else {
-	        corpo.style.display = 'none';
-	        btn.textContent = '➕';
-	        btn.title = tFin('fin_title_maximizar', 'Maximizar');
-	    }
-};
-
+     if (estaMinimizado) {
+         corpo.style.display = 'block';
+         btn.textContent = '➖';
+         btn.title = tFin('fin_title_minimizar', 'Minimizar');
+     } else {
+         corpo.style.display = 'none';
+         btn.textContent = '➕';
+         btn.title = tFin('fin_title_maximizar', 'Maximizar');
+     }
+ };
+ 

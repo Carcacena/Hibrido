@@ -467,3 +467,29 @@ function voltarMenu() {
         "/menu/menu.html";
 }
 
+function tCP(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+    else if (locale.startsWith("fr")) lang = "fr";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
+
+function traduzirSituacaoCP(situacao) {
+    const sit = (situacao || "").toUpperCase().trim();
+    if (sit === "A VENCER") return tCP("cp_opt_a_vencer", "A Vencer");
+    if (sit === "VINCENDO") return tCP("cp_opt_vincendo", "Vincendo");
+    if (sit === "VENCIDO") return tCP("cp_opt_vencido", "Vencido");
+    if (sit === "PAGO") return tCP("cp_opt_pago", "Pago");
+    if (sit === "CANCELADO") return tCP("cp_opt_cancelado", "Cancelado");
+    return situacao;
+}
+
+
+

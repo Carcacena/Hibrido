@@ -218,27 +218,33 @@
 		</button>
 
 		<div id="menuIdiomaLogin"
-			style="display: none; margin-top: 4px; background: rgba(24, 38, 30, 0.98); border: 1px solid #81c784; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.8);">
+					style="display: none; margin-top: 4px; background: rgba(24, 38, 30, 0.98); border: 1px solid #81c784; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.8);">
 
-			<button type="button" onclick="definirIdiomaPreLogin('pt-BR', 'PT')"
-				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-				🇧🇷 Português (BR)
-			</button>
+					<button type="button" onclick="definirIdiomaPreLogin('pt-BR', 'PT')"
+						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+						🇧🇷 Português (BR)
+					</button>
 
-			<button type="button" onclick="definirIdiomaPreLogin('it-IT', 'IT')"
-				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-				🇮🇹 Italiano (IT)
-			</button>
+					<button type="button" onclick="definirIdiomaPreLogin('it-IT', 'IT')"
+						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+						🇮🇹 Italiano (IT)
+					</button>
 
-			<button type="button" onclick="definirIdiomaPreLogin('es-ES', 'ES')"
-				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-				🇪🇸 Español (ES)
-			</button>
-			<button type="button" onclick="definirIdiomaPreLogin('en-US', 'EN')"
-				style="width: 100%; background: transparent; color: #eef5f0; border: none; padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-				🇺🇸 English (US)
-			</button>
-		</div>
+					<button type="button" onclick="definirIdiomaPreLogin('es-ES', 'ES')"
+						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+						🇪🇸 Español (ES)
+					</button>
+
+					<button type="button" onclick="definirIdiomaPreLogin('en-US', 'EN')"
+						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+						🇺🇸 English (US)
+					</button>
+
+					<button type="button" onclick="definirIdiomaPreLogin('fr-FR', 'FR')"
+						style="width: 100%; background: transparent; color: #eef5f0; border: none; padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+						🇫🇷 Français (FR)
+					</button>
+				</div>
 	</div>
 
 
@@ -565,7 +571,9 @@
 <script src="/idiomas/idioma_it.js"></script>
 <script src="/idiomas/idioma_es.js"></script>
 <script src="/idiomas/idioma_en.js"></script>
+<script src="/idiomas/idioma_fr.js"></script>
 <script src="/idiomas/funcoes_idioma.js"></script>
+
 
 <script>
 	function alternarMenuIdiomaLogin() {
@@ -588,17 +596,17 @@
 		}
 	}
 
-	// Sincroniza a sigla (PT / IT / ES / EN) assim que a tela de login abre
-	document.addEventListener("DOMContentLoaded", () => {
-		const localeSalvo = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
-		const lbl = document.getElementById("lblIdiomaAtualLogin");
-		if (lbl) {
-			if (localeSalvo.startsWith("it")) lbl.textContent = "IT";
-			else if (localeSalvo.startsWith("es")) lbl.textContent = "ES";
-			else if (localeSalvo.startsWith("en")) lbl.textContent = "EN";
-			else lbl.textContent = "PT";
-		}
-	});
+	// Sincroniza a sigla (PT / IT / ES / EN / FR) assim que a tela de login abre
+		document.addEventListener("DOMContentLoaded", () => {
+			const siglaSalva = (localStorage.getItem("origemLocale") || "pt-BR").substring(0, 2).toUpperCase();
+			const lblIdioma = document.getElementById("lblIdiomaAtualLogin");
+			if (lblIdioma) lblIdioma.textContent = siglaSalva;
+		});		
+		
+		
+	
+	
+	
 </script>
 
 

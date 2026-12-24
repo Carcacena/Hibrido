@@ -40,13 +40,12 @@ async function carregarLixeira() {
         const lista = await response.json();
         arvore.innerHTML = "";
 
-        const modulosConfig = [
-            { codigo: "CONTAS_RECEBER", titulo: "📁 CONTAS A RECEBER" },
-            { codigo: "CONTAS_PAGAR",   titulo: "📁 CONTAS A PAGAR" },
-            { codigo: "ENTRADA",        titulo: "📁 ENTRADAS DE MERCADORIA / DEVOLUÇÃO" },
-            { codigo: "SAIDA",          titulo: "📁 SAÍDAS / CARRINHO / DEVOLUÇÃO" },
-        ];
-
+		const modulosConfig = [
+		           { codigo: "CONTAS_RECEBER", titulo: window.t("lix_pasta_cr", "📁 CONTAS A RECEBER") },
+		           { codigo: "CONTAS_PAGAR",   titulo: window.t("lix_pasta_cp", "📁 CONTAS A PAGAR") },
+		           { codigo: "ENTRADA",        titulo: window.t("lix_pasta_ent", "📁 ENTRADAS DE MERCADORIA / DEVOLUÇÃO") },
+		           { codigo: "SAIDA",          titulo: window.t("lix_pasta_sai", "📁 SAÍDAS / CARRINHO / DEVOLUÇÃO") }
+		       ];
         modulosConfig.forEach(mod => {
             const itensDoModulo = lista.filter(item => item.modulo === mod.codigo);
 
@@ -195,6 +194,19 @@ function limparFiltro() {
     carregarLixeira();
 }
 
+function tCP(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+    else if (locale.startsWith("fr")) lang = "fr";
+
+    if (typeof window.DICIONARIO !== "undefined" && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave]) {
+        return window.DICIONARIO[lang][chave];
+    }
+    return padrao;
+}
 
 
 
