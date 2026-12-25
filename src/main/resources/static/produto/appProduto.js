@@ -203,10 +203,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-
-
-
-
 async function carregarCategoriasNoSelect(categoriaIdSelecionada = null) {
     try {
         const resposta = await fetch(`${API_URL}/api/categorias`, {
@@ -367,6 +363,7 @@ window.salvarCategoriaInstantanea = function() {
     fecharModalRapidoCategoria();
 };
 
+
 window.excluirCategoriaSelecionada = async function() {
     const idEdicao = document.getElementById("categoriaEdicaoId")?.value;
     if (!idEdicao) return;
@@ -403,11 +400,6 @@ window.excluirCategoriaSelecionada = async function() {
         console.error("Erro ao excluir categoria:", erro);
     }
 };
-
-
-
-
-
 
 
 // ======================================================
@@ -565,13 +557,6 @@ document.getElementById("formProduto")?.addEventListener("submit", function(e) {
 // RAIZ = FORNECEDOR
 // FILHO = PRODUTO
 // ======================================================
-
-
-
-
-
-
-
 
 async function carregarProdutos() {
 
@@ -986,14 +971,6 @@ async function carregarProdutos() {
     }
 }
 
-
-
-
-
-
-
-
-
 // 🛠️ AUXILIAR DE CONTROLE DOS CAMPOS (Afinado com o Código de Barras e novos estoques)
 function bloquearFormulario(status) {
     if (document.getElementById("codigoBarras")) document.getElementById("codigoBarras").disabled = status;
@@ -1220,9 +1197,6 @@ async function carregarFornecedores() {
 }
 
 
-
-
-
 function carregarProdutoNoFormulario(p) {
     document.querySelectorAll(".produto-item").forEach(r => r.classList.remove("selecionado"));
     const elemento = document.getElementById(`prod-item-${p.id}`);
@@ -1286,10 +1260,6 @@ function carregarProdutoNoFormulario(p) {
 }
 
 
-
-
-
-
 // 🔍 LOCALIZA O PRODUTO VIA CÓDIGO DE BARRAS DO LEITOR USB (MAGIA DO HARDWARE)
 function buscarPorCodigoBarras(codigo) {
     if (!codigo) return;
@@ -1339,6 +1309,14 @@ window.acionarCancelar = function() {
     if (typeof produtoSelecionadoId !== "undefined") {
         produtoSelecionadoId = null;
     }
+	
+	if (typeof bloquearFormulario === "function") {
+	        bloquearFormulario(true);
+	    }
+
+	    const standby = document.getElementById("painelStandby");
+	    if (standby) standby.style.display = "block";
+
 
     const inputId = document.getElementById("produtoId");
     if (inputId) inputId.value = "";
@@ -1594,12 +1572,13 @@ function limparVitrineFoto(mensagem = null) {
     if (status) status.textContent = "";
 }
 
-
-
 // ======================================================
 // 🔍 CONSULTA RÁPIDA EM ÁRVORE POR CATEGORIA + FOTOS
 // ======================================================
 window.abrirConsultaVitrine = function() {
+    const standby = document.getElementById("painelStandby");
+    if (standby) standby.style.display = "none";
+
     const modal = document.getElementById("modalConsultaVitrine");
     const input = document.getElementById("inputFiltroVitrine");
     if (!modal) return;
@@ -1613,11 +1592,28 @@ window.abrirConsultaVitrine = function() {
 window.fecharConsultaVitrine = function() {
     const modal = document.getElementById("modalConsultaVitrine");
     if (modal) modal.style.display = "none";
+
+    const standby = document.getElementById("painelStandby");
+    const colForm = document.getElementById("colunaFormularioProduto");
+    if (standby && (!colForm || colForm.style.display === "none")) {
+        standby.style.display = "block";
+    }
 };
 
-window.filtrarArvoreVitrine = function() {
-    const termo = document.getElementById("inputFiltroVitrine")?.value || "";
-    renderizarArvoreVitrine(termo);
+
+
+window.abrirConsultaVitrine = function() {
+    const standby = document.getElementById("painelStandby");
+    if (standby) standby.style.display = "none";
+
+    const modal = document.getElementById("modalConsultaVitrine");
+    const input = document.getElementById("inputFiltroVitrine");
+    if (!modal) return;
+
+    if (input) input.value = "";
+    modal.style.display = "flex";
+    renderizarArvoreVitrine("");
+    if (input) input.focus();
 };
 
 function renderizarArvoreVitrine(filtroTexto) {
@@ -1728,9 +1724,6 @@ function renderizarArvoreVitrine(filtroTexto) {
 
 
     corpo.innerHTML = "";
-
-  
-
 
     // ======================================================
     // 🏭 MONTA CADA FORNECEDOR
@@ -2054,6 +2047,8 @@ window.registrarDigitacaoApv = function(produtoId, valorStr) {
         delete novosPrecosApv[produtoId];
     }
 };
+
+
 
 window.renderizarListaApv = function() {
     const tbody = document.getElementById("tbodyApvProdutos");

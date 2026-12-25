@@ -265,402 +265,459 @@
 			<h2 class="m-0" data-i18n="prod_titulo_ger">🌿 Gerenciamento de Produtos</h2>
 		</div>
 
-		<!-- GRID PRINCIPAL -->
-		<div class="row g-4"
-			style="display: flex; flex-direction: row; flex-wrap: wrap; width: 100%; gap: 20px; align-items: start;">
+		<!-- GRID PRINCIPAL (CAIXA-PAI: Segura Esquerda e Direita na mesma linha) -->
+		<div style="display: flex; flex-direction: row; gap: 20px; align-items: flex-start; width: 100%;">
 
-			<!-- COLUNA 1: Formulário de Cadastro Principal -->
+			<!-- FILHO 1: LADO ESQUERDO (Largura fixa 380px) -->
 			<div style="width: 380px; flex-shrink: 0;">
-				<div class="box-custom">
-					<h4 id="tituloFormulario" data-i18n="prod_titulo_cad">Cadastrar Produto</h4>
-					<form id="formProduto">
-						<input type="hidden" id="produtoId">
 
-						<!-- 0. Código de Barras -->
-						<div class="mb-3">
-							<label for="codigoBarras" class="form-label" style="font-weight: bold;"
-								data-i18n="prod_lbl_cod_barras">Código de Barras</label>
-							<input type="text" class="form-control" id="codigoBarras"
-								placeholder="Passe o leitor ou digite o código"
-								data-i18n-placeholder="prod_ph_cod_barras" style="padding: 10px;">
-						</div>
+				<!-- Cartão Standby Inicial -->
+				<div id="painelStandby"
+					style="padding: 30px; border: 1px dashed rgba(255,255,255,0.25); border-radius: 12px; color: #e2e8f0; text-align: center; background: rgba(0,0,0,0.15);">
+					<p style="font-size: 1.1rem; margin: 0;" data-i18n="prd_msg_standby_acoes">
+						Clique em <strong>Ações</strong> e escolha uma opção ➔
+					</p>
+				</div>
 
-						<!-- Origem do Cadastro -->
-						<div class="mb-3">
-							<label class="form-label" style="font-weight: bold;" data-i18n="prod_lbl_origem_cad">Origem
-								do Cadastro</label>
-							<select class="form-select" id="origemCadastro" onchange="alternarBloqueioCampos()"
-								style="padding: 10px;">
-								<option value="COM_NF" data-i18n="prod_opt_com_nf">Entrada por Nota Fiscal (Bloqueia
-									Preços)</option>
-								<option value="SEM_NF" data-i18n="prod_opt_sem_nf">Produto Artesanal / Sem NF (Libera
-									Preços)</option>
-							</select>
-						</div>
+				<!-- Formulário Principal -->
+				<div id="colunaFormularioProduto" style="display: none;">
+					<div class="box-custom">
+						<h4 id="tituloFormulario" data-i18n="prod_titulo_cad">Cadastrar Produto</h4>
+						<form id="formProduto">
+							<input type="hidden" id="produtoId">
 
-						<!-- 1. Nome do Produto -->
-						<div class="mb-3">
-							<label for="nomeProduto" class="form-label" style="font-weight: bold;"
-								data-i18n="prod_lbl_nome">Nome do Produto</label>
-							<input type="text" class="form-control" id="nomeProduto" required
-								placeholder="Ex: Tijolo Baiano" data-i18n-placeholder="prod_ph_nome"
-								style="padding: 10px;">
-						</div>
-
-						<!-- 2. Fornecedor -->
-						<div class="mb-3">
-							<label for="selecionaFornecedor" class="form-label" style="font-weight: bold;"
-								data-i18n="prod_lbl_fornecedor">Fornecedor</label>
-							<div class="d-flex gap-2">
-								<select class="form-select" id="selecionaFornecedor" required
-									style="padding: 10px; flex: 1;">
-									<option value="" data-i18n="opt_selecione">Selecione...</option>
-								</select>
-								<button type="button" class="btn btn-primary fw-bold"
-									onclick="alert('Funcionalidade modal de Fornecedor será integrada a seguir')"
-									style="padding: 10px;">[+]</button>
+							<!-- 0. Código de Barras -->
+							<div class="mb-3">
+								<label for="codigoBarras" class="form-label" style="font-weight: bold;"
+									data-i18n="prod_lbl_cod_barras">Código de Barras</label>
+								<input type="text" class="form-control" id="codigoBarras"
+									placeholder="Passe o leitor ou digite o código"
+									data-i18n-placeholder="prod_ph_cod_barras" style="padding: 10px;">
 							</div>
-						</div>
 
-						<!-- Categoria / Setor -->
-						<div class="mb-3">
-							<label class="form-label" style="font-weight: bold;"
-								data-i18n="prod_lbl_categoria">Categoria / Setor</label>
-							<div style="display: flex; gap: 8px; align-items: center;">
-								<select id="selectCategoria" class="form-select" style="flex: 1; padding: 10px;"
-									onchange="if(typeof verificarPainelFarmacia==='function') verificarPainelFarmacia()">
-									<option value="" data-i18n="prod_opt_carregando_cat">Carregando categorias...
-									</option>
+							<!-- Origem do Cadastro -->
+							<div class="mb-3">
+								<label class="form-label" style="font-weight: bold;"
+									data-i18n="prod_lbl_origem_cad">Origem
+									do Cadastro</label>
+								<select class="form-select" id="origemCadastro" onchange="alternarBloqueioCampos()"
+									style="padding: 10px;">
+									<option value="COM_NF" data-i18n="prod_opt_com_nf">Entrada por Nota Fiscal (Bloqueia
+										Preços)</option>
+									<option value="SEM_NF" data-i18n="prod_opt_sem_nf">Produto Artesanal / Sem NF
+										(Libera
+										Preços)</option>
 								</select>
-								<button type="button" class="btn"
-									style="background: #ff9800; color: black; font-weight: bold; padding: 10px 14px; border-radius: 4px; border: none;"
-									onclick="abrirModalRapidoCategoria()">[ + ]</button>
 							</div>
-						</div>
 
-						<!-- 3. Tipo Venda e Validade -->
-						<div style="display: flex; gap: 10px; margin-bottom: 10px;">
+							<!-- 1. Nome do Produto -->
+							<div class="mb-3">
+								<label for="nomeProduto" class="form-label" style="font-weight: bold;"
+									data-i18n="prod_lbl_nome">Nome do Produto</label>
+								<input type="text" class="form-control" id="nomeProduto" required
+									placeholder="Ex: Tijolo Baiano" data-i18n-placeholder="prod_ph_nome"
+									style="padding: 10px;">
+							</div>
+
+							<!-- 2. Fornecedor -->
+							<div class="mb-3">
+								<label for="selecionaFornecedor" class="form-label" style="font-weight: bold;"
+									data-i18n="prod_lbl_fornecedor">Fornecedor</label>
+								<div class="d-flex gap-2">
+									<select class="form-select" id="selecionaFornecedor" required
+										style="padding: 10px; flex: 1;">
+										<option value="" data-i18n="opt_selecione">Selecione...</option>
+									</select>
+									<button type="button" class="btn btn-primary fw-bold"
+										onclick="alert('Funcionalidade modal de Fornecedor será integrada a seguir')"
+										style="padding: 10px;">[+]</button>
+								</div>
+							</div>
+
+
+							<!-- Categoria / Setor -->
+							<div class="mb-3">
+								<label class="form-label" style="font-weight: bold;"
+									data-i18n="prod_lbl_categoria">Categoria / Setor</label>
+								<div style="display: flex; gap: 8px; align-items: center;">
+									<select id="selectCategoria" class="form-select" style="flex: 1; padding: 10px;"
+										onchange="if(typeof verificarPainelFarmacia==='function') verificarPainelFarmacia()">
+										<option value="" data-i18n="prod_opt_carregando_cat">Carregando categorias...
+										</option>
+									</select>
+									<button type="button" class="btn"
+										style="background: #ff9800; color: black; font-weight: bold; padding: 10px 14px; border-radius: 4px; border: none;"
+										onclick="abrirModalRapidoCategoria()">[ + ]</button>
+								</div>
+							</div>
+
+							<!-- 3. Tipo Venda e Validade -->
+							<div style="display: flex; gap: 10px; margin-bottom: 10px;">
+								<div style="flex: 1;">
+									<label for="tipoProduto" class="form-label" style="font-weight: bold;"
+										data-i18n="prod_lbl_tipo_venda">Tipo Venda</label>
+									<select class="form-select" id="tipoProduto" style="padding: 10px; width: 100%;">
+										<option value="false" data-i18n="prod_opt_unidade">Unidade</option>
+										<option value="true" data-i18n="prod_opt_granel">A Granel</option>
+									</select>
+								</div>
+								<div style="flex: 1;">
+									<label for="validade" class="form-label" style="font-weight: bold;"
+										data-i18n="prod_lbl_validade">Validade</label>
+									<input type="date" class="form-control" id="validade"
+										style="padding: 10px; width: 100%;">
+								</div>
+							</div>
+
+							<button type="submit" id="btnSalvar" class="btn btn-warning w-100 mt-2 fw-bold text-dark"
+								style="display:none; padding: 12px;" data-i18n="prod_btn_confirmar">Confirmar
+
+					</div>
+				</div>
+
+
+
+
+				<!-- CAIXA ARTESANAL (Fica logo abaixo do formulário na coluna esquerda) -->
+				<div id="blocoValoresArtesanal" style="display: none; width: 100%; margin-top: 15px;">
+					<div class="box-custom" style="border: 1px solid rgba(255, 152, 0, 0.5);">
+						<h4 style="color: #ff9800; font-size: 16px; border-bottom: 1px dashed rgba(255,152,0,0.4); padding-bottom: 8px;"
+							data-i18n="prod_titulo_artesanal">
+							💰 Valores & Entrada Inicial (Artesanal)
+						</h4>
+
+						<div style="display: flex; flex-direction: row; gap: 12px; margin-bottom: 15px;">
 							<div style="flex: 1;">
-								<label for="tipoProduto" class="form-label" style="font-weight: bold;"
-									data-i18n="prod_lbl_tipo_venda">Tipo Venda</label>
-								<select class="form-select" id="tipoProduto" style="padding: 10px; width: 100%;">
-									<option value="false" data-i18n="prod_opt_unidade">Unidade</option>
-									<option value="true" data-i18n="prod_opt_granel">A Granel</option>
-								</select>
+								<label for="precoCusto" class="form-label" style="font-weight: bold; font-size: 13px;"
+									data-i18n="prod_lbl_preco_custo">Preço Custo</label>
+								<input type="number" step="0.01" class="form-control" id="precoCusto" form="formProduto"
+									placeholder="0.00" style="padding: 10px; width: 100%;" oninput="calcularMargem()">
 							</div>
+
 							<div style="flex: 1;">
-								<label for="validade" class="form-label" style="font-weight: bold;"
-									data-i18n="prod_lbl_validade">Validade</label>
-								<input type="date" class="form-control" id="validade"
-									style="padding: 10px; width: 100%;">
+								<label for="precoVenda" class="form-label" style="font-weight: bold; font-size: 13px;"
+									data-i18n="prod_lbl_preco_venda">Preço Venda</label>
+								<input type="number" step="0.01" class="form-control" id="precoVenda" form="formProduto"
+									placeholder="0.00" style="padding: 10px; width: 100%;" oninput="calcularMargem()">
+							</div>
+
+							<div style="flex: 1;">
+								<label for="qteEntrada" class="form-label" style="font-weight: bold; font-size: 13px;"
+									data-i18n="prod_lbl_qtd_entrada">Qtd Entrada</label>
+								<input type="number" class="form-control" id="qteEntrada" form="formProduto"
+									placeholder="0" style="padding: 10px; width: 100%;">
+							</div>
+
+							<div style="display: none;">
+								<input type="number" id="estoqueAtual" form="formProduto" value="0">
 							</div>
 						</div>
 
-						<button type="submit" id="btnSalvar" class="btn btn-warning w-100 mt-2 fw-bold text-dark"
-							style="display:none; padding: 12px;" data-i18n="prod_btn_confirmar">Confirmar
-							Operação</button>
-					</form>
+						<div class="p-2 fw-bold"
+							style="background: rgba(255,152,0,0.12); border-radius: 6px; text-align: center; font-size: 14px;">
+							<span data-i18n="prod_lbl_margem">Margem de Lucro Atual:</span> <span id="valorMargem"
+								style="color: #5eff5e; font-size: 17px; font-weight: bold;">0.00</span>%
+						</div>
+					</div>
+				</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				<div id="painelVitrineProduto"
+					style="display: none; position: fixed; top: 295px; right: 25px; width: 320px; z-index: 1800;">
+					<div id="headerVitrineProduto"
+						style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.2); cursor: move;"
+						title="Clique e arraste para mover a Vitrine">
+						<h4 style="margin: 0; font-size: 15px;" data-i18n="prod_titulo_vitrine">📷 Vitrine do Produto
+						</h4>
+						<div class="botoes-vitrine" style="display: flex; gap: 5px;">
+							<button type="button" id="btnToggleVitrine" onclick="alternarVitrineProduto()"
+								title="Minimizar / Maximizar Vitrine"
+								style="background: #2e7d32; color: white; border: none; border-radius: 4px; width: 28px; height: 26px; font-weight: bold; cursor: pointer; line-height: 1;">
+								—
+							</button>
+							<button type="button" id="btnFecharVitrine" onclick="limparFotoVitrine()"
+								title="Fechar Vitrine"
+								style="background: #c0392b; color: white; border: none; border-radius: 4px; width: 28px; height: 26px; font-weight: bold; cursor: pointer; line-height: 1;">
+								✕
+							</button>
+						</div>
+					</div>
+					<div id="corpoVitrineProduto">
+						<div id="boxPreviewProduto"
+							style="width: 100%; height: 220px; border: 2px dashed #4a6b53; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(0,0,0,0.25); margin-bottom: 10px;">
+							<img id="imgPreviewProduto" src="" alt="Foto do Produto"
+								style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;">
+							<span id="textoSemFoto" style="color: #9eb3a4; font-size: 13px; padding: 12px;"
+								data-i18n="prod_txt_sem_foto">
+								Selecione um produto no catálogo abaixo ou anexe uma foto
+							</span>
+						</div>
+
+						<input type="file" id="inputFotoProduto" accept="image/png, image/jpeg, image/webp"
+							style="display: none;" onchange="preVisualizarEEnviarFoto()">
+
+						<button type="button" id="btnAnexarFoto" class="btn fw-bold"
+							style="width: 100%; background: #2e7d32; color: white; padding: 9px; border-radius: 5px; border: none;"
+							onclick="document.getElementById('inputFotoProduto').click()"
+							data-i18n="prod_btn_anexar_foto">
+							📁 Anexar / Trocar Foto
+						</button>
+						<small id="statusFotoProduto" style="display: block; margin-top: 6px; color: #b0bec5;"></small>
+					</div>
 				</div>
 			</div>
 
-			<!-- COLUNA 2: CAIXA HORIZONTAL ARTESANAL -->
-			<div id="blocoValoresArtesanal" style="display: none; flex: 1; min-width: 400px; max-width: 560px;">
-				<div class="box-custom" style="border: 1px solid rgba(255, 152, 0, 0.5);">
-					<h4 style="color: #ff9800; font-size: 16px; border-bottom: 1px dashed rgba(255,152,0,0.4); padding-bottom: 8px;"
-						data-i18n="prod_titulo_artesanal">
-						💰 Valores & Entrada Inicial (Artesanal)
+			<!-- CAIXA FARMÁCIA (Fica logo abaixo do formulário na coluna esquerda) -->
+			<div id="blocoDadosFarmacia" style="display: none; width: 100%; margin-top: 15px;">
+				<div class="box-custom" style="border: 1px solid rgba(56, 189, 248, 0.6);">
+					<h4 style="color: #38bdf8; font-size: 16px; border-bottom: 1px dashed rgba(56,189,248,0.4); padding-bottom: 8px;"
+						data-i18n="prod_titulo_farmacia">
+						💊 Dados Regulatórios (Anvisa / SNGPC)
 					</h4>
 
-					<div style="display: flex; flex-direction: row; gap: 12px; margin-bottom: 15px;">
-						<div style="flex: 1;">
-							<label for="precoCusto" class="form-label" style="font-weight: bold; font-size: 13px;"
-								data-i18n="prod_lbl_preco_custo">Preço Custo</label>
-							<input type="number" step="0.01" class="form-control" id="precoCusto" form="formProduto"
-								placeholder="0.00" style="padding: 10px; width: 100%;" oninput="calcularMargem()">
+					<div style="display: flex; flex-direction: row; gap: 10px; margin-bottom: 12px;">
+						<div style="flex: 2;">
+							<label for="principioAtivo" class="form-label" style="font-weight: bold; font-size: 13px;"
+								data-i18n="prod_lbl_principio">Princípio Ativo (DCB)</label>
+							<input type="text" class="form-control" id="principioAtivo" form="formProduto"
+								placeholder="Ex: Ezetimiba + Sinvastatina" style="padding: 9px; width: 100%;">
 						</div>
-
 						<div style="flex: 1;">
-							<label for="precoVenda" class="form-label" style="font-weight: bold; font-size: 13px;"
-								data-i18n="prod_lbl_preco_venda">Preço Venda</label>
-							<input type="number" step="0.01" class="form-control" id="precoVenda" form="formProduto"
-								placeholder="0.00" style="padding: 10px; width: 100%;" oninput="calcularMargem()">
-						</div>
-
-						<div style="flex: 1;">
-							<label for="qteEntrada" class="form-label" style="font-weight: bold; font-size: 13px;"
-								data-i18n="prod_lbl_qtd_entrada">Qtd Entrada</label>
-							<input type="number" class="form-control" id="qteEntrada" form="formProduto" placeholder="0"
-								style="padding: 10px; width: 100%;">
-						</div>
-
-						<div style="display: none;">
-							<input type="number" id="estoqueAtual" form="formProduto" value="0">
+							<label for="registroMs" class="form-label" style="font-weight: bold; font-size: 13px;"
+								data-i18n="prod_lbl_reg_ms">Registro MS</label>
+							<input type="text" class="form-control" id="registroMs" form="formProduto"
+								placeholder="13 dígitos" data-i18n-placeholder="prod_ph_reg_ms"
+								style="padding: 9px; width: 100%;">
 						</div>
 					</div>
 
-					<div class="p-2 fw-bold"
-						style="background: rgba(255,152,0,0.12); border-radius: 6px; text-align: center; font-size: 14px;">
-						<span data-i18n="prod_lbl_margem">Margem de Lucro Atual:</span> <span id="valorMargem"
-							style="color: #5eff5e; font-size: 17px; font-weight: bold;">0.00</span>%
+					<div style="display: flex; flex-direction: row; gap: 10px;">
+						<div style="flex: 1;">
+							<label for="tipoTarja" class="form-label" style="font-weight: bold; font-size: 13px;"
+								data-i18n="prod_lbl_tarja">Tipo de Receita / Tarja</label>
+							<select class="form-select" id="tipoTarja" form="formProduto"
+								style="padding: 9px; width: 100%;">
+								<option value="MIP" data-i18n="prod_opt_mip">Venda Livre (MIP)</option>
+								<option value="VERMELHA" data-i18n="prod_opt_vermelha">Tarja Vermelha (Sem Retenção)
+								</option>
+								<option value="RETENCAO" data-i18n="prod_opt_retencao">Tarja Vermelha (Com Retenção)
+								</option>
+								<option value="PRETA" data-i18n="prod_opt_preta">Tarja Preta / Psicotrópico</option>
+							</select>
+						</div>
+						<div style="flex: 1;">
+							<label for="lote" class="form-label" style="font-weight: bold; font-size: 13px;"
+								data-i18n="prod_lbl_lote">Lote</label>
+							<input type="text" class="form-control" id="lote" form="formProduto"
+								placeholder="Ex: L2026A" style="padding: 9px; width: 100%;">
+						</div>
+						<div style="flex: 1;">
+							<label for="pmc" class="form-label" style="font-weight: bold; font-size: 13px;"
+								data-i18n="prod_lbl_pmc">PMC (Teto R$)</label>
+							<input type="number" step="0.01" class="form-control" id="pmc" form="formProduto"
+								placeholder="0.00" style="padding: 9px; width: 100%;">
+						</div>
+
+
+
+
+
+
+
+
 					</div>
 				</div>
 			</div>
 
-			<div id="painelVitrineProduto"
-				style="display: none; position: fixed; top: 295px; right: 25px; width: 320px; z-index: 1800;">
-				<div id="headerVitrineProduto"
-					style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.2); cursor: move;"
-					title="Clique e arraste para mover a Vitrine">
-					<h4 style="margin: 0; font-size: 15px;" data-i18n="prod_titulo_vitrine">📷 Vitrine do Produto</h4>
-					<div class="botoes-vitrine" style="display: flex; gap: 5px;">
-						<button type="button" id="btnToggleVitrine" onclick="alternarVitrineProduto()"
-							title="Minimizar / Maximizar Vitrine"
-							style="background: #2e7d32; color: white; border: none; border-radius: 4px; width: 28px; height: 26px; font-weight: bold; cursor: pointer; line-height: 1;">
-							—
-						</button>
-						<button type="button" id="btnFecharVitrine" onclick="limparFotoVitrine()" title="Fechar Vitrine"
-							style="background: #c0392b; color: white; border: none; border-radius: 4px; width: 28px; height: 26px; font-weight: bold; cursor: pointer; line-height: 1;">
-							✕
-						</button>
-					</div>
-				</div>
-				<div id="corpoVitrineProduto">
-					<div id="boxPreviewProduto"
-						style="width: 100%; height: 220px; border: 2px dashed #4a6b53; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(0,0,0,0.25); margin-bottom: 10px;">
-						<img id="imgPreviewProduto" src="" alt="Foto do Produto"
-							style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;">
-						<span id="textoSemFoto" style="color: #9eb3a4; font-size: 13px; padding: 12px;"
-							data-i18n="prod_txt_sem_foto">
-							Selecione um produto no catálogo abaixo ou anexe uma foto
-						</span>
-					</div>
-
-					<input type="file" id="inputFotoProduto" accept="image/png, image/jpeg, image/webp"
-						style="display: none;" onchange="preVisualizarEEnviarFoto()">
-
-					<button type="button" id="btnAnexarFoto" class="btn fw-bold"
-						style="width: 100%; background: #2e7d32; color: white; padding: 9px; border-radius: 5px; border: none;"
-						onclick="document.getElementById('inputFotoProduto').click()" data-i18n="prod_btn_anexar_foto">
-						📁 Anexar / Trocar Foto
-					</button>
-					<small id="statusFotoProduto" style="display: block; margin-top: 6px; color: #b0bec5;"></small>
-				</div>
-			</div>
-		</div>
-
-
-
-		<!-- COLUNA 3: CAIXA HORIZONTAL FARMÁCIA (Aparece automaticamente na categoria REMEDIO) -->
-		<div id="blocoDadosFarmacia" style="display: none; flex: 1; min-width: 440px; max-width: 640px;">
-			<div class="box-custom" style="border: 1px solid rgba(56, 189, 248, 0.6);">
-				<h4 style="color: #38bdf8; font-size: 16px; border-bottom: 1px dashed rgba(56,189,248,0.4); padding-bottom: 8px;"
-					data-i18n="prod_titulo_farmacia">
-					💊 Dados Regulatórios (Anvisa / SNGPC)
-				</h4>
-
-				<div style="display: flex; flex-direction: row; gap: 10px; margin-bottom: 12px;">
-					<div style="flex: 2;">
-						<label for="principioAtivo" class="form-label" style="font-weight: bold; font-size: 13px;"
-							data-i18n="prod_lbl_principio">Princípio Ativo (DCB)</label>
-						<input type="text" class="form-control" id="principioAtivo" form="formProduto"
-							placeholder="Ex: Ezetimiba + Sinvastatina" style="padding: 9px; width: 100%;">
-					</div>
-					<div style="flex: 1;">
-						<label for="registroMs" class="form-label" style="font-weight: bold; font-size: 13px;"
-							data-i18n="prod_lbl_reg_ms">Registro MS</label>
-						<input type="text" class="form-control" id="registroMs" form="formProduto"
-							placeholder="13 dígitos" data-i18n-placeholder="prod_ph_reg_ms"
-							style="padding: 9px; width: 100%;">
-					</div>
-				</div>
-
-				<div style="display: flex; flex-direction: row; gap: 10px;">
-					<div style="flex: 1;">
-						<label for="tipoTarja" class="form-label" style="font-weight: bold; font-size: 13px;"
-							data-i18n="prod_lbl_tarja">Tipo de Receita / Tarja</label>
-						<select class="form-select" id="tipoTarja" form="formProduto"
-							style="padding: 9px; width: 100%;">
-							<option value="MIP" data-i18n="prod_opt_mip">Venda Livre (MIP)</option>
-							<option value="VERMELHA" data-i18n="prod_opt_vermelha">Tarja Vermelha (Sem Retenção)
-							</option>
-							<option value="RETENCAO" data-i18n="prod_opt_retencao">Tarja Vermelha (Com Retenção)
-							</option>
-							<option value="PRETA" data-i18n="prod_opt_preta">Tarja Preta / Psicotrópico</option>
-						</select>
-					</div>
-					<div style="flex: 1;">
-						<label for="lote" class="form-label" style="font-weight: bold; font-size: 13px;"
-							data-i18n="prod_lbl_lote">Lote</label>
-						<input type="text" class="form-control" id="lote" form="formProduto" placeholder="Ex: L2026A"
-							style="padding: 9px; width: 100%;">
-					</div>
-					<div style="flex: 1;">
-						<label for="pmc" class="form-label" style="font-weight: bold; font-size: 13px;"
-							data-i18n="prod_lbl_pmc">PMC (Teto R$)</label>
-						<input type="number" step="0.01" class="form-control" id="pmc" form="formProduto"
-							placeholder="0.00" style="padding: 9px; width: 100%;">
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- 🛸 PAINEL FLUTUANTE EXCLUSIVO: CRUD DE CATEGORIA EM MEMÓRIA -->
-		<div id="modalRapidoCategoria"
-			style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 3000; align-items: center; justify-content: center;">
-			<div
-				style="width: 280px; background: #1e272e; border: 2px solid #ff9800; border-radius: 8px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
-
+			<!-- 🛸 PAINEL FLUTUANTE EXCLUSIVO: CRUD DE CATEGORIA EM MEMÓRIA -->
+			<div id="modalRapidoCategoria"
+				style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 3000; align-items: center; justify-content: center;">
 				<div
-					style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255, 152, 0, 0.4); padding-bottom: 8px; margin-bottom: 12px;">
-					<span id="tituloModalCategoria"
-						style="color: #ff9800; font-weight: bold; font-family: monospace; font-size: 13px;"
-						data-i18n="prod_cat_titulo">::: CRUD CATEGORIA :::</span>
-					<button type="button" onclick="fecharModalRapidoCategoria()"
-						style="background: #e74c3c; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; padding: 3px 8px;">X</button>
-				</div>
+					style="width: 280px; background: #1e272e; border: 2px solid #ff9800; border-radius: 8px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
 
-				<input type="hidden" id="categoriaEdicaoId">
-
-				<div style="margin-bottom: 12px;">
-					<label
-						style="font-size: 11px; color: #ffb74d; font-weight: bold; display: block; margin-bottom: 4px;"
-						data-i18n="prod_cat_lbl_nome">NOME DO SETOR / CATEGORIA:</label>
-					<input type="text" id="inputNovaCategoriaNome" class="form-control"
-						placeholder="Ex: ELÉTRICA, TINTAS" data-i18n-placeholder="prod_cat_ph_nome"
-						style="padding: 8px; font-size: 13px;">
-				</div>
-
-				<div style="display: flex; flex-direction: column; gap: 7px;">
-					<button type="button" onclick="prepararNovaCategoria()" data-i18n="prod_cat_btn_nova"
-						style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #9b59b6; color: #ffffff;">
-						Nova Categoria
-					</button>
-					<button type="button" onclick="salvarCategoriaInstantanea()" data-i18n="prod_cat_btn_confirmar"
-						style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #ffffff; color: #1e272e;">
-						Confirmar na Memória
-					</button>
-					<button type="button" id="btnExcluirCategoria" onclick="excluirCategoriaSelecionada()"
-						data-i18n="prod_cat_btn_excluir"
-						style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #9b59b6; color: #ffffff;">
-						Excluir Categoria
-					</button>
-					<button type="button" onclick="fecharModalRapidoCategoria()" data-i18n="btn_fechar"
-						style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #ffffff; color: #1e272e;">
-						Fechar
-					</button>
-				</div>
-			</div>
-		</div>
-
-		<!-- Coluna Direita: Tabela Larga Horizontal -->
-		<div class="col-xl-8 col-lg-7">
-			<div class="box-custom h-100">
-				<h4 data-i18n="prod_titulo_catalogo">📦 Catálogo de Produtos por Fornecedor</h4>
-				<div style="max-height: 650px; overflow-y: auto; padding-right: 5px;">
-					<div class="d-flex fw-bold text-uppercase p-2 mb-2"
-						style="background: rgba(0, 0, 0, 0.6); color: #ff9800; font-size: 11px; border-bottom: 2px solid #ff9800; letter-spacing: 1px;">
-						<div style="flex: 2;" data-i18n="prod_th_nome_cod">📦 Nome / Descrição [Código Barras]</div>
-						<div style="flex: 1; text-align: right; padding-right: 15px;" data-i18n="prod_th_estoque">
-							Estoque Atual</div>
+					<div
+						style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255, 152, 0, 0.4); padding-bottom: 8px; margin-bottom: 12px;">
+						<span id="tituloModalCategoria"
+							style="color: #ff9800; font-weight: bold; font-family: monospace; font-size: 13px;"
+							data-i18n="prod_cat_titulo">::: CRUD CATEGORIA :::</span>
+						<button type="button" onclick="fecharModalRapidoCategoria()"
+							style="background: #e74c3c; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; padding: 3px 8px;">X</button>
 					</div>
 
-					<div id="containerFornecedoresProdutos"></div>
-				</div>
-			</div>
-		</div>
+					<input type="hidden" id="categoriaEdicaoId">
 
-
-		<!-- 🔍 MODAL JOGO RÁPIDO: CONSULTA VITRINE POR CATEGORIA -->
-		<div id="modalConsultaVitrine"
-			style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 3000; justify-content: center; align-items: flex-start; padding: 15px 20px;">
-			<div id="caixaConsultaVitrine"
-				style="position: relative; background: #16261c; border: 2px solid #2e7d32; border-radius: 10px; width: 100%; max-width: 1050px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
-
-				<div id="headerConsultaVitrine" title="Clique e arraste para mover"
-					style="background: #1e3525; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e7d32; cursor: move;">
-					<h4 style="margin: 0; color: #4af37a;" data-i18n="prod_vit_titulo">🔍 Vitrine Rápida por Categoria /
-						Setor</h4>
-					<button type="button" onclick="fecharConsultaVitrine()" data-i18n="btn_x_fechar"
-						style="background: #e74c3c; color: white; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">
-						X Fechar
-					</button>
-				</div>
-
-				<div style="padding: 12px 20px; background: #121f17; border-bottom: 1px solid #243b2c;">
-					<input type="text" id="inputFiltroVitrine" onkeyup="filtrarArvoreVitrine()"
-						placeholder="Digite a categoria ou produto (Ex: Ciclismo, Bike, Monark)..."
-						data-i18n-placeholder="prod_vit_ph_filtro"
-						style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #3c6348; background: #0d1711; color: white; font-size: 15px;">
-				</div>
-
-				<div id="corpoArvoreVitrine" style="padding: 18px 20px; overflow-y: auto; flex: 1;"
-					data-i18n="prod_vit_carregando">
-					Carregando vitrine...
-				</div>
-			</div>
-		</div>
-
-		<!-- 🏷️ MODAL APV: ALTERAÇÃO DE PREÇO DE VENDA (COM TRAVA DE CUSTO E ESTOQUE) -->
-		<div id="modalApvPreco"
-			style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 3100; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box;">
-			<div id="boxModalApv"
-				style="background: #16261c; border: 2px solid #f59e0b; border-radius: 10px; width: 100%; max-width: 640px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.7); box-sizing: border-box;">
-
-				<div id="headerModalApv"
-					style="background: #233328; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f59e0b; gap: 10px;">
-					<h4 style="margin: 0; color: #facc15; font-size: 15px;" data-i18n="prod_apv_titulo">🏷️ APV - Alteração de Preço de Venda</h4>
-					<button type="button" onclick="fecharModalApv()" data-i18n="btn_x_fechar"
-						style="background: #e74c3c; color: white; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; white-space: nowrap;">
-						X Fechar
-					</button>
-				</div>
-
-				<div
-					style="padding: 10px 16px; background: #121f17; border-bottom: 1px solid #243b2c; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
-					<div style="width: 100%; max-width: 280px;">
+					<div style="margin-bottom: 12px;">
 						<label
-							style="display: block; font-size: 11px; color: #facc15; margin-bottom: 4px; font-weight: bold;" data-i18n="prod_apv_lbl_doc">1. Nº Autorização Diretoria</label>
-						<input type="text" id="inputDocApv" placeholder="Ex: 1871 ou APV-001/2026"
-							style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #f59e0b; background: #0d1711; color: #facc15; font-weight: bold; box-sizing: border-box;">
+							style="font-size: 11px; color: #ffb74d; font-weight: bold; display: block; margin-bottom: 4px;"
+							data-i18n="prod_cat_lbl_nome">NOME DO SETOR / CATEGORIA:</label>
+						<input type="text" id="inputNovaCategoriaNome" class="form-control"
+							placeholder="Ex: ELÉTRICA, TINTAS" data-i18n-placeholder="prod_cat_ph_nome"
+							style="padding: 8px; font-size: 13px;">
+					</div>
+
+					<div style="display: flex; flex-direction: column; gap: 7px;">
+						<button type="button" onclick="prepararNovaCategoria()" data-i18n="prod_cat_btn_nova"
+							style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #9b59b6; color: #ffffff;">
+							Nova Categoria
+						</button>
+						<button type="button" onclick="salvarCategoriaInstantanea()" data-i18n="prod_cat_btn_confirmar"
+							style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #ffffff; color: #1e272e;">
+							Confirmar na Memória
+						</button>
+						<button type="button" id="btnExcluirCategoria" onclick="excluirCategoriaSelecionada()"
+							data-i18n="prod_cat_btn_excluir"
+							style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #9b59b6; color: #ffffff;">
+							Excluir Categoria
+						</button>
+						<button type="button" onclick="fecharModalRapidoCategoria()" data-i18n="btn_fechar"
+							style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #ffffff; color: #1e272e;">
+							Fechar
+						</button>
 					</div>
 				</div>
+			</div>
 
-				<div style="padding: 12px 16px; overflow-y: auto; overflow-x: auto; flex: 1;">
-					<table style="width: 100%; border-collapse: collapse; color: white; font-size: 13px;">
-						<thead>
-							<tr style="border-bottom: 2px solid #2e4d39; color: #9eb3a4; text-align: left;">
-								<th style="padding: 8px;" data-i18n="prod_apv_th_prod">Produto</th>
-								<th style="padding: 8px; text-align: center; white-space: nowrap;" data-i18n="prod_apv_th_custo">Custo (Fixo)</th>
-								<th style="padding: 8px; text-align: center; white-space: nowrap;" data-i18n="prod_apv_th_atual">Preço Atual</th>
-								<th style="padding: 8px; text-align: center; white-space: nowrap;" data-i18n="prod_apv_th_novo">Novo Preço</th>
-							</tr>
-						</thead>
-						<tbody id="tbodyApvProdutos"></tbody>
-					</table>
-				</div>
+			<!-- Coluna Direita: Tabela Larga Horizontal -->
+			<div id="colunaCatalogoProduto" style="flex: 1; min-width: 450px;">
+				<h4 data-i18n="prod_titulo_catalogo">📦 Catálogo de Produtos por Fornecedor</h4>
 
-				<div id="footerModalApv"
-					style="background: #121f17; padding: 12px 16px; border-top: 1px solid #243b2c; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-					<small style="color: #9eb3a4;" data-i18n="prod_apv_aviso">* Custo e estoque permanecem bloqueados. Preencha apenas os itens que terão reajuste.</small>
-					<button type="button" id="btnProcessarApv" onclick="processarApvPrecos()" data-i18n="prod_apv_btn_processar"
-						style="background: #2e7d32; color: white; border: none; border-radius: 6px; padding: 10px 16px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap;">
-						✅ Processar APV
-					</button>
+				<div class="box-custom h-100">
+					<h4 data-i18n="prod_titulo_catalogo">📦 Catálogo de Produtos por Fornecedor</h4>
+					<div style="max-height: 650px; overflow-y: auto; padding-right: 5px;">
+						<div class="d-flex fw-bold text-uppercase p-2 mb-2"
+							style="background: rgba(0, 0, 0, 0.6); color: #ff9800; font-size: 11px; border-bottom: 2px solid #ff9800; letter-spacing: 1px;">
+							<div style="flex: 2;" data-i18n="prod_th_nome_cod">📦 Nome / Descrição [Código Barras]</div>
+							<div style="flex: 1; text-align: right; padding-right: 15px;" data-i18n="prod_th_estoque">
+								Estoque Atual</div>
+						</div>
+
+						<div id="containerFornecedoresProdutos"></div>
+					</div>
 				</div>
 			</div>
-		</div>
-	</div> <!-- Fecha GRID PRINCIPAL (.row.g-4) -->
-	</div> <!-- Fecha .container-fluid -->
+
+
+			<!-- 🔍 MODAL JOGO RÁPIDO: CONSULTA VITRINE POR CATEGORIA -->
+			<div id="modalConsultaVitrine"
+				style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 3000; justify-content: center; align-items: flex-start; padding: 15px 20px;">
+				<div id="caixaConsultaVitrine"
+					style="position: relative; background: #16261c; border: 2px solid #2e7d32; border-radius: 10px; width: 100%; max-width: 1050px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+
+					<div id="headerConsultaVitrine" title="Clique e arraste para mover"
+						style="background: #1e3525; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e7d32; cursor: move;">
+						<h4 style="margin: 0; color: #4af37a;" data-i18n="prod_vit_titulo">🔍 Vitrine Rápida por
+							Categoria /
+							Setor</h4>
+						<button type="button" onclick="fecharConsultaVitrine()" data-i18n="btn_x_fechar"
+							style="background: #e74c3c; color: white; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer;">
+							X Fechar
+						</button>
+					</div>
+
+					<div style="padding: 12px 20px; background: #121f17; border-bottom: 1px solid #243b2c;">
+						<input type="text" id="inputFiltroVitrine" onkeyup="filtrarArvoreVitrine()"
+							placeholder="Digite a categoria ou produto (Ex: Ciclismo, Bike, Monark)..."
+							data-i18n-placeholder="prod_vit_ph_filtro"
+							style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #3c6348; background: #0d1711; color: white; font-size: 15px;">
+					</div>
+					<div id="corpoArvoreVitrine"
+						style="padding: 18px 20px; overflow-y: auto; flex: 1; min-height: 360px;"
+						data-i18n="prod_vit_carregando">
+						Carregando vitrine...
+					</div>
+				</div>
+			</div>
+
+			<!-- 🏷️ MODAL APV: ALTERAÇÃO DE PREÇO DE VENDA (COM TRAVA DE CUSTO E ESTOQUE) -->
+			<div id="modalApvPreco"
+				style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 3100; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box;">
+				<div id="boxModalApv"
+					style="background: #16261c; border: 2px solid #f59e0b; border-radius: 10px; width: 100%; max-width: 640px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.7); box-sizing: border-box;">
+
+					<div id="headerModalApv"
+						style="background: #233328; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f59e0b; gap: 10px;">
+						<h4 style="margin: 0; color: #facc15; font-size: 15px;" data-i18n="prod_apv_titulo">🏷️ APV -
+							Alteração de Preço de Venda</h4>
+						<button type="button" onclick="fecharModalApv()" data-i18n="btn_x_fechar"
+							style="background: #e74c3c; color: white; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; white-space: nowrap;">
+							X Fechar
+						</button>
+					</div>
+
+					<div
+						style="padding: 10px 16px; background: #121f17; border-bottom: 1px solid #243b2c; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+						<div style="width: 100%; max-width: 280px;">
+							<label
+								style="display: block; font-size: 11px; color: #facc15; margin-bottom: 4px; font-weight: bold;"
+								data-i18n="prod_apv_lbl_doc">1. Nº Autorização Diretoria</label>
+							<input type="text" id="inputDocApv" placeholder="Ex: 1871 ou APV-001/2026"
+								style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #f59e0b; background: #0d1711; color: #facc15; font-weight: bold; box-sizing: border-box;">
+						</div>
+					</div>
+
+					<div style="padding: 12px 16px; overflow-y: auto; overflow-x: auto; flex: 1;">
+						<table style="width: 100%; border-collapse: collapse; color: white; font-size: 13px;">
+							<thead>
+								<tr style="border-bottom: 2px solid #2e4d39; color: #9eb3a4; text-align: left;">
+									<th style="padding: 8px;" data-i18n="prod_apv_th_prod">Produto</th>
+									<th style="padding: 8px; text-align: center; white-space: nowrap;"
+										data-i18n="prod_apv_th_custo">Custo (Fixo)</th>
+									<th style="padding: 8px; text-align: center; white-space: nowrap;"
+										data-i18n="prod_apv_th_atual">Preço Atual</th>
+									<th style="padding: 8px; text-align: center; white-space: nowrap;"
+										data-i18n="prod_apv_th_novo">Novo Preço</th>
+								</tr>
+							</thead>
+							<tbody id="tbodyApvProdutos"></tbody>
+						</table>
+					</div>
+
+					<div id="footerModalApv"
+						style="background: #121f17; padding: 12px 16px; border-top: 1px solid #243b2c; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+						<small style="color: #9eb3a4;" data-i18n="prod_apv_aviso">* Custo e estoque permanecem
+							bloqueados. Preencha apenas os itens que terão reajuste.</small>
+						<button type="button" id="btnProcessarApv" onclick="processarApvPrecos()"
+							data-i18n="prod_apv_btn_processar"
+							style="background: #2e7d32; color: white; border: none; border-radius: 6px; padding: 10px 16px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap;">
+							✅ Processar APV
+						</button>
+					</div>
+				</div>
+			</div>
+		</div> <!-- Fecha GRID PRINCIPAL (.row.g-4) -->
 
 
 
-	<!-- ⚙️ BOTÃO FIXO NA TELA -->
-	<button id="btnAbrirPainelProduto" type="button" onclick="togglePainelProdutoDirect()"
-		style="position: fixed; top: 30px; right: 25px; z-index: 1999; background: #ff9800; color: #111; border: none; border-radius: 6px; padding: 8px 13px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
-		⚙️ AÇÕES
-	</button>
-	<!-- ⚙️ CENTRAL DE AÇÕES DO BALCÃO -->
-	<button id="btnAbrirPainelProduto" type="button" onclick="togglePainelProdutoDirect()" style="
+
+		<!-- ⚙️ BOTÃO FIXO NA TELA -->
+		<button id="btnAbrirPainelProduto" type="button" onclick="togglePainelProdutoDirect()"
+			style="position: fixed; top: 30px; right: 25px; z-index: 1999; background: #ff9800; color: #111; border: none; border-radius: 6px; padding: 8px 13px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+			⚙️ AÇÕES
+		</button>
+		<!-- ⚙️ CENTRAL DE AÇÕES DO BALCÃO -->
+		<button id="btnAbrirPainelProduto" type="button" onclick="togglePainelProdutoDirect()" style="
 	            position: fixed;
 	            top: 30px;
 	            right: 25px;
@@ -674,21 +731,21 @@
 	            cursor: pointer;
 	            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 	        ">
-		⚙️ AÇÕES
-	</button>
+			⚙️ AÇÕES
+		</button>
 
-	<div id="painelProduto" class="painel-flutuante" style="display:block;">
+		<div id="painelProduto" class="painel-flutuante" style="display:block;">
 
-		<div id="painelProdutoHeader" class="painel-header">
+			<div id="painelProdutoHeader" class="painel-header">
 
-			<span style="
+				<span style="
 	            color:#ff9800;
 	            font-weight:bold;
 	            font-family:monospace;">
-				::: PRODUTOS :::
-			</span>
+					::: PRODUTOS :::
+				</span>
 
-			<button type="button" onclick="togglePainelProdutoDirect()" style="
+				<button type="button" onclick="togglePainelProdutoDirect()" style="
 	                    background:#e74c3c;
 	                    color:white;
 	                    border:none;
@@ -697,31 +754,31 @@
 	                    cursor:pointer;
 	                    font-size:12px;
 	                    padding:4px 8px;">
-				X
-			</button>
+					X
+				</button>
 
-		</div>
+			</div>
 
 
-		<div class="painel-corpo">
+			<div class="painel-corpo">
 
-			<button type="button" class="btn-menu-vertical" style="background:#00897b; color:white;"
-				data-i18n="prod_btn_consultar" onclick="abrirConsultaVitrine(); fecharPainelAcoes();">
-				🔎 Consultar / Lançar Produto
-			</button>
+				<button type="button" class="btn-menu-vertical" style="background:#00897b; color:white;"
+					data-i18n="prod_btn_consultar" onclick="abrirConsultaVitrine(); fecharPainelAcoes();">
+					🔎 Consultar / Lançar Produto
+				</button>
 
-			<button type="button" class="btn-menu-vertical" data-i18n="prod_btn_cadastrar"
-				onclick="acionarIncluir(); fecharPainelAcoes();">
-				➕ Cadastrar Produto
-			</button>
+				<button type="button" class="btn-menu-vertical" data-i18n="prod_btn_cadastrar"
+					onclick="mostrarFormularioProduto(); acionarIncluir(); fecharPainelAcoes();">
+					➕ Cadastrar Produto
+				</button>
 
-			<button type="button" class="btn-menu-vertical" style="background:#27ae60; color:white; font-weight:bold;"
-				data-i18n="prod_btn_gravar"
-				onclick="const est=document.getElementById('estoqueAtual'); if(est){est.required=false; est.removeAttribute('required');} document.getElementById('btnSalvar').click(); fecharPainelAcoes();">
-				💾 Gravar Produto (F10)
-			</button>
+				<button type="button" class="btn-menu-vertical"
+					style="background:#27ae60; color:white; font-weight:bold;" data-i18n="prod_btn_gravar"
+					onclick="const est=document.getElementById('estoqueAtual'); if(est){est.required=false; est.removeAttribute('required');} document.getElementById('btnSalvar').click(); fecharPainelAcoes();">
+					💾 Gravar Produto (F10)
+				</button>
 
-			<div id="submenuFotosProduto" style="
+				<div id="submenuFotosProduto" style="
 			                display:none;
 			                flex-direction:column;
 			                gap:5px;
@@ -730,353 +787,356 @@
 			                border-radius:6px;
 			                border-left:3px solid #38bdf8;
 			             ">
+				</div>
+
+				<button type="button" class="btn-menu-vertical"
+					style="background:#f59e0b; color:#111; font-weight:bold;" data-i18n="prod_btn_apv"
+					onclick="abrirModalApv(); fecharPainelAcoes();">
+					🏷️ APV - Preço Venda
+				</button>
+
+				<button type="button" class="btn-menu-vertical" data-i18n="prod_btn_voltar"
+					onclick="window.location.href='/menu/menu.html'">
+					↩ Voltar
+				</button>
+
 			</div>
 
-			<button type="button" class="btn-menu-vertical" style="background:#f59e0b; color:#111; font-weight:bold;"
-				data-i18n="prod_btn_apv" onclick="abrirModalApv(); fecharPainelAcoes();">
-				🏷️ APV - Preço Venda
-			</button>
-
-			<button type="button" class="btn-menu-vertical" data-i18n="prod_btn_voltar"
-				onclick="window.location.href='/menu/menu.html'">
-				↩ Voltar
-			</button>
-
 		</div>
-
-	</div>
-	<!-- Script de Arrasto do Menu Flutuante -->
-	<script>
-		const painel = document.getElementById("meuPainelFlutuante");
-		const header = document.getElementById("meuPainelHeader");
-		let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-
-		if (header) {
-			header.onmousedown = iniciarArrasto;
-		} else if (painel) {
-			painel.onmousedown = iniciarArrasto;
-		}
-
-		function iniciarArrasto(e) {
-			e = e || window.event;
-			e.preventDefault();
-			pos3 = e.clientX;
-			pos4 = e.clientY;
-			document.onmouseup = pararArrasto;
-			document.onmousemove = arrastandoPainel;
-		}
-
-		function arrastandoPainel(e) {
-			e = e || window.event;
-			e.preventDefault();
-			pos1 = pos3 - e.clientX;
-			pos2 = pos4 - e.clientY;
-			pos3 = e.clientX;
-			pos4 = e.clientY;
-			painel.style.top = (painel.offsetTop - pos2) + "px";
-			painel.style.left = (painel.offsetLeft - pos1) + "px";
-			painel.style.right = "auto";
-		}
-
-		function pararArrasto() {
-			document.onmouseup = null;
-			document.onmousemove = null;
-		}
-
-		function aplicarRegraOrigemCadastro() {
-					const selectOrigem = document.getElementById("origemCadastro");
-					if (!selectOrigem) return;
-
-					// Verifica pelo VALUE ("COM_NF"), que funciona em qualquer idioma!
-					const ehNotaFiscal = selectOrigem.value === "COM_NF";
-
-					// Varre apenas os inputs do formulário principal (#formProduto)
-					const todosInputs = document.querySelectorAll("#formProduto input, #blocoValoresArtesanal input");
-
-					todosInputs.forEach(campo => {
-						if (campo.type === "file" || campo.type === "date" || campo.type === "hidden" || campo.type === "search") return;
-						const idOuNome = (campo.id + " " + campo.name).toLowerCase();
-						if (idOuNome.includes("codigo") || idOuNome.includes("barras") || idOuNome.includes("nome") || idOuNome.includes("busca")) {
-							return;
-						}
-						if (ehNotaFiscal) {
-							if (campo.type === "number") {
-								campo.value = "0";
-							} else {
-								campo.value = "0,00";
-							}
-							campo.readOnly = true;
-							campo.required = false;
-							campo.style.opacity = "0.75";
-						} else {
-							campo.readOnly = false;
-							campo.required = (campo.id !== "estoqueAtual");
-							campo.style.opacity = "1";
-						}
-					});
-				}
-
-		// Dispara ao abrir a tela
-		document.addEventListener("DOMContentLoaded", () => {
-			const selectOrigem = document.getElementById("origemCadastro") ||
-				Array.from(document.querySelectorAll("select")).find(s => s.innerText.includes("Nota Fiscal"));
-			if (selectOrigem) {
-				selectOrigem.addEventListener("change", aplicarRegraOrigemCadastro);
-				aplicarRegraOrigemCadastro();
-			}
-		});
-
-
-	</script>
-
-	<!-- Conexão direta com o motor lógico unificado -->
-	<script src="/produto/appFarmacia.js"></script>
-	<script src="/produto/appProduto.js"></script>
-
-	<script>
-		function alternarVitrineProduto() {
-			const corpo = document.getElementById("corpoVitrineProduto");
-			const btn = document.getElementById("btnToggleVitrine");
-			if (!corpo || !btn) return;
-
-			if (corpo.style.display === "none") {
-				corpo.style.display = "block";
-				btn.textContent = "—";
-				btn.title = "Minimizar Vitrine";
-			} else {
-				corpo.style.display = "none";
-				btn.textContent = "⬜";
-				btn.title = "Maximizar Vitrine";
-			}
-		}
-		// 1. Arrasto da Vitrine (PC + Celular)
-		(function iniciarArrasteVitrine() {
-			const vitrine = document.getElementById("painelVitrineProduto");
-			const alca = document.getElementById("headerVitrineProduto");
-			if (!vitrine || !alca) return;
-
-			let arrastando = false, offsetX = 0, offsetY = 0;
-			alca.style.touchAction = "none";
-
-			function obterCoords(e) {
-				if (e.touches && e.touches.length > 0) {
-					return {x: e.touches[0].clientX, y: e.touches[0].clientY};
-				}
-				return {x: e.clientX, y: e.clientY};
-			}
-
-			function iniciar(e) {
-				if (e.target.tagName === "BUTTON") return;
-				if (e.cancelable) e.preventDefault();
-				const c = obterCoords(e);
-				arrastando = true;
-				const rect = vitrine.getBoundingClientRect();
-				vitrine.style.right = "auto";
-				vitrine.style.left = rect.left + "px";
-				vitrine.style.top = rect.top + "px";
-				offsetX = c.x - rect.left;
-				offsetY = c.y - rect.top;
-			}
-
-			function mover(e) {
-				if (!arrastando) return;
-				if (e.cancelable) e.preventDefault();
-				const c = obterCoords(e);
-				const novoLeft = Math.max(0, Math.min(window.innerWidth - vitrine.offsetWidth, c.x - offsetX));
-				const novoTop = Math.max(0, Math.min(window.innerHeight - vitrine.offsetHeight, c.y - offsetY));
-				vitrine.style.left = novoLeft + "px";
-				vitrine.style.top = novoTop + "px";
-			}
-
-			function parar() {
-				arrastando = false;
-			}
-
-			alca.addEventListener("mousedown", iniciar);
-			document.addEventListener("mousemove", mover);
-			document.addEventListener("mouseup", parar);
-
-			alca.addEventListener("touchstart", iniciar, {passive: false});
-			document.addEventListener("touchmove", mover, {passive: false});
-			document.addEventListener("touchend", parar);
-		})();
-
-		// 2. Controle do Submenu de Fotos e Auto-Fechamento do Painel AÇÕES
-		function fecharPainelAcoes() {
-			const painel = document.getElementById("painelProduto");
-			const submenu = document.getElementById("submenuFotosProduto");
-			if (submenu) submenu.style.display = "none";
-			if (painel) painel.style.display = "none";
-		}
-
-		function alternarSubmenuFotos() {
-			const submenu = document.getElementById("submenuFotosProduto");
-			if (!submenu) return;
-			submenu.style.display = (submenu.style.display === "none" || submenu.style.display === "") ? "flex" : "none";
-		}
-
-		function acaoFotoProduto(modo) {
-			fecharPainelAcoes();
-
-			const painelArvore = document.getElementById("painelProdutoArvore");
-			if (painelArvore) painelArvore.style.display = "none";
-
-			const vitrine = document.getElementById("painelVitrineProduto");
-			const corpo = document.getElementById("corpoVitrineProduto");
-			const inputFoto = document.getElementById("inputFotoProduto");
-
-			// Garante que o ID ativo seja o do produto clicado na árvore
-			const idProduto = (typeof produtoArvoreSelecionado !== "undefined" && produtoArvoreSelecionado)
-				? produtoArvoreSelecionado.id
-				: produtoSelecionadoId;
-
-			if (idProduto) {
-				produtoSelecionadoId = idProduto;
-			}
-
-			if (modo === "incluir") {
-				if (vitrine) {
-					vitrine.style.zIndex = "4500";
-					vitrine.style.display = "block";
-				}
-				if (corpo) corpo.style.display = "block";
-				if (inputFoto) inputFoto.click(); // Incluir abre a pasta direto
-
-			} else if (modo === "alterar") {
-				// 1. Busca e carrega a foto atual cadastrada no banco dentro da Vitrine
-				if (idProduto && typeof carregarFotoProduto === "function") {
-					carregarFotoProduto(idProduto);
-				}
-
-				// 2. Exibe a Vitrine na frente de tudo (z-index 4500) sem abrir o explorador de arquivos ainda
-				if (vitrine) {
-					vitrine.style.zIndex = "4500";
-					vitrine.style.display = "block";
-				}
-				if (corpo) corpo.style.display = "block";
-
-				// Agora você vê a foto atual e clica no botão "📁 Anexar / Trocar Foto" que já existe na Vitrine!
-
-			} else if (modo === "remover") {
-				if (typeof limparFotoVitrine === "function") {
-					limparFotoVitrine();
-				}
-				if (vitrine) vitrine.style.display = "none";
-			}
-		}
-
-
-
-
-	</script>
-	<script>
-		function habilitarArrastoHibrido(elemento, alca, isBotaoClicavel = false) {
-			if (!elemento || !alca) return;
-
+		<!-- Script de Arrasto do Menu Flutuante -->
+		<script>
+			const painel = document.getElementById("meuPainelFlutuante");
+			const header = document.getElementById("meuPainelHeader");
 			let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-			let moveu = false;
 
-			alca.style.touchAction = "none"; // Evita rolar a tela no celular ao arrastar
-			alca.style.cursor = "move";
-
-			function obterCoords(e) {
-				if (e.touches && e.touches.length > 0) {
-					return {x: e.touches[0].clientX, y: e.touches[0].clientY};
-				}
-				return {x: e.clientX, y: e.clientY};
+			if (header) {
+				header.onmousedown = iniciarArrasto;
+			} else if (painel) {
+				painel.onmousedown = iniciarArrasto;
 			}
 
-			function iniciar(e) {
-				// Ignora o arrasto se clicou exatamente no botão "X" de fechar
-				if (e.target.tagName === "BUTTON" && e.target !== alca) return;
-
-				moveu = false;
-				const coords = obterCoords(e);
-				pos3 = coords.x;
-				pos4 = coords.y;
-
-				document.addEventListener("mousemove", arrastar);
-				document.addEventListener("mouseup", parar);
-				document.addEventListener("touchmove", arrastar, {passive: false});
-				document.addEventListener("touchend", parar);
+			function iniciarArrasto(e) {
+				e = e || window.event;
+				e.preventDefault();
+				pos3 = e.clientX;
+				pos4 = e.clientY;
+				document.onmouseup = pararArrasto;
+				document.onmousemove = arrastandoPainel;
 			}
 
-			function arrastar(e) {
-				const coords = obterCoords(e);
-				pos1 = pos3 - coords.x;
-				pos2 = pos4 - coords.y;
+			function arrastandoPainel(e) {
+				e = e || window.event;
+				e.preventDefault();
+				pos1 = pos3 - e.clientX;
+				pos2 = pos4 - e.clientY;
+				pos3 = e.clientX;
+				pos4 = e.clientY;
+				painel.style.top = (painel.offsetTop - pos2) + "px";
+				painel.style.left = (painel.offsetLeft - pos1) + "px";
+				painel.style.right = "auto";
+			}
 
-				// Só considera arrasto se deslocou mais de 4px (evita travar clique simples no celular)
-				if (Math.abs(pos1) > 4 || Math.abs(pos2) > 4) {
-					moveu = true;
+			function pararArrasto() {
+				document.onmouseup = null;
+				document.onmousemove = null;
+			}
+
+			function aplicarRegraOrigemCadastro() {
+				const selectOrigem = document.getElementById("origemCadastro");
+				if (!selectOrigem) return;
+
+				// Verifica pelo VALUE ("COM_NF"), que funciona em qualquer idioma!
+				const ehNotaFiscal = selectOrigem.value === "COM_NF";
+
+				// Varre apenas os inputs do formulário principal (#formProduto)
+				const todosInputs = document.querySelectorAll("#formProduto input, #blocoValoresArtesanal input");
+
+				todosInputs.forEach(campo => {
+					if (campo.type === "file" || campo.type === "date" || campo.type === "hidden" || campo.type === "search") return;
+					const idOuNome = (campo.id + " " + campo.name).toLowerCase();
+					if (idOuNome.includes("codigo") || idOuNome.includes("barras") || idOuNome.includes("nome") || idOuNome.includes("busca")) {
+						return;
+					}
+					if (ehNotaFiscal) {
+						if (campo.type === "number") {
+							campo.value = "0";
+						} else {
+							campo.value = "0,00";
+						}
+						campo.readOnly = true;
+						campo.required = false;
+						campo.style.opacity = "0.75";
+					} else {
+						campo.readOnly = false;
+						campo.required = (campo.id !== "estoqueAtual");
+						campo.style.opacity = "1";
+					}
+				});
+			}
+
+			// Dispara ao abrir a tela
+			document.addEventListener("DOMContentLoaded", () => {
+				const selectOrigem = document.getElementById("origemCadastro") ||
+					Array.from(document.querySelectorAll("select")).find(s => s.innerText.includes("Nota Fiscal"));
+				if (selectOrigem) {
+					selectOrigem.addEventListener("change", aplicarRegraOrigemCadastro);
+					aplicarRegraOrigemCadastro();
+				}
+			});
+
+
+		</script>
+
+		<script>
+			function alternarVitrineProduto() {
+				const corpo = document.getElementById("corpoVitrineProduto");
+				const btn = document.getElementById("btnToggleVitrine");
+				if (!corpo || !btn) return;
+
+				if (corpo.style.display === "none") {
+					corpo.style.display = "block";
+					btn.textContent = "—";
+					btn.title = "Minimizar Vitrine";
+				} else {
+					corpo.style.display = "none";
+					btn.textContent = "⬜";
+					btn.title = "Maximizar Vitrine";
+				}
+			}
+			// 1. Arrasto da Vitrine (PC + Celular)
+			(function iniciarArrasteVitrine() {
+				const vitrine = document.getElementById("painelVitrineProduto");
+				const alca = document.getElementById("headerVitrineProduto");
+				if (!vitrine || !alca) return;
+
+				let arrastando = false, offsetX = 0, offsetY = 0;
+				alca.style.touchAction = "none";
+
+				function obterCoords(e) {
+					if (e.touches && e.touches.length > 0) {
+						return {x: e.touches[0].clientX, y: e.touches[0].clientY};
+					}
+					return {x: e.clientX, y: e.clientY};
 				}
 
-				if (moveu) {
+				function iniciar(e) {
+					if (e.target.tagName === "BUTTON") return;
 					if (e.cancelable) e.preventDefault();
+					const c = obterCoords(e);
+					arrastando = true;
+					const rect = vitrine.getBoundingClientRect();
+					vitrine.style.right = "auto";
+					vitrine.style.left = rect.left + "px";
+					vitrine.style.top = rect.top + "px";
+					offsetX = c.x - rect.left;
+					offsetY = c.y - rect.top;
+				}
+
+				function mover(e) {
+					if (!arrastando) return;
+					if (e.cancelable) e.preventDefault();
+					const c = obterCoords(e);
+					const novoLeft = Math.max(0, Math.min(window.innerWidth - vitrine.offsetWidth, c.x - offsetX));
+					const novoTop = Math.max(0, Math.min(window.innerHeight - vitrine.offsetHeight, c.y - offsetY));
+					vitrine.style.left = novoLeft + "px";
+					vitrine.style.top = novoTop + "px";
+				}
+
+				function parar() {
+					arrastando = false;
+				}
+
+				alca.addEventListener("mousedown", iniciar);
+				document.addEventListener("mousemove", mover);
+				document.addEventListener("mouseup", parar);
+
+				alca.addEventListener("touchstart", iniciar, {passive: false});
+				document.addEventListener("touchmove", mover, {passive: false});
+				document.addEventListener("touchend", parar);
+			})();
+
+			// 2. Controle do Submenu de Fotos e Auto-Fechamento do Painel AÇÕES
+			function fecharPainelAcoes() {
+				const painel = document.getElementById("painelProduto");
+				const submenu = document.getElementById("submenuFotosProduto");
+				if (submenu) submenu.style.display = "none";
+				if (painel) painel.style.display = "none";
+			}
+
+			function alternarSubmenuFotos() {
+				const submenu = document.getElementById("submenuFotosProduto");
+				if (!submenu) return;
+				submenu.style.display = (submenu.style.display === "none" || submenu.style.display === "") ? "flex" : "none";
+			}
+
+			function acaoFotoProduto(modo) {
+				fecharPainelAcoes();
+
+				const painelArvore = document.getElementById("painelProdutoArvore");
+				if (painelArvore) painelArvore.style.display = "none";
+
+				const vitrine = document.getElementById("painelVitrineProduto");
+				const corpo = document.getElementById("corpoVitrineProduto");
+				const inputFoto = document.getElementById("inputFotoProduto");
+
+				// Garante que o ID ativo seja o do produto clicado na árvore
+				const idProduto = (typeof produtoArvoreSelecionado !== "undefined" && produtoArvoreSelecionado)
+					? produtoArvoreSelecionado.id
+					: produtoSelecionadoId;
+
+				if (idProduto) {
+					produtoSelecionadoId = idProduto;
+				}
+
+				if (modo === "incluir") {
+					if (vitrine) {
+						vitrine.style.zIndex = "4500";
+						vitrine.style.display = "block";
+					}
+					if (corpo) corpo.style.display = "block";
+					if (inputFoto) inputFoto.click(); // Incluir abre a pasta direto
+
+				} else if (modo === "alterar") {
+					// 1. Busca e carrega a foto atual cadastrada no banco dentro da Vitrine
+					if (idProduto && typeof carregarFotoProduto === "function") {
+						carregarFotoProduto(idProduto);
+					}
+
+					// 2. Exibe a Vitrine na frente de tudo (z-index 4500) sem abrir o explorador de arquivos ainda
+					if (vitrine) {
+						vitrine.style.zIndex = "4500";
+						vitrine.style.display = "block";
+					}
+					if (corpo) corpo.style.display = "block";
+
+					// Agora você vê a foto atual e clica no botão "📁 Anexar / Trocar Foto" que já existe na Vitrine!
+
+				} else if (modo === "remover") {
+					if (typeof limparFotoVitrine === "function") {
+						limparFotoVitrine();
+					}
+					if (vitrine) vitrine.style.display = "none";
+				}
+			}
+
+
+
+
+		</script>
+		<script>
+			function habilitarArrastoHibrido(elemento, alca, isBotaoClicavel = false) {
+				if (!elemento || !alca) return;
+
+				let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+				let moveu = false;
+
+				alca.style.touchAction = "none"; // Evita rolar a tela no celular ao arrastar
+				alca.style.cursor = "move";
+
+				function obterCoords(e) {
+					if (e.touches && e.touches.length > 0) {
+						return {x: e.touches[0].clientX, y: e.touches[0].clientY};
+					}
+					return {x: e.clientX, y: e.clientY};
+				}
+
+				function iniciar(e) {
+					// Ignora o arrasto se clicou exatamente no botão "X" de fechar
+					if (e.target.tagName === "BUTTON" && e.target !== alca) return;
+
+					moveu = false;
+					const coords = obterCoords(e);
 					pos3 = coords.x;
 					pos4 = coords.y;
 
-					elemento.style.top = (elemento.offsetTop - pos2) + "px";
-					elemento.style.left = (elemento.offsetLeft - pos1) + "px";
-					elemento.style.right = "auto";
-					elemento.style.bottom = "auto";
+					document.addEventListener("mousemove", arrastar);
+					document.addEventListener("mouseup", parar);
+					document.addEventListener("touchmove", arrastar, {passive: false});
+					document.addEventListener("touchend", parar);
 				}
+
+				function arrastar(e) {
+					const coords = obterCoords(e);
+					pos1 = pos3 - coords.x;
+					pos2 = pos4 - coords.y;
+
+					// Só considera arrasto se deslocou mais de 4px (evita travar clique simples no celular)
+					if (Math.abs(pos1) > 4 || Math.abs(pos2) > 4) {
+						moveu = true;
+					}
+
+					if (moveu) {
+						if (e.cancelable) e.preventDefault();
+						pos3 = coords.x;
+						pos4 = coords.y;
+
+						elemento.style.top = (elemento.offsetTop - pos2) + "px";
+						elemento.style.left = (elemento.offsetLeft - pos1) + "px";
+						elemento.style.right = "auto";
+						elemento.style.bottom = "auto";
+					}
+				}
+
+				function parar() {
+					document.removeEventListener("mousemove", arrastar);
+					document.removeEventListener("mouseup", parar);
+					document.removeEventListener("touchmove", arrastar);
+					document.removeEventListener("touchend", parar);
+
+					// Se for o botão "⚙️ AÇÕES" e ele foi arrastado, cancela o clique único para não abrir o painel
+					if (isBotaoClicavel && moveu) {
+						const bloquearClick = (ev) => {
+							ev.stopImmediatePropagation();
+							ev.preventDefault();
+							alca.removeEventListener("click", bloquearClick, true);
+						};
+						alca.addEventListener("click", bloquearClick, true);
+					}
+				}
+
+				alca.addEventListener("mousedown", iniciar);
+				alca.addEventListener("touchstart", iniciar, {passive: true});
 			}
 
-			function parar() {
-				document.removeEventListener("mousemove", arrastar);
-				document.removeEventListener("mouseup", parar);
-				document.removeEventListener("touchmove", arrastar);
-				document.removeEventListener("touchend", parar);
+			document.addEventListener("DOMContentLoaded", () => {
+				// 1. Torna o botão "⚙️ AÇÕES" arrastável (PC e Celular) sem disparar clique acidental
+				const btnAcoes = document.getElementById("btnAbrirPainelProduto");
+				habilitarArrastoHibrido(btnAcoes, btnAcoes, true);
 
-				// Se for o botão "⚙️ AÇÕES" e ele foi arrastado, cancela o clique único para não abrir o painel
-				if (isBotaoClicavel && moveu) {
-					const bloquearClick = (ev) => {
-						ev.stopImmediatePropagation();
-						ev.preventDefault();
-						alca.removeEventListener("click", bloquearClick, true);
-					};
-					alca.addEventListener("click", bloquearClick, true);
-				}
+				// 2. Torna o painel "::: CRUD PRODUTO :::" arrastável pela barra de título (PC e Celular)
+				const painelProd = document.getElementById("painelProduto");
+				const headerProd = document.getElementById("painelProdutoHeader");
+				habilitarArrastoHibrido(painelProd, headerProd, false);
+			});
+		</script>
+		<script>
+			function mostrarFormularioProduto() {
+				const standby = document.getElementById("painelStandby");
+				if (standby) standby.style.display = "none";
+
+				const colForm = document.getElementById("colunaFormularioProduto");
+				if (colForm) colForm.style.setProperty("display", "block", "important");
 			}
 
-			alca.addEventListener("mousedown", iniciar);
-			alca.addEventListener("touchstart", iniciar, {passive: true});
-		}
+			function esconderFormularioProduto() {
+				const colForm = document.getElementById("colunaFormularioProduto");
+				const boxArtesanal = document.getElementById("blocoValoresArtesanal");
+				const painel = document.getElementById("painelProduto");
+				const standby = document.getElementById("painelStandby");
 
-		document.addEventListener("DOMContentLoaded", () => {
-			// 1. Torna o botão "⚙️ AÇÕES" arrastável (PC e Celular) sem disparar clique acidental
-			const btnAcoes = document.getElementById("btnAbrirPainelProduto");
-			habilitarArrastoHibrido(btnAcoes, btnAcoes, true);
+				if (colForm) colForm.style.setProperty("display", "none", "important");
+				if (boxArtesanal) boxArtesanal.style.setProperty("display", "none", "important");
+				if (painel) painel.style.setProperty("display", "block", "important");
+				if (standby) standby.style.display = "block";
+			}
 
-			// 2. Torna o painel "::: CRUD PRODUTO :::" arrastável pela barra de título (PC e Celular)
-			const painelProd = document.getElementById("painelProduto");
-			const headerProd = document.getElementById("painelProdutoHeader");
-			habilitarArrastoHibrido(painelProd, headerProd, false);
-		});
-	</script>
-	<script>
-		function mostrarFormularioProduto() {
-			const colForm = document.getElementById("colunaFormularioProduto");
-			if (colForm) colForm.style.setProperty("display", "block", "important");
-		}
+			document.addEventListener("DOMContentLoaded", () => {
+				esconderFormularioProduto();
+			});
+		</script>
 
-		function esconderFormularioProduto() {
-			const colForm = document.getElementById("colunaFormularioProduto");
-			const boxArtesanal = document.getElementById("blocoValoresArtesanal");
-			const painel = document.getElementById("painelProduto");
-			if (colForm) colForm.style.setProperty("display", "none", "important");
-			if (boxArtesanal) boxArtesanal.style.setProperty("display", "none", "important");
-			if (painel) painel.style.setProperty("display", "block", "important");
-		}
-
-		document.addEventListener("DOMContentLoaded", () => {
-			esconderFormularioProduto();
-		});
-	</script>
-
-	<!-- 🌳 PAINEL CONTEXTUAL DA ÁRVORE DE PRODUTOS -->
-	<div id="painelProdutoArvore" style="
+		<!-- 🌳 PAINEL CONTEXTUAL DA ÁRVORE DE PRODUTOS -->
+		<div id="painelProdutoArvore" style="
 	    display:none;
 	    position:absolute;
 	    background:#f5f5f5;
@@ -1087,24 +1147,24 @@
 	    z-index:4000;
 	    white-space:nowrap;
 	">
-		<div style="display:flex; gap:5px; align-items:center;">
-			<button type="button" onclick="acaoArvoreAlterar()">
-				Alterar
-			</button>
-
-			<button type="button" onclick="acaoArvoreExcluir()">
-				Excluir
-			</button>
-
-			<!-- Contêiner relativo para ancorar o submenu abaixo do botão Foto -->
-			<div style="position:relative; display:inline-block;">
-				<button type="button"
-					onclick="const s = document.getElementById('submenuFotoArvore'); s.style.display = (s.style.display === 'flex' ? 'none' : 'flex');">
-					Foto ▼
+			<div style="display:flex; gap:5px; align-items:center;">
+				<button type="button" onclick="acaoArvoreAlterar()">
+					Alterar
 				</button>
 
-				<!-- SUBMENU VERTICAL DE FOTO -->
-				<div id="submenuFotoArvore" style="
+				<button type="button" onclick="acaoArvoreExcluir()">
+					Excluir
+				</button>
+
+				<!-- Contêiner relativo para ancorar o submenu abaixo do botão Foto -->
+				<div style="position:relative; display:inline-block;">
+					<button type="button"
+						onclick="const s = document.getElementById('submenuFotoArvore'); s.style.display = (s.style.display === 'flex' ? 'none' : 'flex');">
+						Foto ▼
+					</button>
+
+					<!-- SUBMENU VERTICAL DE FOTO -->
+					<div id="submenuFotoArvore" style="
 	                display:none;
 	                position:absolute;
 	                top:100%;
@@ -1119,100 +1179,105 @@
 	                gap:5px;
 	                z-index:4001;
 	            ">
-					<button type="button"
-						style="background:#27ae60; color:#fff; border:none; border-radius:4px; font-size:11px; padding:6px 10px; cursor:pointer; text-align:left;"
-						onclick="acaoFotoProduto('incluir'); document.getElementById('submenuFotoArvore').style.display='none';">
-						➕ Incluir Foto
-					</button>
+						<button type="button"
+							style="background:#27ae60; color:#fff; border:none; border-radius:4px; font-size:11px; padding:6px 10px; cursor:pointer; text-align:left;"
+							onclick="acaoFotoProduto('incluir'); document.getElementById('submenuFotoArvore').style.display='none';">
+							➕ Incluir Foto
+						</button>
 
-					<button type="button"
-						style="background:#d97706; color:#fff; border:none; border-radius:4px; font-size:11px; padding:6px 10px; cursor:pointer; text-align:left;"
-						onclick="acaoFotoProduto('alterar'); document.getElementById('submenuFotoArvore').style.display='none';">
-						🔄 Alterar Foto
-					</button>
+						<button type="button"
+							style="background:#d97706; color:#fff; border:none; border-radius:4px; font-size:11px; padding:6px 10px; cursor:pointer; text-align:left;"
+							onclick="acaoFotoProduto('alterar'); document.getElementById('submenuFotoArvore').style.display='none';">
+							🔄 Alterar Foto
+						</button>
 
-					<button type="button"
-						style="background:#c0392b; color:#fff; border:none; border-radius:4px; font-size:11px; padding:6px 10px; cursor:pointer; text-align:left;"
-						onclick="acaoFotoProduto('remover'); document.getElementById('submenuFotoArvore').style.display='none';">
-						🗑️ Remover Foto
-					</button>
+						<button type="button"
+							style="background:#c0392b; color:#fff; border:none; border-radius:4px; font-size:11px; padding:6px 10px; cursor:pointer; text-align:left;"
+							onclick="acaoFotoProduto('remover'); document.getElementById('submenuFotoArvore').style.display='none';">
+							🗑️ Remover Foto
+						</button>
+					</div>
 				</div>
+
+				<button type="button"
+					onclick="document.getElementById('submenuFotoArvore').style.display='none'; fecharPainelArvoreProduto();">
+					Voltar
+				</button>
 			</div>
-
-			<button type="button"
-				onclick="document.getElementById('submenuFotoArvore').style.display='none'; fecharPainelArvoreProduto();">
-				Voltar
-			</button>
 		</div>
-	</div>
 
 
-	<script>
-		function obterCaixaFormularioProduto() {
-			return document.getElementById("colunaFormularioProduto")
-				|| document.getElementById("formProduto")?.closest(".box-custom")?.parentElement;
-		}
-
-		function obterCaixaCatalogoProduto() {
-			return document.getElementById("colunaCatalogoProduto")
-				|| document.getElementById("containerFornecedoresProdutos")?.closest(".box-custom")?.parentElement;
-		}
-
-		function mostrarFormularioProduto() {
-			const caixaForm = obterCaixaFormularioProduto();
-			const caixaCat = obterCaixaCatalogoProduto();
-			if (caixaCat) caixaCat.style.setProperty("display", "none", "important");
-			if (caixaForm) caixaForm.style.setProperty("display", "block", "important");
-		}
-
-		function mostrarCatalogoProduto() {
-			const caixaForm = obterCaixaFormularioProduto();
-			const caixaCat = obterCaixaCatalogoProduto();
-			if (caixaForm) caixaForm.style.setProperty("display", "none", "important");
-			if (caixaCat) caixaCat.style.setProperty("display", "block", "important");
-		}
-
-		function esconderFormularioProduto() {
-			const caixaForm = obterCaixaFormularioProduto();
-			const caixaCat = obterCaixaCatalogoProduto();
-			const boxArtesanal = document.getElementById("blocoValoresArtesanal");
-			const painel = document.getElementById("painelProduto");
-
-			if (caixaForm) caixaForm.style.setProperty("display", "none", "important");
-			if (caixaCat) caixaCat.style.setProperty("display", "none", "important");
-			if (boxArtesanal) boxArtesanal.style.setProperty("display", "none", "important");
-			if (painel) painel.style.setProperty("display", "block", "important");
-		}
-
-		document.addEventListener("DOMContentLoaded", () => {
-			esconderFormularioProduto();
-		});
-
-		// 🔗 Liga automaticamente o acionarIncluir() e definirVisaoProduto() à tela de Produtos
-		window.definirVisaoProduto = function (modo) {
-			if (modo === "FORMULARIO") mostrarFormularioProduto();
-			else if (modo === "ARVORE") mostrarCatalogoProduto();
-			else esconderFormularioProduto();
-		};
-
-		const _acionarIncluirOriginal = window.acionarIncluir;
-		window.acionarIncluir = function () {
-			mostrarFormularioProduto();
-			if (typeof _acionarIncluirOriginal === "function") {
-				_acionarIncluirOriginal();
+		<script>
+			function obterCaixaFormularioProduto() {
+				return document.getElementById("colunaFormularioProduto")
+					|| document.getElementById("formProduto")?.closest(".box-custom")?.parentElement;
 			}
-		};
+
+			function obterCaixaCatalogoProduto() {
+				return document.getElementById("colunaCatalogoProduto")
+					|| document.getElementById("containerFornecedoresProdutos")?.closest(".box-custom")?.parentElement;
+			}
+
+			function mostrarFormularioProduto() {
+				const standby = document.getElementById("painelStandby");
+				if (standby) standby.style.display = "none";
+
+				const colForm = document.getElementById("colunaFormularioProduto");
+				if (colForm) colForm.style.setProperty("display", "block", "important");
+			}
+			function mostrarCatalogoProduto() {
+				const standby = document.getElementById("painelStandby");
+				if (standby) standby.style.display = "none";
+
+				const caixaForm = obterCaixaFormularioProduto();
+				const caixaCat = obterCaixaCatalogoProduto();
+				if (caixaForm) caixaForm.style.setProperty("display", "none", "important");
+				if (caixaCat) caixaCat.style.setProperty("display", "block", "important");
+			}
+
+			function esconderFormularioProduto() {
+				const colForm = document.getElementById("colunaFormularioProduto");
+				const boxArtesanal = document.getElementById("blocoValoresArtesanal");
+				const painel = document.getElementById("painelProduto");
+				const standby = document.getElementById("painelStandby");
+
+				if (colForm) colForm.style.setProperty("display", "none", "important");
+				if (boxArtesanal) boxArtesanal.style.setProperty("display", "none", "important");
+				if (painel) painel.style.setProperty("display", "block", "important");
+				if (standby) standby.style.display = "block";
+			}
+
+			document.addEventListener("DOMContentLoaded", () => {
+				esconderFormularioProduto();
+			});
 
 
-	</script>
-	<script src="/produto/appProduto.js"></script>
-	<script src="/idiomas/idioma_pt.js"></script>
-	<script src="/idiomas/idioma_it.js"></script>
-	<script src="/idiomas/idioma_es.js"></script>
-	<script src="/idiomas/idioma_en.js"></script>
-	<script src="/idiomas/funcoes_idioma.js"></script>!
+
+			// 🔗 Liga automaticamente o acionarIncluir() e definirVisaoProduto() à tela de Produtos
+			window.definirVisaoProduto = function (modo) {
+				if (modo === "FORMULARIO") mostrarFormularioProduto();
+				else if (modo === "ARVORE") mostrarCatalogoProduto();
+				else esconderFormularioProduto();
+			};
+
+			const _acionarIncluirOriginal = window.acionarIncluir;
+			window.acionarIncluir = function () {
+				mostrarFormularioProduto();
+				if (typeof _acionarIncluirOriginal === "function") {
+					_acionarIncluirOriginal();
+				}
+			};
 
 
+		</script>
+		<script src="/produto/appFarmacia.js"></script>
+		<script src="/produto/appProduto.js"></script>
+		<script src="/idiomas/idioma_pt.js"></script>
+		<script src="/idiomas/idioma_it.js"></script>
+		<script src="/idiomas/idioma_es.js"></script>
+		<script src="/idiomas/idioma_en.js"></script>
+		<script src="/idiomas/idioma_fr.js"></script>
+		<script src="/idiomas/funcoes_idioma.js"></script>
 </body>
 
 </html>
