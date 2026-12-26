@@ -2102,9 +2102,11 @@ window.renderizarListaApv = function() {
 	        `;
         tbody.appendChild(tr);
     });
-
-    window.processarApvPrecos = async function() {
-        const inputDoc = document.getElementById("inputDocApv");
+};
+	
+  window.processarApvPrecos = async function() {
+  
+	      const inputDoc = document.getElementById("inputDocApv");
         const docDiretoria = (inputDoc?.value || "").trim().toUpperCase();
 
         // 1. Validação obrigatória do número da APV
@@ -2191,51 +2193,50 @@ window.renderizarListaApv = function() {
     };
 
 
-    function posicionarVitrinePorOrigem() {
+	function posicionarVitrinePorOrigem() {
+	    const origem = document.getElementById("origemCadastro").value;
+	    const vitrine = document.getElementById("vitrineProduto");
+	    const areaNormal = document.getElementById("areaVitrineNormal");
+	    const areaArtesanal = document.getElementById("areaVitrineArtesanal");
 
-        const origem = document.getElementById("origemCadastro").value;
-        const vitrine = document.getElementById("vitrineProduto");
+	    if (origem === "ARTESANAL") {
+	        areaArtesanal.appendChild(vitrine);
+	    } else {
+	        areaNormal.appendChild(vitrine);
+	    }
+	}
+	
+	function fecharVitrineProduto() {
+	    document.getElementById("vitrineProduto").style.display = "none";
+	}
 
-        const areaNormal = document.getElementById("areaVitrineNormal");
-        const areaArtesanal = document.getElementById("areaVitrineArtesanal");
+	
+	window.limparFotoVitrine = function() {
+	    arquivoFotoPendente = null;
+	    const img = document.getElementById("imgPreviewProduto");
+	    const textoSemFoto = document.getElementById("textoSemFoto");
+	    const status = document.getElementById("statusFotoProduto");
 
-        if (origem === "ARTESANAL") {
-            areaArtesanal.appendChild(vitrine);
-        } else {
-            areaNormal.appendChild(vitrine);
-        }
-    }
-    function fecharVitrineProduto() {
-        document.getElementById("vitrineProduto").style.display = "none";
-    }
+	    if (img) {
+	        img.src = "";
+	        img.style.display = "none";
+	    }
+	    if (textoSemFoto) {
+	        textoSemFoto.setAttribute("data-i18n", "prod_txt_sem_foto");
+	        textoSemFoto.textContent = "Selecione um produto no catálogo abaixo ou anexe uma foto";
+	        if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
+	        textoSemFoto.style.display = "block";
+	    }
+	    if (status) {
+	        status.textContent = "";
+	    }
 
-    function limparFotoVitrine() {
-        arquivoFotoPendente = null;
-        const img = document.getElementById("imgPreviewProduto");
-        const textoSemFoto = document.getElementById("textoSemFoto");
-        const status = document.getElementById("statusFotoProduto");
-
-        if (img) {
-            img.src = "";
-            img.style.display = "none";
-        }
-        if (textoSemFoto) {
-            textoSemFoto.setAttribute("data-i18n", "prod_txt_sem_foto");
-            textoSemFoto.textContent = "Selecione um produto no catálogo abaixo ou anexe uma foto";
-            if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
-            textoSemFoto.style.display = "block";
-        }
+	    const painelVitrine = document.getElementById("painelVitrineProduto");
+	    if (painelVitrine) {
+	        painelVitrine.style.display = "none";
+	    }
+	};
 
 
-        if (status) {
-            status.textContent = "";
-        }
-
-        const painelVitrine = document.getElementById("painelVitrineProduto");
-        if (painelVitrine) {
-            painelVitrine.style.display = "none";
-        }
-    }
-
-    }
+    
 

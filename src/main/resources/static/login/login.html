@@ -196,79 +196,82 @@
 		</form>
 	</div>
 
-	</div>
-
-	<!-- ℹ️ BOTÃO SOBRE O SISTEMA (Fora do modal, visível no canto superior direito) -->
+	<!-- ℹ️ BOTÃO SOBRE O SISTEMA (Canto superior direito) -->
 	<button type="button" data-i18n="btn_sobre"
 		onclick="document.getElementById('modalSobreSistema').style.display='flex'"
 		style="position: fixed; top: 18px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6);">
 		ℹ️ Sobre o Sistema
 	</button>
 
-	<!-- 🎵 BOTÃO MÚSICA AMBIENTE (Logo abaixo do botão "Sobre o Sistema" no canto superior direito) -->
+	<!-- 🎵 BOTÃO MÚSICA AMBIENTE -->
 	<button type="button" id="btnTogglePainelMusica" onclick="alternarPainelMusica()"
 		style="position: fixed; top: 62px; right: 20px; width: auto !important; min-width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); text-align: center; transition: 0.2s;">
 		🎵 Música: OFF
 	</button>
-	<!-- 🌐 BOTÃO SELETOR DE IDIOMA (Logo abaixo de Música no canto superior direito) -->
-	<div style="position: fixed; top: 106px; right: 20px; z-index: 9998; width: 175px;">
+
+	<!-- 🌐 BOTÃO SELETOR DE IDIOMA -->
+	<div style="position: fixed; top: 106px; right: 20px; z-index: 9999; width: 175px;">
 		<button type="button" id="btnToggleIdiomaLogin" onclick="alternarMenuIdiomaLogin()"
 			style="width: 100% !important; background: rgba(24, 38, 30, 0.92); color: #eef5f0; border: 1px solid #81c784; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); text-align: center; transition: 0.2s;">
 			🌐 Idioma: <span id="lblIdiomaAtualLogin" style="color: #4af37a;">PT</span>
 		</button>
 
 		<div id="menuIdiomaLogin"
-					style="display: none; margin-top: 4px; background: rgba(24, 38, 30, 0.98); border: 1px solid #81c784; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.8);">
-
-					<button type="button" onclick="definirIdiomaPreLogin('pt-BR', 'PT')"
-						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-						🇧🇷 Português (BR)
-					</button>
-
-					<button type="button" onclick="definirIdiomaPreLogin('it-IT', 'IT')"
-						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-						🇮🇹 Italiano (IT)
-					</button>
-
-					<button type="button" onclick="definirIdiomaPreLogin('es-ES', 'ES')"
-						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-						🇪🇸 Español (ES)
-					</button>
-
-					<button type="button" onclick="definirIdiomaPreLogin('en-US', 'EN')"
-						style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-						🇺🇸 English (US)
-					</button>
-
-					<button type="button" onclick="definirIdiomaPreLogin('fr-FR', 'FR')"
-						style="width: 100%; background: transparent; color: #eef5f0; border: none; padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
-						🇫🇷 Français (FR)
-					</button>
-				</div>
+			style="display: none; margin-top: 4px; background: rgba(24, 38, 30, 0.98); border: 1px solid #81c784; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.8);">
+			<button type="button" onclick="definirIdiomaPreLogin('pt-BR', 'PT')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇧🇷 Português (BR)
+			</button>
+			<button type="button" onclick="definirIdiomaPreLogin('it-IT', 'IT')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇮🇹 Italiano (IT)
+			</button>
+			<button type="button" onclick="definirIdiomaPreLogin('es-ES', 'ES')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇪🇸 Español (ES)
+			</button>
+			<button type="button" onclick="definirIdiomaPreLogin('en-US', 'EN')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; border-bottom: 1px solid rgba(129,199,132,0.2); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇺🇸 English (US)
+			</button>
+			<button type="button" onclick="definirIdiomaPreLogin('fr-FR', 'FR')"
+				style="width: 100%; background: transparent; color: #eef5f0; border: none; padding: 8px 12px; text-align: left; font-size: 12px; font-weight: bold; cursor: pointer;">
+				🇫🇷 Français (FR)
+			</button>
+		</div>
 	</div>
 
+	<!-- 🌐 BOTÃO REDE LOCAL -->
+	<button type="button" onclick="abrirModalRedeLocal()" data-i18n="adm_btn_rede_local"
+		style="position: fixed; top: 150px; right: 20px; width: 175px !important; z-index: 9998; background: rgba(24, 38, 30, 0.92); color: #38bdf8; border: 1px solid #38bdf8; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); text-align: center; transition: 0.2s;">
+		🌐 Rede Local
+	</button>
 
-	<!-- 📻 PAINEL DISCRETO SPOTIFY / MP3 (Abre alinhado à direita, sem cobrir a foto nem o login) -->
-
-
+	<!-- 📻 PAINEL DISCRETO SPOTIFY / MP3 -->
 	<div id="painelMusicaLoja"
 		style="display: none; position: fixed; top: 106px; right: 20px; width: 320px; z-index: 9998; background: rgba(24, 38, 30, 0.96); color: #eef5f0; border: 1px solid #81c784; border-radius: 8px; padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); font-size: 12px; box-sizing: border-box; backdrop-filter: blur(4px);">
 		<div
-			style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dashed rgba(129, 199, 132, 0.35); padding-bottom: 8px;">
+			style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dashed rgba(129, 199, 132, 0.35); padding-bottom: 8px; gap: 6px;">
 			<div style="display: flex; gap: 6px;">
 				<button type="button" id="tabMp3" onclick="selecionarModoAudio('MP3')"
-					style="background: #27ae60; color: white; border: none; border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px;">
+					style="width: auto; margin-top: 0; background: #27ae60; color: white; border: none; border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px;">
 					MP3
 				</button>
 				<button type="button" id="tabSpotify" onclick="selecionarModoAudio('SPOTIFY')"
-					style="background: #2a3f33; color: #b7c9be; border: 1px solid #355241; border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px;">
+					style="width: auto; margin-top: 0; background: #2a3f33; color: #b7c9be; border: 1px solid #355241; border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px;">
 					Spotify
 				</button>
 			</div>
-			<button type="button" id="btnLigaDesligaSom" onclick="toggleLigarDesligarSom()"
-				style="background: #27ae60; color: white; border: none; border-radius: 4px; padding: 5px 11px; font-weight: bold; cursor: pointer; font-size: 11px; letter-spacing: 0.5px;">
-				▶ Ligar
-			</button>
+			<div style="display: flex; gap: 5px; align-items: center;">
+				<button type="button" id="btnLigaDesligaSom" onclick="toggleLigarDesligarSom()"
+					style="width: auto; margin-top: 0; background: #27ae60; color: white; border: none; border-radius: 4px; padding: 5px 11px; font-weight: bold; cursor: pointer; font-size: 11px; letter-spacing: 0.5px;">
+					▶ Ligar
+				</button>
+				<button type="button" onclick="alternarPainelMusica()" title="Minimizar / Esconder painel"
+					style="width: auto; margin-top: 0; background: rgba(255,255,255,0.14); color: #eef5f0; border: 1px solid rgba(255,255,255,0.28); border-radius: 4px; padding: 5px 9px; font-weight: bold; cursor: pointer; font-size: 11px; line-height: 1;">
+					—
+				</button>
+			</div>
 		</div>
 
 		<!-- MODO 1: MP3 -->
@@ -347,13 +350,45 @@
 					</span>
 				</div>
 			</div>
-
+			
 			<div style="text-align: right; margin-top: 16px;">
-				<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
-					style="width: auto !important; background: #27ae60; color: #eef5f0; border: none; border-radius: 6px; padding: 8px 18px; font-weight: bold; cursor: pointer;">Fechar</button>
-			</div>
-		</div>
-	</div>
+							<button type="button" onclick="document.getElementById('modalSobreSistema').style.display='none'"
+								style="width: auto !important; background: #27ae60; color: #eef5f0; border: none; border-radius: 6px; padding: 8px 18px; font-weight: bold; cursor: pointer;">Fechar</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- 🌐 MODAL ACESSO À REDE LOCAL -->
+				<div id="modalRedeLocal" onclick="if(event.target === this) this.style.display='none'"
+					style="display: none; position: fixed; inset: 0; background: rgba(15, 25, 19, 0.85); z-index: 10000; align-items: center; justify-content: center; padding: 15px;">
+					<div style="width: 100%; max-width: 360px; background: #18261e; border: 2px solid #38bdf8; border-radius: 10px; padding: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); color: #eef5f0; text-align: left;">
+						
+						<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #355241; padding-bottom: 10px; margin-bottom: 14px;">
+							<span style="color: #38bdf8; font-weight: bold; font-size: 15px;" data-i18n="adm_rede_titulo">🌐 Acesso à Rede Local</span>
+							<button type="button" onclick="document.getElementById('modalRedeLocal').style.display='none'"
+								style="width: auto !important; margin-top: 0; background: #c0392b; color: white; border: none; border-radius: 4px; padding: 4px 10px; font-weight: bold; cursor: pointer;">X</button>
+						</div>
+
+						<label for="inputUrlRedeLocal" style="display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 6px; font-weight: bold;" data-i18n="adm_rede_lbl_ip">
+							ENDEREÇO IP E PORTA DO SERVIDOR:
+						</label>
+						<input type="text" id="inputUrlRedeLocal" placeholder="http://192.168.1.25:8080"
+							style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #38bdf8; background: #121d17; color: #38bdf8; font-family: monospace; font-size: 14px; font-weight: bold; margin-bottom: 14px;">
+
+						<div style="display: flex; gap: 8px;">
+							<button type="button" onclick="conectarRedeLocal()" data-i18n="adm_rede_btn_conectar"
+								style="flex: 1; margin-top: 0; background: #27ae60; color: white; border: none; border-radius: 6px; padding: 10px; font-weight: bold; cursor: pointer;">
+								🚀 Conectar
+							</button>
+							<button type="button" onclick="document.getElementById('modalRedeLocal').style.display='none'" data-i18n="btn_fechar"
+								style="width: auto !important; margin-top: 0; background: #475569; color: white; border: none; border-radius: 6px; padding: 10px 14px; font-weight: bold; cursor: pointer;">
+								Fechar
+							</button>
+						</div>
+					</div>
+				</div>
+	
+	final 
 
 	<footer>Sistema Controle Híbrido</footer>
 
@@ -603,7 +638,43 @@
 			if (lblIdioma) lblIdioma.textContent = siglaSalva;
 		});		
 		
-		
+		function abrirModalRedeLocal() {
+				const modal = document.getElementById("modalRedeLocal");
+				const input = document.getElementById("inputUrlRedeLocal");
+				if (!modal || !input) return;
+
+				input.value = localStorage.getItem("ultimoIpRedeLocal") || "http://192.168.1.25:8080";
+				modal.style.display = "flex";
+				input.focus();
+				input.select();
+			}
+
+			function conectarRedeLocal() {
+				const input = document.getElementById("inputUrlRedeLocal");
+				if (!input) return;
+
+				let destino = input.value.trim();
+				if (!destino) {
+					alert("Informe o IP e a porta (Ex: http://192.168.1.25:8080)");
+					input.focus();
+					return;
+				}
+
+				if (!destino.startsWith("http://") && !destino.startsWith("https://")) {
+					destino = "http://" + destino;
+				}
+				destino = destino.replace(/\/+$/, "");
+
+				localStorage.setItem("ultimoIpRedeLocal", destino);
+				window.location.href = `${destino}/login/login.html`;
+			}
+
+			document.getElementById("inputUrlRedeLocal")?.addEventListener("keydown", (e) => {
+				if (e.key === "Enter") {
+					e.preventDefault();
+					conectarRedeLocal();
+				}
+			});
 	
 	
 	

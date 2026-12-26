@@ -179,24 +179,24 @@
 
     <div class="logs-container">
         <div class="logs-header">
-            <h2>🗑️ LIXEIRA / AUDITORIA DE LOGS DO SISTEMA</h2>
+            <h2 data-i18n="log_titulo">🗑️ LIXEIRA / AUDITORIA DE LOGS DO SISTEMA</h2>
             <span id="contadorLogs" style="font-size: 12px; color: #94a3b8;">0 registro(s)</span>
         </div>
 
         <div class="controles">
-            <input type="text" id="campoBusca" placeholder="Filtrar por usuário, ação ou detalhe..." onkeyup="filtrarLogs()">
+            <input type="text" id="campoBusca" data-i18n-placeholder="log_ph_busca" placeholder="Filtrar por usuário, ação ou detalhe..." onkeyup="filtrarLogs()">
             <button id="btnExcluirSelecionados" class="btn-excluir-sel" onclick="excluirSelecionados()">🗑️ Excluir Selecionados (0)</button>
-            <button class="btn-atualizar" onclick="carregarLogs()">🔄 Atualizar</button>
-            <button class="btn-esvaziar" onclick="esvaziarLixeira()">🧹 Esvaziar Lixeira</button>
-            <button class="btn-voltar" onclick="window.location.href='/menu/menu.html'">Voltar</button>
+            <button class="btn-atualizar" onclick="carregarLogs()" data-i18n="log_btn_atualizar">🔄 Atualizar</button>
+            <button class="btn-esvaziar" onclick="esvaziarLixeira()" data-i18n="log_btn_esvaziar">🧹 Esvaziar Lixeira</button>
+            <button class="btn-voltar" onclick="window.location.href='/menu/menu.html'" data-i18n="btn_voltar">Voltar</button>
         </div>
 
         <div class="lista-cabecalho">
             <div><input type="checkbox" id="chkSelecionarTodos" class="chk-log" title="Marcar/Desmarcar Todos" onclick="alternarTodos(this)"></div>
-            <div>Data / Hora</div>
-            <div>Status</div>
-            <div>Usuário</div>
-            <div>Ação / Detalhe</div>
+            <div data-i18n="log_th_data">Data / Hora</div>
+            <div data-i18n="log_th_status">Status</div>
+            <div data-i18n="log_th_usuario">Usuário</div>
+            <div data-i18n="log_th_acao">Ação / Detalhe</div>
         </div>
 
         <div class="logs-lista" id="listaLogs">
@@ -204,8 +204,14 @@
         </div>
     </div>
 
-    <footer>Sistema Material de Construção - Magia Absoluta</footer>
+    <footer data-i18n="rodape_sistema">Sistema Material de Construção - Magia Absoluta</footer>
 
+    <script src="/idiomas/idioma_pt.js"></script>
+    <script src="/idiomas/idioma_it.js"></script>
+    <script src="/idiomas/idioma_es.js"></script>
+    <script src="/idiomas/idioma_en.js"></script>
+    <script src="/idiomas/idioma_fr.js"></script>
+    <script src="/idiomas/funcoes_idioma.js"></script>
     <script src="appLog.js"></script>
 </body>
 </html>

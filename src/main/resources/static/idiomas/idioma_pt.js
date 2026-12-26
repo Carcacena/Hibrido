@@ -541,7 +541,43 @@ window.DICIONARIO.pt = {
 				       mid_galeria_vazia: "Nenhuma imagem cadastrada ainda.",
 				   
 				   
-				   
+					   // =========================================================================
+					   // 19. PERFUMES FINAIS (RELATÓRIOS E LIXEIRA)
+					   // =========================================================================
+					   rel_js_selecione_nota: "-- SELECIONE UMA NOTA FISCAL --",
+					   lix_btn_voltar: "⬅ Voltar",
+					   lix_txt_itens: "Itens",
+					   lix_pasta_vazia: "Pasta vazia.",
+					   lix_txt_excluido_em: "Excluído em:",
+					   lix_btn_restaurar: "↩ Restaurar",
+					   lix_btn_excluir_def: "🗑 Exclui Definitivo",
+					   
+					   
+					   // =========================================================================
+					   // 21. AUDITORIA DE LOGS DO SISTEMA
+					   // =========================================================================
+					   log_titulo: "🗑️ LIXEIRA / AUDITORIA DE LOGS DO SISTEMA",
+					   log_ph_busca: "Filtrar por usuário, ação ou detalhe...",
+					   log_btn_excluir_sel: "🗑️ Excluir Selecionados",
+					   log_btn_atualizar: "🔄 Atualizar",
+					   log_btn_esvaziar: "🧹 Esvaziar Lixeira",
+					   log_th_data: "Data / Hora",
+					   log_th_status: "Status",
+					   log_th_usuario: "Usuário",
+					   log_th_acao: "Ação / Detalhe",
+					   log_txt_registros: "registro(s)",
+					   log_vazio: "🗑️ Lixeira vazia. Nenhum log encontrado.",
+					   
+					   // =========================================================================
+					   // 20. ACESSO À REDE LOCAL (PRÉ-LOGIN)
+					   // =========================================================================
+					   adm_btn_rede_local: "🌐 Rede Local",
+					   adm_rede_titulo: "🌐 Acesso à Rede Local",
+					   adm_rede_lbl_ip: "ENDEREÇO IP E PORTA DO SERVIDOR:",
+					   adm_rede_btn_conectar: "🚀 Conectar",   
+					   
+					   
+					   
 				   
 		   };
 

@@ -54,45 +54,42 @@ async function carregarLixeira() {
             // Se filtrou por data e achou itens, já abre a pasta automaticamente
             details.open = Boolean(inicio && fim && itensDoModulo.length > 0);
 
-            details.innerHTML = `
-                <summary class="raiz-cabecalho">
-                    <span>${mod.titulo}</span>
-                    <span class="contador-itens">(${itensDoModulo.length} Itens)</span>
-                </summary>
-                <div class="sub-raiz-lista"></div>
-            `;
+			details.innerHTML = `
+			              <summary class="raiz-cabecalho">
+			                  <span>${mod.titulo}</span>
+			                  <span class="contador-itens">(${itensDoModulo.length} ${window.t("lix_txt_itens", "Itens")})</span>
+			              </summary>
+			              <div class="sub-raiz-lista"></div>
+			          `;
 
-            const subRaiz = details.querySelector(".sub-raiz-lista");
+			          const subRaiz = details.querySelector(".sub-raiz-lista");
 
-            if (itensDoModulo.length === 0) {
-                subRaiz.innerHTML = `<div class="vazio-categoria">Pasta vazia.</div>`;
-            } else {
-                itensDoModulo.forEach(item => {
-                    const divItem = document.createElement("div");
-                    divItem.className = "item-lixeira";
+			          if (itensDoModulo.length === 0) {
+			              subRaiz.innerHTML = `<div class="vazio-categoria">${window.t("lix_pasta_vazia", "Pasta vazia.")}</div>`;
+			          } else {
+			              itensDoModulo.forEach(item => {
+			                  const divItem = document.createElement("div");
+			                  divItem.className = "item-lixeira";
 
-                    const valorFormatado = item.valorTotal != null ? formatarMoeda(item.valorTotal) : "-";
-                    const dataFormatada = formatarDataHora(item.dataExclusao);
-					divItem.innerHTML = `
-					                       <div>
-					                           <div class="item-titulo">${item.tituloResumo}</div>
-					                           <div class="item-detalhes">
-					                               🏢 ${item.subtituloResumo || '-'} | 
-					                               <span class="item-valor">${valorFormatado}</span> | 
-					                               <span class="item-data">Excluído em: ${dataFormatada}</span>
-					                           </div>
-					                       </div>
-					                       <div class="item-acoes">
-					                           <button class="btn-restaurar" onclick="restaurarItem(${item.id})">↩ Restaurar</button>
-					                           <button class="btn-excluir"
-											    onclick="excluirDefinitivamente(${item.id})
-												">🗑 Exclui Definitivo </button>
-					                       </div>
-					                   `;
-					                   subRaiz.appendChild(divItem);
-                 ;
-                });
-            }
+			                  const valorFormatado = item.valorTotal != null ? formatarMoeda(item.valorTotal) : "-";
+			                  const dataFormatada = formatarDataHora(item.dataExclusao);
+			                  divItem.innerHTML = `
+			                      <div>
+			                          <div class="item-titulo">${item.tituloResumo}</div>
+			                          <div class="item-detalhes">
+			                              🏢 ${item.subtituloResumo || '-'} | 
+			                              <span class="item-valor">${valorFormatado}</span> | 
+			                              <span class="item-data">${window.t("lix_txt_excluido_em", "Excluído em:")} ${dataFormatada}</span>
+			                          </div>
+			                      </div>
+			                      <div class="item-acoes">
+			                          <button class="btn-restaurar" onclick="restaurarItem(${item.id})">${window.t("lix_btn_restaurar", "↩ Restaurar")}</button>
+			                          <button class="btn-excluir" onclick="excluirDefinitivamente(${item.id})">${window.t("lix_btn_excluir_def", "🗑 Exclui Definitivo")}</button>
+			                      </div>
+			                  `;
+			                  subRaiz.appendChild(divItem);
+			              });
+			          }
 
             arvore.appendChild(details);
         });

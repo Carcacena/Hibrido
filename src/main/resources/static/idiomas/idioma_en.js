@@ -507,41 +507,55 @@ window.DICIONARIO.en = {
 				       mid_lbl_cadastradas: "REGISTERED IMAGES (ACTIVE BEFORE LOGIN)",
 				       mid_galeria_vazia: "No images registered yet.",
 				
+					   // =========================================================================
+					   // 19. FINAL POLISH (REPORTS & TRASH)
+					   // =========================================================================
+					   rel_js_selecione_nota: "-- SELECT AN INVOICE --",
+					   lix_btn_voltar: "⬅ Back",
+					   lix_txt_itens: "Items",
+					   lix_pasta_vazia: "Empty folder.",
+					   lix_txt_excluido_em: "Deleted on:",
+					   lix_btn_restaurar: "↩ Restore",
+					   lix_btn_excluir_def: "🗑 Delete Permanently",
 				
 				
+					   // =========================================================================
+					   // 17. UPLOAD DE IMAGENS DE INTRODUÇÃO
+					   // =========================================================================
+					   mid_titulo: "🖼️ Intro Images",
+					   mid_subtitulo: "Media Panel - Building Materials",
+					   mid_lbl_titulo_img: "IMAGE TITLE OR DESCRIPTION",
+					   mid_ph_titulo_img: "Ex: Storefront Banner or Offer of the Month",
+					   mid_lbl_arquivo: "SELECT FILE (.PNG, .JPG OR .WEBP)",
+					   mid_status_nenhuma: "No image selected.",
+					   mid_btn_enviar: "📤 Upload and Save Image",
+					   mid_btn_voltar: "⬅️ Back to Menu",
+					   mid_lbl_cadastradas: "REGISTERED IMAGES (ACTIVE BEFORE LOGIN)",
+					   mid_galeria_vazia: "No images registered yet.",
 				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
-				
+					   // =========================================================================
+					   // 21. SYSTEM LOGS AUDIT
+					   // =========================================================================
+					   log_titulo: "🗑️ TRASH / SYSTEM LOGS AUDIT",
+					   log_ph_busca: "Filter by user, action or detail...",
+					   log_btn_excluir_sel: "🗑️ Delete Selected",
+					   log_btn_atualizar: "🔄 Refresh",
+					   log_btn_esvaziar: "🧹 Empty Trash",
+					   log_th_data: "Date / Time",
+					   log_th_status: "Status",
+					   log_th_usuario: "User",
+					   log_th_acao: "Action / Detail",
+					   log_txt_registros: "record(s)",
+					   log_vazio: "🗑️ Empty trash. No logs found.",
+					   
+					   
+					   // =========================================================================
+					   // 20. LOCAL NETWORK ACCESS (PRE-LOGIN)
+					   // =========================================================================
+					   adm_btn_rede_local: "🌐 Local Network",
+					   adm_rede_titulo: "🌐 Local Network Access",
+					   adm_rede_lbl_ip: "SERVER IP ADDRESS AND PORT:",
+					   adm_rede_btn_conectar: "🚀 Connect",
 				
 					
 			};

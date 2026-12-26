@@ -102,19 +102,35 @@
             gap: 8px;
         }
 
-        /* Estilo base dos botões do menu */
-        .btn-menu-vertical {
-            width: 100%;
-            padding: 9px 10px;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
+		/* Estilo base dos botões do menu (Blindado para Safari/iPad) */
+		       .btn-menu-vertical {
+		           width: 100%;
+		           padding: 9px 10px;
+		           font-size: 12px;
+		           font-weight: bold;
+		           text-transform: uppercase;
+		           border: 1px solid #4a6b53;
+		           border-radius: 5px;
+		           cursor: pointer;
+		           transition: all 0.2s ease;
+		           box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+		           -webkit-appearance: none !important;
+		           appearance: none !important;
+		           background-color: #2c3e50 !important;
+		           color: #ffffff !important;
+		           opacity: 1 !important;
+		       }
+
+		       .btn-menu-vertical:disabled,
+		       .btn-menu-vertical[disabled] {
+		           -webkit-appearance: none !important;
+		           appearance: none !important;
+		           background-color: #334155 !important;
+		           color: #94a3b8 !important;
+		           border-color: #475569 !important;
+		           opacity: 0.75 !important;
+		           cursor: not-allowed !important;
+		       }
 
         /* MAGIA DAS CORES ALTERNADAS */
         /* Botões Ímpares (1º, 3º, 5º...) -> LILÁS */

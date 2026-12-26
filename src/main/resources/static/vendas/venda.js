@@ -42,11 +42,6 @@ if (!window.token) {
 window.ufOrigemSistemaInstalado = null;
 window.proximaNotaFiscalPrevista = null;
 
-
-
-
-
-
 // Captura o modo vindo da URL: '?modo=categoria', '?modo=produto', etc.
 const urlParams = new URLSearchParams(window.location.search);
 const modoUrl = urlParams.get('modo');

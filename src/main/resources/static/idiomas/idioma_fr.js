@@ -461,11 +461,46 @@ window.DICIONARIO.fr = {
 				     mid_btn_voltar: "⬅️ Retour au Menu",
 				     mid_lbl_cadastradas: "IMAGES ENREGISTRÉES (ACTIVES AVANT CONNEXION)",
 				     mid_galeria_vazia: "Aucune image enregistrée pour le moment.",
+					 // =========================================================================
+					 // 19. FINITIONS (RAPPORTS ET CORBEILLE)
+					 // =========================================================================
+					 rel_js_selecione_nota: "-- SÉLECTIONNEZ UNE FACTURE --",
+					 lix_btn_voltar: "⬅ Retour",
+					 lix_txt_itens: "Éléments",
+					 lix_pasta_vazia: "Dossier vide.",
+					 lix_txt_excluido_em: "Supprimé le :",
+					 lix_btn_restaurar: "↩ Restaurer",
+					 lix_btn_excluir_def: "🗑 Supprimer Définitivement",
 			  
+					 // =========================================================================
+					 // 17. UPLOAD DE IMAGENS DE INTRODUÇÃO
+					 // =========================================================================
+					 mid_titulo: "🖼️ Images d'Introduction",
+					 mid_subtitulo: "Panneau Média - Matériaux de Construction",
+					 mid_lbl_titulo_img: "TITRE OU DESCRIPTION DE L'IMAGE",
+					 mid_ph_titulo_img: "Ex : Bannière Façade du Magasin ou Offre du Mois",
+					 mid_lbl_arquivo: "SÉLECTIONNER UN FICHIER (.PNG, .JPG OU .WEBP)",
+					 mid_status_nenhuma: "Aucune image sélectionnée.",
+					 mid_btn_enviar: "📤 Envoyer et Enregistrer l'Image",
+					 mid_btn_voltar: "⬅️ Retour au Menu",
+					 mid_lbl_cadastradas: "IMAGES ENREGISTRÉES (ACTIVES AVANT LA CONNEXION)",
+					 mid_galeria_vazia: "Aucune image enregistrée pour le moment.",
 			  
-			  
-			  
-			  
+					 // =========================================================================
+					 // 21. AUDIT DES JOURNAUX SYSTÈME
+					 // =========================================================================
+					 log_titulo: "🗑️ CORBEILLE / AUDIT DES LOGS SYSTÈME",
+					 log_ph_busca: "Filtrer par utilisateur, action ou détail...",
+					 log_btn_excluir_sel: "🗑️ Supprimer la Sélection",
+					 log_btn_atualizar: "🔄 Actualiser",
+					 log_btn_esvaziar: "🧹 Vider la Corbeille",
+					 log_th_data: "Date / Heure",
+					 log_th_status: "Statut",
+					 log_th_usuario: "Utilisateur",
+					 log_th_acao: "Action / Détail",
+					 log_txt_registros: "enregistrement(s)",
+					 log_vazio: "🗑️ Corbeille vide. Aucun journal trouvé.",
+					 
 			     };
 
 		   

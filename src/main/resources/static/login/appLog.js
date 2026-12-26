@@ -12,13 +12,26 @@ function obterToken() {
     }
 }
 
+function tLog(chave, padrao) {
+    const locale = (localStorage.getItem("origemLocale") || "pt-BR").toLowerCase();
+    let lang = "pt";
+    if (locale.startsWith("es")) lang = "es";
+    else if (locale.startsWith("en")) lang = "en";
+    else if (locale.startsWith("it")) lang = "it";
+    else if (locale.startsWith("fr")) lang = "fr";
+
+    return (window.DICIONARIO && window.DICIONARIO[lang] && window.DICIONARIO[lang][chave])
+        ? window.DICIONARIO[lang][chave]
+        : padrao;
+}
+
 function atualizarBarraAcoes() {
     const btnExcluir = document.getElementById("btnExcluirSelecionados");
     const qtd = idsSelecionados.size;
 
     if (qtd > 0) {
         btnExcluir.style.display = "inline-block";
-        btnExcluir.innerText = `🗑️ Excluir Selecionados (${qtd})`;
+        btnExcluir.innerText = `${tLog("log_btn_excluir_sel", "🗑️ Excluir Selecionados")} (${qtd})`;
     } else {
         btnExcluir.style.display = "none";
     }
@@ -67,10 +80,10 @@ function renderizarLogs(lista) {
 
     if (chkMaster) chkMaster.checked = false;
     container.innerHTML = "";
-    contador.innerText = `${lista.length} registro(s)`;
+    contador.innerText = `${lista.length} ${tLog("log_txt_registros", "registro(s)")}`;
 
     if (lista.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding: 30px;">🗑️ Lixeira vazia. Nenhum log encontrado.</div>`;
+        container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding: 30px;">${tLog("log_vazio", "🗑️ Lixeira vazia. Nenhum log encontrado.")}</div>`;
         return;
     }
 
@@ -176,6 +189,13 @@ async function esvaziarLixeira() {
     }
 }
 
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (typeof aplicarIdiomaSistema === "function") {
+        aplicarIdiomaSistema();
+    }
+    carregarLogs();
+});
 
 
 

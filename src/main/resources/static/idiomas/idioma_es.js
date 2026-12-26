@@ -498,20 +498,56 @@ window.DICIONARIO.es = {
 		      mid_btn_enviar: "📤 Subir y Guardar Imagen",
 		      mid_btn_voltar: "⬅️ Volver al Menú",
 		      mid_lbl_cadastradas: "IMÁGENES REGISTRADAS (ACTIVAS ANTES DEL ACCESO)",
-		      mid_galeria_vazia: "Ninguna imagen registrada aún."
+		      mid_galeria_vazia: "Ninguna imagen registrada aún.",
+	
+			  // =========================================================================
+			  // 19. AJUSTES FINALES (INFORMES Y PAPELERA)
+			  // =========================================================================
+			  rel_js_selecione_nota: "-- SELECCIONE UNA FACTURA --",
+			  lix_btn_voltar: "⬅ Volver",
+			  lix_txt_itens: "Elementos",
+			  lix_pasta_vazia: "Carpeta vacía.",
+			  lix_txt_excluido_em: "Eliminado el:",
+			  lix_btn_restaurar: "↩ Restaurar",
+			  lix_btn_excluir_def: "🗑 Eliminar Definitivamente",
+	
+			  // =========================================================================
+			  // 17. UPLOAD DE IMAGENS DE INTRODUÇÃO
+			  // =========================================================================
+			  mid_titulo: "🖼️ Imágenes de Introducción",
+			  mid_subtitulo: "Panel de Medios - Materiales de Construcción",
+			  mid_lbl_titulo_img: "TÍTULO O DESCRIPCIÓN DE LA IMAGEN",
+			  mid_ph_titulo_img: "Ej: Banner Fachada de la Tienda u Oferta del Mes",
+			  mid_lbl_arquivo: "SELECCIONAR ARCHIVO (.PNG, .JPG O .WEBP)",
+			  mid_status_nenhuma: "Ninguna imagen seleccionada.",
+			  mid_btn_enviar: "📤 Enviar y Guardar Imagen",
+			  mid_btn_voltar: "⬅️ Volver al Menú",
+			  mid_lbl_cadastradas: "IMÁGENES REGISTRADAS (ACTIVAS ANTES DEL LOGIN)",
+			  mid_galeria_vazia: "Ninguna imagen registrada todavía.",
 	
 	
+			  // =========================================================================
+			  // 21. AUDITORÍA DE REGISTROS DEL SISTEMA
+			  // =========================================================================
+			  log_titulo: "🗑️ PAPELERA / AUDITORÍA DE LOGS DEL SISTEMA",
+			  log_ph_busca: "Filtrar por usuario, acción o detalle...",
+			  log_btn_excluir_sel: "🗑️ Eliminar Seleccionados",
+			  log_btn_atualizar: "🔄 Actualizar",
+			  log_btn_esvaziar: "🧹 Vaciar Papelera",
+			  log_th_data: "Fecha / Hora",
+			  log_th_status: "Estado",
+			  log_th_usuario: "Usuario",
+			  log_th_acao: "Acción / Detalle",
+			  log_txt_registros: "registro(s)",
+			  log_vazio: "🗑️ Papelera vacía. No se encontraron registros.",
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+			  // =========================================================================
+			  // 20. ACCESO A RED LOCAL (PRE-LOGIN)
+			  // =========================================================================
+			  adm_btn_rede_local: "🌐 Red Local",
+			  adm_rede_titulo: "🌐 Acceso a Red Local",
+			  adm_rede_lbl_ip: "DIRECCIÓN IP Y PUERTO DEL SERVIDOR:",
+			  adm_rede_btn_conectar: "🚀 Conectar",
 	
 	
 	

@@ -503,12 +503,56 @@ window.DICIONARIO.it = {
 				   mid_btn_enviar: "📤 Carica e Salva Immagine",
 				   mid_btn_voltar: "⬅️ Torna al Menu",
 				   mid_lbl_cadastradas: "IMMAGINI REGISTRATE (ATTIVE PRIMA DELL'ACCESSO)",
-				   mid_galeria_vazia: "Nessuna immagine ancora registrata."
+				   mid_galeria_vazia: "Nessuna immagine ancora registrata.",
 		
+				   // =========================================================================
+				   // 19. RIFINITURE FINALI (REPORT E CESTINO)
+				   // =========================================================================
+				   rel_js_selecione_nota: "-- SELEZIONA UNA FATTURA --",
+				   lix_btn_voltar: "⬅ Indietro",
+				   lix_txt_itens: "Elementi",
+				   lix_pasta_vazia: "Cartella vuota.",
+				   lix_txt_excluido_em: "Eliminato il:",
+				   lix_btn_restaurar: "↩ Ripristina",
+				   lix_btn_excluir_def: "🗑 Elimina Definitivamente",
 		
-		
-		
-		
+				   // =========================================================================
+				   // 17. UPLOAD DE IMAGENS DE INTRODUÇÃO
+				   // =========================================================================
+				   mid_titulo: "🖼️ Immagini Introduttive",
+				   mid_subtitulo: "Pannello Media - Materiali da Costruzione",
+				   mid_lbl_titulo_img: "TITOLO O DESCRIZIONE DELL'IMMAGINE",
+				   mid_ph_titulo_img: "Es: Banner Facciata Negozio o Offerta del Mese",
+				   mid_lbl_arquivo: "SELEZIONA FILE (.PNG, .JPG O .WEBP)",
+				   mid_status_nenhuma: "Nessuna immagine selezionata.",
+				   mid_btn_enviar: "📤 Carica e Salva Immagine",
+				   mid_btn_voltar: "⬅️ Torna al Menu",
+				   mid_lbl_cadastradas: "IMMAGINI REGISTRATE (ATTIVE PRIMA DEL LOGIN)",
+				   mid_galeria_vazia: "Nessuna immagine registrata ancora.",
+
+				   // =========================================================================
+				   // 21. AUDIT DEI LOG DI SISTEMA
+				   // =========================================================================
+				   log_titulo: "🗑️ CESTINO / AUDIT DEI LOG DI SISTEMA",
+				   log_ph_busca: "Filtra per utente, azione o dettaglio...",
+				   log_btn_excluir_sel: "🗑️ Elimina Selezionati",
+				   log_btn_atualizar: "🔄 Aggiorna",
+				   log_btn_esvaziar: "🧹 Svuota Cestino",
+				   log_th_data: "Data / Ora",
+				   log_th_status: "Stato",
+				   log_th_usuario: "Utente",
+				   log_th_acao: "Azione / Dettaglio",
+				   log_txt_registros: "record",
+				   log_vazio: "🗑️ Cestino vuoto. Nessun log trovato.",
+				   
+				   // =========================================================================
+				   // 20. ACCESSO ALLA RETE LOCALE (PRE-LOGIN)
+				   // =========================================================================
+				   adm_btn_rede_local: "🌐 Rete Locale",
+				   adm_rede_titulo: "🌐 Accesso alla Rete Locale",
+				   adm_rede_lbl_ip: "INDIRIZZO IP E PORTA DEL SERVER:",
+				   adm_rede_btn_conectar: "🚀 Connetti",
+
 		
 		};
 		
