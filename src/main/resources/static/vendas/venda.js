@@ -299,7 +299,6 @@ window.abrirFotoProdutoPDV = async function(prod) {
         modal.id = "modalFotoProdutoPDV";
         modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 15px;";
         modal.innerHTML = `
-		// Dentro do modal.innerHTML (troque o texto do span #msgSemFotoPDV):
 		   <span id="msgSemFotoPDV" style="color: #bdc3c7; font-size: 14px; padding: 15px;">${tVnd("vnd_carregando_img", "Carregando imagem...")}</span>	
             <div style="background: #1e293b; border: 2px solid #3498db; border-radius: 10px; padding: 16px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.8); color: white;">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 8px; margin-bottom: 12px;">
