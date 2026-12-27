@@ -109,6 +109,26 @@ function acionarAlterar() {
         if (typeof aplicarIdiomaSistema === "function") aplicarIdiomaSistema();
     }
     bloquearFormulario(false);
+	
+	// Preenche e exibe os Dados Regulatórios (Anvisa) caso o produto seja de Farmácia
+	   if (produtoAtual) {
+	       const farm = produtoAtual.dadosFarmacia || produtoAtual;
+	       const elPrincipio = document.getElementById("principioAtivo");
+	       const elRegMs = document.getElementById("registroMs");
+	       const elTarja = document.getElementById("tipoTarja");
+	       const elLote = document.getElementById("lote");
+	       const elPmc = document.getElementById("pmc");
+
+	       if (elPrincipio) elPrincipio.value = farm.principioAtivo || "";
+	       if (elRegMs) elRegMs.value = farm.registroMs || "";
+	       if (elTarja && farm.tipoTarja) elTarja.value = farm.tipoTarja;
+	       if (elLote) elLote.value = farm.lote || "";
+	       if (elPmc) elPmc.value = farm.pmc != null ? farm.pmc : "";
+
+	       if (typeof verificarPainelFarmacia === "function") {
+	           verificarPainelFarmacia();
+	       }
+	   }
 
     if (blocoValores && selectOrigem && selectOrigem.value === "SEM_NF") {
         blocoValores.style.display = "block";
@@ -1005,7 +1025,7 @@ function calcularMargem() {
 
 // 🟢 BOTÃO INCLUIR DO MENU (Afinado para limpar o formulário completo)
 
-// 🟢 BOTÃO INCLUIR DO MENU (Afinado para limpar o formulário completo)
+// 🟢 BOTÃO INCLUIR DO MENU (Limpa o formulário e preenche Validade com a data do sistema)
 function acionarIncluir() {
     produtoSelecionadoId = null;
     document.getElementById("formProduto").reset();
@@ -1019,6 +1039,20 @@ function acionarIncluir() {
 
     document.getElementById("valorMargem").textContent = "0.00";
     document.querySelectorAll(".produto-item").forEach(r => r.classList.remove("selecionado"));
+
+    // Preenche o campo Validade com a data atual do sistema (YYYY-MM-DD)
+    const campoValidade = document.getElementById("validade");
+    if (campoValidade) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+        const dia = String(hoje.getDate()).padStart(2, "0");
+        campoValidade.value = `${ano}-${mes}-${dia}`;
+    }
+
+    // Esconde o painel de Farmácia ao iniciar um cadastro limpo
+    const boxFarmacia = document.getElementById("blocoDadosFarmacia");
+    if (boxFarmacia) boxFarmacia.style.display = "none";
 
     bloquearFormulario(false);
     alternarBloqueioCampos();

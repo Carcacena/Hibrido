@@ -417,31 +417,41 @@ async function cadastrarFornecedor(event) {
         : `${API_URL}/api/clientes`;
     const metodo = clienteSelecionadoId ? "PUT" : "POST";
 
-    try {
-        const response = await fetch(url, {
-            method: metodo,
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${tokenPuro}`
-            },
-            body: JSON.stringify(clienteDados)
-        });
+	try {
+	      const response = await fetch(url, {
+	          method: metodo,
+	          headers: {
+	              "Content-Type": "application/json",
+	              "Authorization": `Bearer ${tokenPuro}`
+	          },
+	          body: JSON.stringify(clienteDados)
+	      });
 
-        if (response.ok) {
-            alert(clienteSelecionadoId ? "✅ Cliente alterado!" : "✅ Cliente cadastrado!");
-            acionarIncluir();
-            bloquearFormulario(true);
-            carregarFornecedores();
-        } else {
-            const textoErro = await response.text();
-            alert("❌ Erro ao salvar cliente:\n" + textoErro);
-        }
-    } catch (e) {
-        console.error("Erro na requisição:", e);
-        alert("❌ Erro de rede ao tentar se conectar ao servidor.");
-    }
+	      if (response.ok) {
+	          alert(clienteSelecionadoId ? "✅ Cliente alterado!" : "✅ Cliente cadastrado!");
+	          acionarIncluir();
+	          bloquearFormulario(true);
+	          carregarFornecedores();
+	      } else {
+	          const textoErro = await response.text();
+	          if (textoErro.includes("Duplicate entry") || textoErro.includes("cadastro_base.documento")) {
+	              const msgDuplicado = (typeof window.t === "function")
+	                  ? window.t("cli_erro_doc_duplicado", "CNPJ/CPF já existe!")
+	                  : "CNPJ/CPF já existe!";
+	              alert("⚠️ " + msgDuplicado);
+	              if (docInput) {
+	                  docInput.focus();
+	                  docInput.select();
+	              }
+	              return;
+	          }
+	          alert("❌ Erro ao salvar cliente:\n" + textoErro);
+	      }
+	  } catch (e) {
+	      console.error("Erro na requisição:", e);
+	      alert("❌ Erro de rede ao tentar se conectar ao servidor.");
+	  }
 }
-
 document.addEventListener("DOMContentLoaded", () => {
     carregarFornecedores();
 

@@ -588,13 +588,12 @@
 							data-i18n-placeholder="prod_vit_ph_filtro"
 							style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #3c6348; background: #0d1711; color: white; font-size: 15px;">
 					</div>
-					<div id="corpoArvoreVitrine"
-					    style="padding: 18px 20px; overflow-y: auto;
+					<div id="corpoArvoreVitrine" style="padding: 18px 20px; overflow-y: auto;
 					           flex: 1; min-height: 360px;">
 
-					    <span data-i18n="prod_vit_carregando">
-					        Carregando vitrine...
-					    </span>
+						<span data-i18n="prod_vit_carregando">
+							Carregando vitrine...
+						</span>
 
 					</div>
 				</div>
@@ -1149,7 +1148,14 @@
 				</button>
 			</div>
 		</div>
-
+		<script src="/produto/appFarmacia.js"></script>
+		<script src="/produto/appProduto.js"></script>
+		<script src="/idiomas/idioma_pt.js"></script>
+		<script src="/idiomas/idioma_it.js"></script>
+		<script src="/idiomas/idioma_es.js"></script>
+		<script src="/idiomas/idioma_en.js"></script>
+		<script src="/idiomas/idioma_fr.js"></script>
+		<script src="/idiomas/funcoes_idioma.js"></script>
 
 		<script>
 			function obterCaixaFormularioProduto() {
@@ -1169,6 +1175,7 @@
 				const colForm = document.getElementById("colunaFormularioProduto");
 				if (colForm) colForm.style.setProperty("display", "block", "important");
 			}
+
 			function mostrarCatalogoProduto() {
 				const standby = document.getElementById("painelStandby");
 				if (standby) standby.style.display = "none";
@@ -1182,11 +1189,13 @@
 			function esconderFormularioProduto() {
 				const colForm = document.getElementById("colunaFormularioProduto");
 				const boxArtesanal = document.getElementById("blocoValoresArtesanal");
+				const boxFarmacia = document.getElementById("blocoDadosFarmacia");
 				const painel = document.getElementById("painelProduto");
 				const standby = document.getElementById("painelStandby");
 
 				if (colForm) colForm.style.setProperty("display", "none", "important");
 				if (boxArtesanal) boxArtesanal.style.setProperty("display", "none", "important");
+				if (boxFarmacia) boxFarmacia.style.setProperty("display", "none", "important");
 				if (painel) painel.style.setProperty("display", "block", "important");
 				if (standby) standby.style.display = "block";
 			}
@@ -1195,9 +1204,6 @@
 				esconderFormularioProduto();
 			});
 
-
-
-			// 🔗 Liga automaticamente o acionarIncluir() e definirVisaoProduto() à tela de Produtos
 			window.definirVisaoProduto = function (modo) {
 				if (modo === "FORMULARIO") mostrarFormularioProduto();
 				else if (modo === "ARVORE") mostrarCatalogoProduto();
@@ -1212,16 +1218,20 @@
 				}
 			};
 
-
+			window.addEventListener("focus", async () => {
+				const novoFornId = localStorage.getItem("novoFornecedorCriadoId");
+				if (novoFornId) {
+					localStorage.removeItem("novoFornecedorCriadoId");
+					if (typeof carregarFornecedores === "function") {
+						await carregarFornecedores();
+					}
+					const selectForn = document.getElementById("selecionaFornecedor");
+					if (selectForn) {
+						selectForn.value = novoFornId;
+					}
+				}
+			});
 		</script>
-		<script src="/produto/appFarmacia.js"></script>
-		<script src="/produto/appProduto.js"></script>
-		<script src="/idiomas/idioma_pt.js"></script>
-		<script src="/idiomas/idioma_it.js"></script>
-		<script src="/idiomas/idioma_es.js"></script>
-		<script src="/idiomas/idioma_en.js"></script>
-		<script src="/idiomas/idioma_fr.js"></script>
-		<script src="/idiomas/funcoes_idioma.js"></script>
 </body>
 
 </html>

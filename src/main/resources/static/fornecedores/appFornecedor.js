@@ -298,30 +298,51 @@ async function cadastrarFornecedor(event) {
         : `${API_URL}/api/fornecedores`;
     const metodo = fornecedorSelecionadoId ? "PUT" : "POST";
 
-    try {
-        const response = await fetch(url, {
-            method: metodo,
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${tokenPuro}`
-            },
-            body: JSON.stringify(fornecedorDados)
-        });
+	try {
+	       const response = await fetch(url, {
+	           method: metodo,
+	           headers: {
+	               "Content-Type": "application/json",
+	               "Authorization": `Bearer ${tokenPuro}`
+	           },
+	           body: JSON.stringify(fornecedorDados)
+	       });
 
-        if (response.ok) {
-            alert(fornecedorSelecionadoId ? "✅ Fornecedor alterado!" : "✅ Fornecedor cadastrado!");
-            acionarIncluir();
-            carregarFornecedores();
-        } else {
-            const textoErro = await response.text();
-            alert("❌ Erro ao salvar fornecedor:\n" + textoErro);
-        }
-    } catch (e) {
-        console.error("Erro na requisição:", e);
-        alert("❌ Erro de rede ao tentar se conectar ao servidor.");
-    }
+	       if (response.ok) {
+	           const fornSalvo = await response.json().catch(() => null);
+	           alert(fornecedorSelecionadoId ? "✅ Fornecedor alterado!" : "✅ Fornecedor cadastrado!");
+
+	           // 🔗 Se foi aberto pelo botão [ + ] do cadastro de Produtos, avisa o ID e fecha a aba voltando ao Produto!
+	           if (window.opener && !fornecedorSelecionadoId) {
+	               if (fornSalvo && fornSalvo.id) {
+	                   localStorage.setItem("novoFornecedorCriadoId", String(fornSalvo.id));
+	               }
+	               window.close();
+	               return;
+	           }
+
+	           acionarIncluir();
+	           carregarFornecedores();
+	       } else {
+	           const textoErro = await response.text();
+	           if (textoErro.includes("Duplicate entry") || textoErro.includes("cadastro_base.documento")) {
+	               const msgDuplicado = (typeof window.t === "function")
+	                   ? window.t("cli_erro_doc_duplicado", "CNPJ/CPF já existe!")
+	                   : "CNPJ/CPF já existe!";
+	               alert("⚠️ " + msgDuplicado);
+	               if (inputDoc) {
+	                   inputDoc.focus();
+	                   inputDoc.select();
+	               }
+	               return;
+	           }
+	           alert("❌ Erro ao salvar fornecedor:\n" + textoErro);
+	       }
+	   } catch (e) {
+	       console.error("Erro na requisição:", e);
+	       alert("❌ Erro de rede ao tentar se conectar ao servidor.");
+	   }
 }
-
 
 function acionarAlterar() {
     if (!fornecedorSelecionadoId) {
@@ -574,7 +595,13 @@ function validarDocumentoFornecedor(valorDocumento) {
     }
 }
 
-
+function voltarMenu() {
+    if (window.opener) {
+        window.close();
+        return;
+    }
+    window.location.href = "/menu/menu.html";
+}
 
 
 
