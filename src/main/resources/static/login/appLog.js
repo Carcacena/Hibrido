@@ -126,6 +126,13 @@ async function carregarLogs() {
             headers: { "Authorization": `Bearer ${token}` }
         });
 
+        if (resposta.status === 403) {
+            const container = document.getElementById("listaLogs");
+            if (container) {
+                container.innerHTML = `<div style="text-align:center; color:#f59e0b; padding: 30px;">${tLog("log_acesso_restrito", "🔒 Acesso restrito: apenas administradores podem visualizar os logs de auditoria.")}</div>`;
+            }
+            return;
+        }
         if (!resposta.ok) throw new Error("Não foi possível carregar os logs.");
 
         dadosLogs = await resposta.json();

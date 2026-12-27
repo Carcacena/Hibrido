@@ -241,10 +241,6 @@ function montarArvore(lista) {
 }
 
 
-parte - 1
-
-
-
 function criarLinhaParcela(conta) {
     const situacaoExibicao = traduzirSituacaoCR(conta.situacao);
     const linha = document.createElement("div");

@@ -180,6 +180,22 @@
 			display: block;
 		}
 
+		#blocoDadosFarmacia .box-custom {
+			padding: 15px;
+		}
+
+		#blocoDadosFarmacia input,
+		#blocoDadosFarmacia select {
+			font-size: 12px;
+			min-width: 0;
+			box-sizing: border-box;
+		}
+
+		#blocoDadosFarmacia .box-custom>div>div {
+			min-width: 0;
+		}
+
+
 		@media (max-width: 768px) {
 			body {
 				padding: 10px !important;
@@ -265,12 +281,13 @@
 			<h2 class="m-0" data-i18n="prod_titulo_ger">🌿 Gerenciamento de Produtos</h2>
 		</div>
 
+
 		<!-- GRID PRINCIPAL (CAIXA-PAI: Segura Esquerda e Direita na mesma linha) -->
-		<div style="display: flex; flex-direction: row; gap: 20px; align-items: flex-start; width: 100%;">
-
+		<div id="gridPrincipalProduto" style="display: flex; flex-direction: row;
+					gap: 20px; align-items: flex-start;
+					width: 100%;">
 			<!-- FILHO 1: LADO ESQUERDO (Largura fixa 380px) -->
-			<div style="width: 380px; flex-shrink: 0;">
-
+			<div style="width: 380px; max-width: 100%; flex-shrink: 0;">
 				<!-- Cartão Standby Inicial -->
 				<div id="painelStandby"
 					style="padding: 30px; border: 1px dashed rgba(255,255,255,0.25); border-radius: 12px; color: #e2e8f0; text-align: center; background: rgba(0,0,0,0.15);">
@@ -278,14 +295,12 @@
 						Clique em <strong>Ações</strong> e escolha uma opção ➔
 					</p>
 				</div>
-
 				<!-- Formulário Principal -->
 				<div id="colunaFormularioProduto" style="display: none;">
 					<div class="box-custom">
 						<h4 id="tituloFormulario" data-i18n="prod_titulo_cad">Cadastrar Produto</h4>
 						<form id="formProduto">
 							<input type="hidden" id="produtoId">
-
 							<!-- 0. Código de Barras -->
 							<div class="mb-3">
 								<label for="codigoBarras" class="form-label" style="font-weight: bold;"
@@ -294,7 +309,6 @@
 									placeholder="Passe o leitor ou digite o código"
 									data-i18n-placeholder="prod_ph_cod_barras" style="padding: 10px;">
 							</div>
-
 							<!-- Origem do Cadastro -->
 							<div class="mb-3">
 								<label class="form-label" style="font-weight: bold;"
@@ -309,7 +323,6 @@
 										Preços)</option>
 								</select>
 							</div>
-
 							<!-- 1. Nome do Produto -->
 							<div class="mb-3">
 								<label for="nomeProduto" class="form-label" style="font-weight: bold;"
@@ -318,23 +331,25 @@
 									placeholder="Ex: Tijolo Baiano" data-i18n-placeholder="prod_ph_nome"
 									style="padding: 10px;">
 							</div>
-
 							<!-- 2. Fornecedor -->
 							<div class="mb-3">
 								<label for="selecionaFornecedor" class="form-label" style="font-weight: bold;"
-									data-i18n="prod_lbl_fornecedor">Fornecedor</label>
-								<div class="d-flex gap-2">
+									data-i18n="prod_lbl_fornecedor">
+									Fornecedor
+								</label>
+								<div style="display: flex; gap: 8px; align-items: center;">
 									<select class="form-select" id="selecionaFornecedor" required
-										style="padding: 10px; flex: 1;">
+										style="flex: 1; min-width: 0; padding: 10px;">
 										<option value="" data-i18n="opt_selecione">Selecione...</option>
 									</select>
-									<button type="button" class="btn btn-primary fw-bold"
-										onclick="alert('Funcionalidade modal de Fornecedor será integrada a seguir')"
-										style="padding: 10px;">[+]</button>
+									<button type="button" title="Cadastrar novo fornecedor" style="background: #ff9800; color: black;
+												font-weight: bold; padding: 10px 14px;
+												border-radius: 4px; border: none;
+												cursor: pointer; flex-shrink: 0;" onclick="window.open('/fornecedores/crudFornecedor.html', '_blank')">
+										[ + ]
+									</button>
 								</div>
 							</div>
-
-
 							<!-- Categoria / Setor -->
 							<div class="mb-3">
 								<label class="form-label" style="font-weight: bold;"
@@ -350,7 +365,6 @@
 										onclick="abrirModalRapidoCategoria()">[ + ]</button>
 								</div>
 							</div>
-
 							<!-- 3. Tipo Venda e Validade -->
 							<div style="display: flex; gap: 10px; margin-bottom: 10px;">
 								<div style="flex: 1;">
@@ -368,14 +382,13 @@
 										style="padding: 10px; width: 100%;">
 								</div>
 							</div>
-
 							<button type="submit" id="btnSalvar" class="btn btn-warning w-100 mt-2 fw-bold text-dark"
-								style="display:none; padding: 12px;" data-i18n="prod_btn_confirmar">Confirmar
-
+								style="display:none; padding: 12px;" data-i18n="prod_btn_confirmar">
+								Confirmar
+							</button>
+						</form>
 					</div>
 				</div>
-
-
 				<!-- CAIXA ARTESANAL (Fica logo abaixo do formulário na coluna esquerda) -->
 				<div id="blocoValoresArtesanal" style="display: none; width: 100%; margin-top: 15px;">
 					<div class="box-custom" style="border: 1px solid rgba(255, 152, 0, 0.5);">
@@ -383,7 +396,6 @@
 							data-i18n="prod_titulo_artesanal">
 							💰 Valores & Entrada Inicial (Artesanal)
 						</h4>
-
 						<div style="display: flex; flex-direction: row; gap: 12px; margin-bottom: 15px;">
 							<div style="flex: 1;">
 								<label for="precoCusto" class="form-label" style="font-weight: bold; font-size: 13px;"
@@ -391,26 +403,22 @@
 								<input type="number" step="0.01" class="form-control" id="precoCusto" form="formProduto"
 									placeholder="0.00" style="padding: 10px; width: 100%;" oninput="calcularMargem()">
 							</div>
-
 							<div style="flex: 1;">
 								<label for="precoVenda" class="form-label" style="font-weight: bold; font-size: 13px;"
 									data-i18n="prod_lbl_preco_venda">Preço Venda</label>
 								<input type="number" step="0.01" class="form-control" id="precoVenda" form="formProduto"
 									placeholder="0.00" style="padding: 10px; width: 100%;" oninput="calcularMargem()">
 							</div>
-
 							<div style="flex: 1;">
 								<label for="qteEntrada" class="form-label" style="font-weight: bold; font-size: 13px;"
 									data-i18n="prod_lbl_qtd_entrada">Qtd Entrada</label>
 								<input type="number" class="form-control" id="qteEntrada" form="formProduto"
 									placeholder="0" style="padding: 10px; width: 100%;">
 							</div>
-
 							<div style="display: none;">
 								<input type="number" id="estoqueAtual" form="formProduto" value="0">
 							</div>
 						</div>
-
 						<div class="p-2 fw-bold"
 							style="background: rgba(255,152,0,0.12); border-radius: 6px; text-align: center; font-size: 14px;">
 							<span data-i18n="prod_lbl_margem">Margem de Lucro Atual:</span> <span id="valorMargem"
@@ -418,8 +426,6 @@
 						</div>
 					</div>
 				</div>
-
-
 				<div id="painelVitrineProduto"
 					style="display: none; position: fixed; top: 295px; right: 25px; width: 320px; z-index: 1800;">
 					<div id="headerVitrineProduto"
@@ -450,10 +456,8 @@
 								Selecione um produto no catálogo abaixo ou anexe uma foto
 							</span>
 						</div>
-
 						<input type="file" id="inputFotoProduto" accept="image/png, image/jpeg, image/webp"
 							style="display: none;" onchange="preVisualizarEEnviarFoto()">
-
 						<button type="button" id="btnAnexarFoto" class="btn fw-bold"
 							style="width: 100%; background: #2e7d32; color: white; padding: 9px; border-radius: 5px; border: none;"
 							onclick="document.getElementById('inputFotoProduto').click()"
@@ -464,37 +468,36 @@
 					</div>
 				</div>
 			</div>
-
-			<!-- CAIXA FARMÁCIA (Fica logo abaixo do formulário na coluna esquerda) -->
-			<div id="blocoDadosFarmacia" style="display: none; width: 100%; margin-top: 15px;">
-				<div class="box-custom" style="border: 1px solid rgba(56, 189, 248, 0.6);">
+			<!-- CAIXA FARMÁCIA (coluna direita, ao lado do cadastro) -->
+			<div id="blocoDadosFarmacia" style="display: none; flex: 0 1 480px; max-width: 100%;
+						min-width: 0; margin-top: 0;">
+				<div class="box-custom" style="border: 1px solid rgba(56, 189, 248, 0.6); padding: 15px;">
 					<h4 style="color: #38bdf8; font-size: 16px; border-bottom: 1px dashed rgba(56,189,248,0.4); padding-bottom: 8px;"
 						data-i18n="prod_titulo_farmacia">
 						💊 Dados Regulatórios (Anvisa / SNGPC)
 					</h4>
-
 					<div style="display: flex; flex-direction: row; gap: 10px; margin-bottom: 12px;">
-						<div style="flex: 2;">
+						<div style="flex: 2; min-width: 0;">
 							<label for="principioAtivo" class="form-label" style="font-weight: bold; font-size: 13px;"
 								data-i18n="prod_lbl_principio">Princípio Ativo (DCB)</label>
 							<input type="text" class="form-control" id="principioAtivo" form="formProduto"
-								placeholder="Ex: Ezetimiba + Sinvastatina" style="padding: 9px; width: 100%;">
+								placeholder="Ex: Ezetimiba + Sinvastatina"
+								style="padding: 9px; width: 100%; box-sizing: border-box; font-size: 12px;">
 						</div>
-						<div style="flex: 1;">
+						<div style="flex: 1; min-width: 0;">
 							<label for="registroMs" class="form-label" style="font-weight: bold; font-size: 13px;"
 								data-i18n="prod_lbl_reg_ms">Registro MS</label>
 							<input type="text" class="form-control" id="registroMs" form="formProduto"
 								placeholder="13 dígitos" data-i18n-placeholder="prod_ph_reg_ms"
-								style="padding: 9px; width: 100%;">
+								style="padding: 9px; width: 100%; box-sizing: border-box; font-size: 12px;">
 						</div>
 					</div>
-
-					<div style="display: flex; flex-direction: row; gap: 10px;">
-						<div style="flex: 1;">
+					<div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px;">
+						<div style="flex: 1 1 100%; min-width: 0;">
 							<label for="tipoTarja" class="form-label" style="font-weight: bold; font-size: 13px;"
 								data-i18n="prod_lbl_tarja">Tipo de Receita / Tarja</label>
 							<select class="form-select" id="tipoTarja" form="formProduto"
-								style="padding: 9px; width: 100%;">
+								style="padding: 9px; width: 100%; box-sizing: border-box; font-size: 12px;">
 								<option value="MIP" data-i18n="prod_opt_mip">Venda Livre (MIP)</option>
 								<option value="VERMELHA" data-i18n="prod_opt_vermelha">Tarja Vermelha (Sem Retenção)
 								</option>
@@ -503,31 +506,28 @@
 								<option value="PRETA" data-i18n="prod_opt_preta">Tarja Preta / Psicotrópico</option>
 							</select>
 						</div>
-						<div style="flex: 1;">
+						<div style="flex: 1; min-width: 0;">
 							<label for="lote" class="form-label" style="font-weight: bold; font-size: 13px;"
 								data-i18n="prod_lbl_lote">Lote</label>
 							<input type="text" class="form-control" id="lote" form="formProduto"
-								placeholder="Ex: L2026A" style="padding: 9px; width: 100%;">
+								placeholder="Ex: L2026A"
+								style="padding: 9px; width: 100%; box-sizing: border-box; font-size: 12px;">
 						</div>
-						<div style="flex: 1;">
+						<div style="flex: 1; min-width: 0;">
 							<label for="pmc" class="form-label" style="font-weight: bold; font-size: 13px;"
 								data-i18n="prod_lbl_pmc">PMC (Teto R$)</label>
 							<input type="number" step="0.01" class="form-control" id="pmc" form="formProduto"
-								placeholder="0.00" style="padding: 9px; width: 100%;">
+								placeholder="0.00"
+								style="padding: 9px; width: 100%; box-sizing: border-box; font-size: 12px;">
 						</div>
-
-
-
 					</div>
 				</div>
 			</div>
-
 			<!-- 🛸 PAINEL FLUTUANTE EXCLUSIVO: CRUD DE CATEGORIA EM MEMÓRIA -->
 			<div id="modalRapidoCategoria"
 				style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 3000; align-items: center; justify-content: center;">
 				<div
 					style="width: 280px; background: #1e272e; border: 2px solid #ff9800; border-radius: 8px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
-
 					<div
 						style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255, 152, 0, 0.4); padding-bottom: 8px; margin-bottom: 12px;">
 						<span id="tituloModalCategoria"
@@ -536,9 +536,7 @@
 						<button type="button" onclick="fecharModalRapidoCategoria()"
 							style="background: #e74c3c; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px; padding: 3px 8px;">X</button>
 					</div>
-
 					<input type="hidden" id="categoriaEdicaoId">
-
 					<div style="margin-bottom: 12px;">
 						<label
 							style="font-size: 11px; color: #ffb74d; font-weight: bold; display: block; margin-bottom: 4px;"
@@ -547,7 +545,6 @@
 							placeholder="Ex: ELÉTRICA, TINTAS" data-i18n-placeholder="prod_cat_ph_nome"
 							style="padding: 8px; font-size: 13px;">
 					</div>
-
 					<div style="display: flex; flex-direction: column; gap: 7px;">
 						<button type="button" onclick="prepararNovaCategoria()" data-i18n="prod_cat_btn_nova"
 							style="width: 100%; padding: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; background: #9b59b6; color: #ffffff;">
@@ -570,31 +567,11 @@
 				</div>
 			</div>
 
-			<!-- Coluna Direita: Tabela Larga Horizontal -->
-			<div id="colunaCatalogoProduto" style="flex: 1; min-width: 450px;">
-				<h4 data-i18n="prod_titulo_catalogo">📦 Catálogo de Produtos por Fornecedor</h4>
-
-				<div class="box-custom h-100">
-						<div style="max-height: 650px; overflow-y: auto; padding-right: 5px;">
-						<div class="d-flex fw-bold text-uppercase p-2 mb-2"
-							style="background: rgba(0, 0, 0, 0.6); color: #ff9800; font-size: 11px; border-bottom: 2px solid #ff9800; letter-spacing: 1px;">
-							<div style="flex: 2;" data-i18n="prod_th_nome_cod">📦 Nome / Descrição [Código Barras]</div>
-							<div style="flex: 1; text-align: right; padding-right: 15px;" data-i18n="prod_th_estoque">
-								Estoque Atual</div>
-						</div>
-
-						<div id="containerFornecedoresProdutos"></div>
-					</div>
-				</div>
-			</div>
-
-
 			<!-- 🔍 MODAL JOGO RÁPIDO: CONSULTA VITRINE POR CATEGORIA -->
 			<div id="modalConsultaVitrine"
 				style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 3000; justify-content: center; align-items: flex-start; padding: 15px 20px;">
 				<div id="caixaConsultaVitrine"
 					style="position: relative; background: #16261c; border: 2px solid #2e7d32; border-radius: 10px; width: 100%; max-width: 1050px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
-
 					<div id="headerConsultaVitrine" title="Clique e arraste para mover"
 						style="background: #1e3525; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e7d32; cursor: move;">
 						<h4 style="margin: 0; color: #4af37a;" data-i18n="prod_vit_titulo">🔍 Vitrine Rápida por
@@ -605,7 +582,6 @@
 							X Fechar
 						</button>
 					</div>
-
 					<div style="padding: 12px 20px; background: #121f17; border-bottom: 1px solid #243b2c;">
 						<input type="text" id="inputFiltroVitrine" onkeyup="filtrarArvoreVitrine()"
 							placeholder="Digite a categoria ou produto (Ex: Ciclismo, Bike, Monark)..."
@@ -613,19 +589,21 @@
 							style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid #3c6348; background: #0d1711; color: white; font-size: 15px;">
 					</div>
 					<div id="corpoArvoreVitrine"
-						style="padding: 18px 20px; overflow-y: auto; flex: 1; min-height: 360px;"
-						data-i18n="prod_vit_carregando">
-						Carregando vitrine...
+					    style="padding: 18px 20px; overflow-y: auto;
+					           flex: 1; min-height: 360px;">
+
+					    <span data-i18n="prod_vit_carregando">
+					        Carregando vitrine...
+					    </span>
+
 					</div>
 				</div>
 			</div>
-
 			<!-- 🏷️ MODAL APV: ALTERAÇÃO DE PREÇO DE VENDA (COM TRAVA DE CUSTO E ESTOQUE) -->
 			<div id="modalApvPreco"
 				style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 3100; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box;">
 				<div id="boxModalApv"
 					style="background: #16261c; border: 2px solid #f59e0b; border-radius: 10px; width: 100%; max-width: 640px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.7); box-sizing: border-box;">
-
 					<div id="headerModalApv"
 						style="background: #233328; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f59e0b; gap: 10px;">
 						<h4 style="margin: 0; color: #facc15; font-size: 15px;" data-i18n="prod_apv_titulo">🏷️ APV -
@@ -635,7 +613,6 @@
 							X Fechar
 						</button>
 					</div>
-
 					<div
 						style="padding: 10px 16px; background: #121f17; border-bottom: 1px solid #243b2c; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
 						<div style="width: 100%; max-width: 280px;">
@@ -646,7 +623,6 @@
 								style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #f59e0b; background: #0d1711; color: #facc15; font-weight: bold; box-sizing: border-box;">
 						</div>
 					</div>
-
 					<div style="padding: 12px 16px; overflow-y: auto; overflow-x: auto; flex: 1;">
 						<table style="width: 100%; border-collapse: collapse; color: white; font-size: 13px;">
 							<thead>
@@ -663,7 +639,6 @@
 							<tbody id="tbodyApvProdutos"></tbody>
 						</table>
 					</div>
-
 					<div id="footerModalApv"
 						style="background: #121f17; padding: 12px 16px; border-top: 1px solid #243b2c; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
 						<small style="color: #9eb3a4;" data-i18n="prod_apv_aviso">* Custo e estoque permanecem
@@ -676,8 +651,7 @@
 					</div>
 				</div>
 			</div>
-		</div> <!-- Fecha GRID PRINCIPAL (.row.g-4) -->
-
+		</div> <!-- Fecha GRID PRINCIPAL -->
 
 
 

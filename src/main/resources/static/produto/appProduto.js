@@ -1602,20 +1602,6 @@ window.fecharConsultaVitrine = function() {
 
 
 
-window.abrirConsultaVitrine = function() {
-    const standby = document.getElementById("painelStandby");
-    if (standby) standby.style.display = "none";
-
-    const modal = document.getElementById("modalConsultaVitrine");
-    const input = document.getElementById("inputFiltroVitrine");
-    if (!modal) return;
-
-    if (input) input.value = "";
-    modal.style.display = "flex";
-    renderizarArvoreVitrine("");
-    if (input) input.focus();
-};
-
 function renderizarArvoreVitrine(filtroTexto) {
 
     const corpo = document.getElementById("corpoArvoreVitrine");
