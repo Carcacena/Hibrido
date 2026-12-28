@@ -254,8 +254,23 @@
 				box-sizing: border-box;
 			}
 
-			/* Modal de impostos */
+			/* Modal de impostos (Rolagem interna e altura real da tela do celular) */
 			#modalImpostos {
+				top: 8px !important;
+				left: 8px !important;
+				right: 8px !important;
+				width: auto !important;
+				max-height: 82vh !important;
+				max-height: 82dvh !important;
+				overflow-y: auto !important;
+				-webkit-overflow-scrolling: touch;
+				padding-bottom: 18px !important;
+				transform: none !important;
+				box-sizing: border-box !important;
+			}
+
+			/* Painel gerencial */
+			#modalPainelGerencial {
 				top: 10px !important;
 				left: 10px !important;
 				right: 10px !important;
@@ -263,16 +278,6 @@
 				max-height: calc(100vh - 20px) !important;
 				box-sizing: border-box;
 			}
-
-			/* Painel gerencial */
-			#modalPainelGerencial {
-					top: 10px !important;
-					left: 10px !important;
-					right: 10px !important;
-					width: auto !important;
-					max-height: calc(100vh - 20px) !important;
-					box-sizing: border-box;
-				}
 
 			#modalPainelGerencial table {
 				min-width: 650px;
@@ -295,16 +300,18 @@
 		<div class="linha-compacta">
 			<div class="campo-inline">
 				<label data-i18n="lbl_numero_nf">Número Nota Fiscal:</label>
-				<input type="text" id="numeroNota" data-i18n-placeholder="ph_numero_nf" placeholder="Ex: 019995" style="width: 110px;">
+				<input type="text" id="numeroNota" data-i18n-placeholder="ph_numero_nf" placeholder="Ex: 019995"
+					style="width: 110px;">
 			</div>
 			<div class="campo-inline">
 				<label data-i18n="lbl_serie">Série:</label>
-				<input type="text" id="serie" data-i18n-placeholder="ph_serie" placeholder="Ex: 001" style="width: 65px;">
+				<input type="text" id="serie" data-i18n-placeholder="ph_serie" placeholder="Ex: 001"
+					style="width: 65px;">
 			</div>
 			<div class="campo-inline" style="flex: 1;">
 				<label data-i18n="lbl_chave">Chave:</label>
-				<input type="text" id="chaveAcesso" maxlength="44" data-i18n-placeholder="ph_chave" placeholder="44 números do DANFE"
-					style="width: 100%;">
+				<input type="text" id="chaveAcesso" maxlength="44" data-i18n-placeholder="ph_chave"
+					placeholder="44 números do DANFE" style="width: 100%;">
 			</div>
 		</div>
 
@@ -337,12 +344,13 @@
 			<input type="number" id="qtdEntrada" placeholder="0" min="0" style="width: 65px;">
 		</div>
 		<div class="campo-inline">
-		    <label data-i18n="lbl_custo">Custo (R$):</label>
-		    <input type="number" id="precoCusto" step="0.01" placeholder="0.00" style="width: 80px; text-align: right;">
+			<label data-i18n="lbl_custo">Custo (R$):</label>
+			<input type="number" id="precoCusto" step="0.01" placeholder="0.00" style="width: 80px; text-align: right;">
 		</div>
 		<div class="campo-inline">
-		    <label style="color: #4af37a;" data-i18n="lbl_venda">Venda (R$):</label>
-		    <input type="number" id="precoVendaItem" step="0.01" placeholder="0.00" style="width: 80px; text-align: right;">
+			<label style="color: #4af37a;" data-i18n="lbl_venda">Venda (R$):</label>
+			<input type="number" id="precoVendaItem" step="0.01" placeholder="0.00"
+				style="width: 80px; text-align: right;">
 		</div>
 		<div class="campo-inline">
 			<button type="button" onclick="adicionarItem()" data-i18n="btn_add"
@@ -353,25 +361,27 @@
 	</div>
 
 	<div id="painelItensNota" class="painel-itens-nota" style="display: none;">
-	    <table id="tabelaItens" style="width: 100%; border-collapse: collapse;">
-	        <thead>
-	            <tr>
-	                <th style="width: 55%; text-align: left; padding: 6px 8px;" data-i18n="th_produto">Produto</th>
-	                <th style="width: 10%; text-align: center; padding: 6px 8px;" data-i18n="th_qtd">Qtd</th>
-	                <th style="width: 17%; text-align: right; padding: 6px 8px;" data-i18n="th_custo_unit">Preço Custo Unit.</th>
-	                <th style="width: 18%; text-align: right; padding: 6px 8px;" data-i18n="th_total">Total</th>
-	            </tr>
-	        </thead>
-	        <tbody>
-	        </tbody>
-	    </table>
+		<table id="tabelaItens" style="width: 100%; border-collapse: collapse;">
+			<thead>
+				<tr>
+					<th style="width: 55%; text-align: left; padding: 6px 8px;" data-i18n="th_produto">Produto</th>
+					<th style="width: 10%; text-align: center; padding: 6px 8px;" data-i18n="th_qtd">Qtd</th>
+					<th style="width: 17%; text-align: right; padding: 6px 8px;" data-i18n="th_custo_unit">Preço Custo
+						Unit.</th>
+					<th style="width: 18%; text-align: right; padding: 6px 8px;" data-i18n="th_total">Total</th>
+				</tr>
+			</thead>
+			<tbody>
+			</tbody>
+		</table>
 	</div>
-	
-	<button type="button" class="btn-salvar" id="btnImpostos" onclick="abrirModalImpostos()" data-i18n="btn_impostos_frete"
+
+	<button type="button" class="btn-salvar" id="btnImpostos" onclick="abrirModalImpostos()"
+		data-i18n="btn_impostos_frete"
 		style="display: none; background: #ecf0f1; color: #000000; cursor: pointer; margin-top: 10px; width: auto; padding: 6px 15px; font-size: 13px;">
 		🗄️ Impostos + Frete
 	</button>
-	
+
 	<!-- BOTÃO FLUTUANTE -->
 	<div id="botaoMenuNota" class="botao-flutuante-nota" onclick="toggleMenuNota()" data-i18n="btn_acoes_flutuante">
 		⚙ AÇÕES
@@ -392,11 +402,13 @@
 			❌ Cancelar e Limpar Tela
 		</button>
 
-		<button type="button" class="btn-menu-nota btn-cinza" onclick="window.open('/produto/crudProduto.html', '_blank')" data-i18n="btn_produtos">
+		<button type="button" class="btn-menu-nota btn-cinza"
+			onclick="window.open('/produto/crudProduto.html', '_blank')" data-i18n="btn_produtos">
 			📦 Produtos
 		</button>
 
-		<button class="btn-menu-nota btn-azul" onclick="window.location.href='/fornecedores/crudFornecedor.html'" data-i18n="btn_fornecedores">
+		<button class="btn-menu-nota btn-azul" onclick="window.location.href='/fornecedores/crudFornecedor.html'"
+			data-i18n="btn_fornecedores">
 			🚚 Fornecedores
 		</button>
 
@@ -419,8 +431,10 @@
 			<span onclick="fecharModalDevolucao()"
 				style="position: absolute; top: 15px; right: 20px; cursor:pointer; font-size:28px; font-weight:bold; color: #ff4a4a; line-height: 1;">&times;</span>
 
-			<h3 style="color: #333; margin-top: 0;" data-i18n="modal_dev_titulo">🔄 Selecione a Nota Fiscal para Devolução</h3>
-			<p style="color:#666;" data-i18n="modal_dev_subtitulo">Apenas notas com Status 1 (Ativas) são listadas abaixo:</p>
+			<h3 style="color: #333; margin-top: 0;" data-i18n="modal_dev_titulo">🔄 Selecione a Nota Fiscal para
+				Devolução</h3>
+			<p style="color:#666;" data-i18n="modal_dev_subtitulo">Apenas notas com Status 1 (Ativas) são listadas
+				abaixo:</p>
 
 			<div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:end; margin:15px 0;">
 				<div>
@@ -452,7 +466,8 @@
 			</div>
 
 			<div id="areaItensNota" style="display:none;">
-				<h4 style="margin-bottom: 8px; color: #1e293b;" data-i18n="titulo_produtos_nota">Produtos desta Nota:</h4>
+				<h4 style="margin-bottom: 8px; color: #1e293b;" data-i18n="titulo_produtos_nota">Produtos desta Nota:
+				</h4>
 				<table class="table" style="width:100%; border-collapse:collapse; table-layout: fixed;">
 					<thead>
 						<tr style="background:#ecf0f1; color:#000000; text-align:left;">
@@ -460,8 +475,10 @@
 								<input type="checkbox" id="checkTodosProdutos" onclick="marcarTodosProdutos(this)">
 							</th>
 							<th style="padding:10px 8px; width: auto;" data-i18n="th_produto">Produto</th>
-							<th style="padding:10px 8px; width: 120px; text-align: right;" data-i18n="th_qtd_entrada">Qtd Entrada</th>
-							<th style="padding:10px 8px; width: 140px; text-align: right;" data-i18n="th_preco_custo">Preço Custo</th>
+							<th style="padding:10px 8px; width: 120px; text-align: right;" data-i18n="th_qtd_entrada">
+								Qtd Entrada</th>
+							<th style="padding:10px 8px; width: 140px; text-align: right;" data-i18n="th_preco_custo">
+								Preço Custo</th>
 						</tr>
 					</thead>
 					<tbody id="corpoTabelaItensDevolucao">
@@ -470,8 +487,8 @@
 			</div>
 
 			<div style="margin-top:20px; text-align:right;">
-				<button class="btn-roxo" style="padding:10px 20px; cursor:pointer;"
-					onclick="processarLoteSelecionado()" data-i18n="btn_confirmar_devolucao">
+				<button class="btn-roxo" style="padding:10px 20px; cursor:pointer;" onclick="processarLoteSelecionado()"
+					data-i18n="btn_confirmar_devolucao">
 					💾 Confirmar Devolução do Lote
 				</button>
 			</div>
@@ -479,13 +496,14 @@
 	</div> <!-- Removida a div extra que estava sobrando aqui -->
 
 
-<!-- 🌟 1. QUADRO DE IMPOSTOS FLUTUANTE E ARRASTÁVEL -->
+	<!-- 🌟 1. QUADRO DE IMPOSTOS FLUTUANTE E ARRASTÁVEL -->
 	<div id="modalImpostos" class="modal-flutuante"
 		style="display: none; position: fixed; top: 15%; left: 35%; width: 340px; max-height: 85vh; background: #1e3525; border-radius: 8px; overflow-y: auto; border: 2px solid ; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 
 		<div id="modalImpostosHeader"
 			style="padding: 15px 20px 5px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e;">
-			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_imp_titulo">🧾 Impostos e Encargos (Arraste-me)</h2>
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_imp_titulo">🧾 Impostos e Encargos
+				(Arraste-me)</h2>
 		</div>
 
 		<div style="padding: 20px;">
@@ -525,7 +543,8 @@
 			<!-- TRANSPORTADORA -->
 			<div id="blocoTransportadora" class="col" style="margin-bottom:10px; display:none;">
 				<label data-i18n="lbl_transportadora">Transportadora</label>
-				<select id="transportadoraId" style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
+				<select id="transportadoraId"
+					style="width:100%; padding:8px; border-radius:4px; border:1px solid #ccc;">
 					<option value="" data-i18n="opt_selecione_transportadora">Selecione a Transportadora...</option>
 				</select>
 			</div>
@@ -563,7 +582,8 @@
 					style="background:#eee; font-weight:bold; color:#333;">
 			</div>
 
-			<button type="button" class="btn-salvar" onclick="salvarImpostos()" style="width: 100%;" data-i18n="btn_confirmar_impostos">
+			<button type="button" class="btn-salvar" onclick="salvarImpostos()" style="width: 100%;"
+				data-i18n="btn_confirmar_impostos">
 				Confirmar Impostos
 			</button>
 			<button type="button" onclick="fecharModalImpostos()" data-i18n="btn_fechar"
@@ -573,17 +593,18 @@
 		</div>
 	</div>
 
-	
-	
-	<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #25422e; padding-top: 15px;">
-	    <div id="containerAcaoNota"></div>
-	    <div style="text-align: right; font-weight: bold; font-size: 16px; color: #4af37a;">
-	        <span data-i18n="lbl_total_lote">TOTAL DO LOTE:</span> R$ <span id="txtTotalNotaBanco">0,00</span>
-	    </div>
-	</div>
-		<div style="text-align: right; font-weight: bold; font-size: 18px; color: #4af37a;">
-			<span data-i18n="lbl_total_nf_atual">TOTAL DA NF ATUAL:</span> R$ <span id="txtTotalNotaGeral">0,00</span>
+
+
+	<div
+		style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #25422e; padding-top: 15px;">
+		<div id="containerAcaoNota"></div>
+		<div style="text-align: right; font-weight: bold; font-size: 16px; color: #4af37a;">
+			<span data-i18n="lbl_total_lote">TOTAL DO LOTE:</span> R$ <span id="txtTotalNotaBanco">0,00</span>
 		</div>
+	</div>
+	<div style="text-align: right; font-weight: bold; font-size: 18px; color: #4af37a;">
+		<span data-i18n="lbl_total_nf_atual">TOTAL DA NF ATUAL:</span> R$ <span id="txtTotalNotaGeral">0,00</span>
+	</div>
 	</div>
 
 
@@ -594,7 +615,8 @@
 		<!-- Cabeçalho Arrastável -->
 		<div id="modalPainelHeader"
 			style="padding: 15px 20px; cursor: move; background: #16281c; border-bottom: 1px solid #25422e; display: flex; justify-content: space-between; align-items: center;">
-			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_ger_titulo">🛒 Painel Gerencial de Entradas (Arraste-me)</h2>
+			<h2 style="margin:0; font-size: 18px; color: #ecf0f1;" data-i18n="modal_ger_titulo">🛒 Painel Gerencial de
+				Entradas (Arraste-me)</h2>
 			<button type="button" onclick="fecharPainelGerencialFlutuante()"
 				style="background: #ff4a4a; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-weight: bold;">X</button>
 		</div>
@@ -603,12 +625,14 @@
 			<!-- Filtros de Data -->
 			<div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-end;">
 				<div style="flex: 1;">
-					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_data_inicio">Data Início:</label>
+					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;"
+						data-i18n="lbl_data_inicio">Data Início:</label>
 					<input type="date" id="filtroDataInicio"
 						style="width:100%; padding: 8px; border-radius:4px; border:1px solid #ccc; color:#333; background:#fff;">
 				</div>
 				<div style="flex: 1;">
-					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_data_fim">Data Fim:</label>
+					<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;"
+						data-i18n="lbl_data_fim">Data Fim:</label>
 					<input type="date" id="filtroDataFim"
 						style="width:100%; padding: 8px; border-radius:4px; border:1px solid #ccc; color:#333; background:#fff;">
 				</div>
@@ -620,7 +644,8 @@
 
 			<!-- Seletor de Notas Encontradas -->
 			<div style="margin-bottom: 20px;">
-				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;" data-i18n="lbl_selecione_nf_periodo">
+				<label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px;"
+					data-i18n="lbl_selecione_nf_periodo">
 					Selecione a Nota Fiscal no Período:
 				</label>
 				<select id="selectNotaGerencial"
@@ -633,20 +658,25 @@
 			<div id="detalhesNotaGerencial"
 				style="display: none; background: #16281c; padding: 15px; border-radius: 6px; border: 1px solid #25422e;">
 				<p style="font-weight: bold; margin-top: 0; margin-bottom: 15px; font-size: 16px;">
-					<span data-i18n="lbl_fornecedor">Fornecedor:</span> <span id="txtFornecedorNota" style="color: #4af37a;">-</span>
+					<span data-i18n="lbl_fornecedor">Fornecedor:</span> <span id="txtFornecedorNota"
+						style="color: #4af37a;">-</span>
 				</p>
 
 				<div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
 					<table style="width: 100%; border-collapse: collapse; font-size: 14px; color: white;">
 						<thead>
 							<tr style="background: #25422e; text-align: left;">
-								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_produto">Produto</th>
-								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;" data-i18n="th_qtd">Qtd</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_custo_unit">Custo Unit.</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_produto">Produto
+								</th>
+								<th style="padding: 10px; border-bottom: 2px solid ; text-align: center;"
+									data-i18n="th_qtd">Qtd</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_custo_unit">Custo
+									Unit.</th>
 								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_total">Total</th>
 								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_status">Status</th>
 								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_acao">Ação</th>
-								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_devolucao">Devolução</th>
+								<th style="padding: 10px; border-bottom: 2px solid ;" data-i18n="th_devolucao">Devolução
+								</th>
 							</tr>
 						</thead>
 						<tbody id="tbodyItensNota"></tbody>
@@ -658,24 +688,24 @@
 
 	<div id="containerFinanceiro"></div>
 
-	
-	
-		<!-- 1. Idiomas sempre primeiro -->
-		<script src="/idiomas/idioma_pt.js"></script>
-		<script src="/idiomas/idioma_it.js"></script>
-		<script src="/idiomas/idioma_es.js"></script>
-		<script src="/idiomas/idioma_en.js"></script>
-		<script src="/idiomas/idioma_fr.js"></script>
-		<script src="/idiomas/funcoes_idioma.js"></script>
 
-			<!-- 2. Scripts de controle da tela de Entradas -->
-			<script src="/entradas/funcoesAuxiliares.js"></script>
-			<script src="/entradas/financeiro/financeiro.js"></script>
-			<script src="/entradas/entradaProduto.js"></script>
-			<script src="/entradas/appDevolucao.js?v=1.0"></script>
-			<script src="/componentes-js/drag.js"></script>
-		
-	
+
+	<!-- 1. Idiomas sempre primeiro -->
+	<script src="/idiomas/idioma_pt.js"></script>
+	<script src="/idiomas/idioma_it.js"></script>
+	<script src="/idiomas/idioma_es.js"></script>
+	<script src="/idiomas/idioma_en.js"></script>
+	<script src="/idiomas/idioma_fr.js"></script>
+	<script src="/idiomas/funcoes_idioma.js"></script>
+
+	<!-- 2. Scripts de controle da tela de Entradas -->
+	<script src="/entradas/funcoesAuxiliares.js"></script>
+	<script src="/entradas/financeiro/financeiro.js"></script>
+	<script src="/entradas/entradaProduto.js"></script>
+	<script src="/entradas/appDevolucao.js?v=1.0"></script>
+	<script src="/componentes-js/drag.js"></script>
+
+
 	<script>
 		document.addEventListener("DOMContentLoaded", function () {
 			const campoData = document.getElementById('dataRecebimento');
@@ -696,11 +726,3 @@
 </body>
 
 </html>
-
-
-
-
-
-
-
-

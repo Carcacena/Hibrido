@@ -39,7 +39,7 @@ CREATE TABLE `cadastro_base` (
   `uf` varchar(2) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `documento` (`documento`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -48,7 +48,7 @@ CREATE TABLE `cadastro_base` (
 
 LOCK TABLES `cadastro_base` WRITE;
 /*!40000 ALTER TABLE `cadastro_base` DISABLE KEYS */;
-INSERT INTO `cadastro_base` VALUES (1,'Lorenzetti S.A. Indústrias Brasileiras Eletrometalúrgicas','61413282000143','J',NULL,'','','03107901','Avenida Presidente Wilson','1230','','Mooca','São Paulo','SP'),(2,'Stefani Breda','42717647791','F',NULL,'','','82820080','Rua Sebastião Alves Ferreira','2294','','Bairro Alto','Curitiba','PR');
+INSERT INTO `cadastro_base` VALUES (1,'Lorenzetti S.A. Indústrias Brasileiras Eletrometalúrgicas','61413282000143','J',NULL,'','','03107901','Avenida Presidente Wilson','1230','','Mooca','São Paulo','SP'),(2,'Euclides Madalena','42717647791','F',NULL,'','','82820080','Rua Sebastião Alves Ferreira','2308','','Bairro Alto','Curitiba','PR'),(3,'Sanofi Medley Farmacêutica Ltda.','10588595001092','J',NULL,'','','08613010','Rua Conde Domingos Papaiz','413,','','Jardim Natal','Suzano','SP'),(7,'EMS S/A','57507378000365','J',NULL,'','','13186901','Rodovia Jornalista Francisco Aguirre Proença','Km 08','Blocos I, II e V','Chácaras Assay','Hortolândia','SP'),(8,'Viveiro De Mudas Vigor','32997184000100','J',NULL,'','','81940212','Rua Bôrtolo Pelanda','2651','','Umbará','Curitiba','PR'),(9,'Carlos Augusto Ferreira Vale','00776574000156','J',NULL,'','','37740000','Av Santa Isabel,','235','','centro','Bandeira do Sul','MG');
 /*!40000 ALTER TABLE `cadastro_base` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -75,7 +75,7 @@ CREATE TABLE `carrinho` (
   KEY `fk_carrinho_produto` (`produto_id`),
   CONSTRAINT `fk_carrinho_cliente` FOREIGN KEY (`cliente_id`) REFERENCES `cliente` (`id`),
   CONSTRAINT `fk_carrinho_produto` FOREIGN KEY (`produto_id`) REFERENCES `produto` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -84,7 +84,7 @@ CREATE TABLE `carrinho` (
 
 LOCK TABLES `carrinho` WRITE;
 /*!40000 ALTER TABLE `carrinho` DISABLE KEYS */;
-INSERT INTO `carrinho` VALUES (1,'PED-1798124680790',1,1,1.000,398.00,1,'2026-12-24 15:05:21',1,'UB ');
+INSERT INTO `carrinho` VALUES (1,'PED-1798124680790',1,1,1.000,398.00,1,'2026-12-24 15:05:21',1,'UB '),(2,'PED-1798417825866',2,14,1.000,13.56,1,'2026-12-28 00:31:19',2,'UB '),(3,'PED-1798417825866',2,11,1.000,16.80,1,'2026-12-28 00:31:19',NULL,'1'),(4,'PED-1798418041226',1,11,1.000,16.80,1,'2026-12-28 00:35:19',3,'UB '),(5,'PED-1798418041226',1,14,1.000,13.56,1,'2026-12-28 00:35:19',NULL,'1'),(6,'PED-1798418390191',1,11,1.000,16.80,1,'2026-12-28 00:40:29',4,'UB '),(7,'PED-1798418390191',1,14,1.000,13.56,1,'2026-12-28 00:40:29',NULL,'1'),(8,'PED-1798418620300',2,12,1.000,41.90,1,'2026-12-28 00:44:33',5,'UB ');
 /*!40000 ALTER TABLE `carrinho` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -116,7 +116,7 @@ CREATE TABLE `carrinho_impostos` (
   KEY `fk_carrinho_impostos_transportadora` (`transportadora_id`),
   CONSTRAINT `fk_carrinho_impostos_carrinho` FOREIGN KEY (`carrinho_id`) REFERENCES `carrinho` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_carrinho_impostos_transportadora` FOREIGN KEY (`transportadora_id`) REFERENCES `cliente` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -125,7 +125,7 @@ CREATE TABLE `carrinho_impostos` (
 
 LOCK TABLES `carrinho_impostos` WRITE;
 /*!40000 ALTER TABLE `carrinho_impostos` DISABLE KEYS */;
-INSERT INTO `carrinho_impostos` VALUES (1,1,NULL,398.00,75.62,0.00,0.00,398.00,0.00,0.00,0.00,0.00,0.00,NULL,398.00);
+INSERT INTO `carrinho_impostos` VALUES (1,1,NULL,398.00,75.62,0.00,0.00,398.00,0.00,0.00,0.00,0.00,0.00,NULL,398.00),(2,2,NULL,30.36,3.64,0.00,0.00,30.36,0.00,0.00,0.00,0.00,0.00,NULL,30.36),(3,4,NULL,30.36,5.77,0.00,0.00,30.36,15.95,0.00,0.00,0.00,0.00,NULL,46.31),(4,6,NULL,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,NULL,0.00),(5,8,NULL,41.90,5.03,0.00,0.00,41.90,0.00,0.00,0.00,0.00,0.00,NULL,41.90);
 /*!40000 ALTER TABLE `carrinho_impostos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -145,7 +145,7 @@ CREATE TABLE `carrinho_movimento` (
   PRIMARY KEY (`id`),
   KEY `fk_carrinho_movimento_carrinho` (`carrinho_id`),
   CONSTRAINT `fk_carrinho_movimento_carrinho` FOREIGN KEY (`carrinho_id`) REFERENCES `carrinho` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -154,7 +154,7 @@ CREATE TABLE `carrinho_movimento` (
 
 LOCK TABLES `carrinho_movimento` WRITE;
 /*!40000 ALTER TABLE `carrinho_movimento` DISABLE KEYS */;
-INSERT INTO `carrinho_movimento` VALUES (1,1,1,'FATURAMENTO','2026-12-24 12:05:21');
+INSERT INTO `carrinho_movimento` VALUES (1,1,1,'FATURAMENTO','2026-12-24 12:05:21'),(2,2,1,'FATURAMENTO','2026-12-27 21:31:19'),(3,3,1,'FATURAMENTO','2026-12-27 21:31:19'),(4,4,1,'FATURAMENTO','2026-12-27 21:35:20'),(5,5,1,'FATURAMENTO','2026-12-27 21:35:20'),(6,6,1,'FATURAMENTO','2026-12-27 21:40:29'),(7,7,1,'FATURAMENTO','2026-12-27 21:40:29'),(8,8,1,'FATURAMENTO','2026-12-27 21:44:33');
 /*!40000 ALTER TABLE `carrinho_movimento` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -179,7 +179,7 @@ CREATE TABLE `categoria_produto` (
 
 LOCK TABLES `categoria_produto` WRITE;
 /*!40000 ALTER TABLE `categoria_produto` DISABLE KEYS */;
-INSERT INTO `categoria_produto` VALUES (12,'CERÂMICA'),(9,'ELÉTRICOS'),(1,'FARMÁCIA'),(8,'FERRAMENTAS'),(4,'JURÍDICO'),(10,'MARCENARIA'),(3,'ODONTOLOGIA'),(2,'PERFUME'),(11,'PINTURA/TINTAS'),(5,'PSICÓLOGO'),(7,'RESTAURANTE'),(6,'VETERINÁRIOS');
+INSERT INTO `categoria_produto` VALUES (12,'CERÂMICA'),(9,'ELÉTRICOS'),(1,'FARMÁCIA'),(8,'FERRAMENTAS'),(2,'HORTALIÇAS'),(4,'JURÍDICO'),(10,'MARCENARIA'),(3,'ODONTOLOGIA'),(11,'PINTURA/TINTAS'),(5,'PSICÓLOGO'),(7,'RESTAURANTE'),(6,'VETERINÁRIOS');
 /*!40000 ALTER TABLE `categoria_produto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -196,7 +196,7 @@ CREATE TABLE `cliente` (
   PRIMARY KEY (`id`),
   KEY `fk_cliente_cadastro_base` (`cadastro_base_id`),
   CONSTRAINT `fk_cliente_cadastro_base` FOREIGN KEY (`cadastro_base_id`) REFERENCES `cadastro_base` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -205,7 +205,7 @@ CREATE TABLE `cliente` (
 
 LOCK TABLES `cliente` WRITE;
 /*!40000 ALTER TABLE `cliente` DISABLE KEYS */;
-INSERT INTO `cliente` VALUES (1,2);
+INSERT INTO `cliente` VALUES (1,2),(2,9);
 /*!40000 ALTER TABLE `cliente` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -242,7 +242,7 @@ CREATE TABLE `contas_pagar` (
   CONSTRAINT `chk_cp_total_parcelas` CHECK ((`total_parcelas` >= 1)),
   CONSTRAINT `chk_cp_valor_pago` CHECK ((`valor_pago` >= 0)),
   CONSTRAINT `chk_cp_valor_parcela` CHECK ((`valor_parcela` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -251,7 +251,7 @@ CREATE TABLE `contas_pagar` (
 
 LOCK TABLES `contas_pagar` WRITE;
 /*!40000 ALTER TABLE `contas_pagar` DISABLE KEYS */;
-INSERT INTO `contas_pagar` VALUES (2,'1',1,5567,'UN',2,12,274.01,0.00,5.64,'2027-01-23',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(3,'1',1,5567,'UN',3,12,274.01,0.00,5.64,'2027-02-22',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(4,'1',1,5567,'UN',4,12,274.01,0.00,5.64,'2027-03-24',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(5,'1',1,5567,'UN',5,12,274.01,0.00,5.64,'2027-04-23',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(6,'1',1,5567,'UN',6,12,274.01,0.00,5.64,'2027-05-23',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(7,'1',1,5567,'UN',7,12,274.01,0.00,5.64,'2027-06-22',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(8,'1',1,5567,'UN',8,12,274.01,0.00,5.64,'2027-07-22',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(9,'1',1,5567,'UN',9,12,274.01,0.00,5.64,'2027-08-21',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(10,'1',1,5567,'UN',10,12,274.01,0.00,5.64,'2027-09-20',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(11,'1',1,5567,'UN',11,12,274.01,0.00,5.64,'2027-10-20',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(12,'1',1,5567,'UN',12,12,274.01,0.00,5.64,'2027-11-19',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL);
+INSERT INTO `contas_pagar` VALUES (2,'1',1,5567,'UN',2,12,274.01,0.00,5.64,'2027-01-23',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(3,'1',1,5567,'UN',3,12,274.01,0.00,5.64,'2027-02-22',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(4,'1',1,5567,'UN',4,12,274.01,0.00,5.64,'2027-03-24',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(5,'1',1,5567,'UN',5,12,274.01,0.00,5.64,'2027-04-23',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(6,'1',1,5567,'UN',6,12,274.01,0.00,5.64,'2027-05-23',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(7,'1',1,5567,'UN',7,12,274.01,0.00,5.64,'2027-06-22',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(8,'1',1,5567,'UN',8,12,274.01,0.00,5.64,'2027-07-22',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(9,'1',1,5567,'UN',9,12,274.01,0.00,5.64,'2027-08-21',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(10,'1',1,5567,'UN',10,12,274.01,0.00,5.64,'2027-09-20',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(11,'1',1,5567,'UN',11,12,274.01,0.00,5.64,'2027-10-20',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(12,'1',1,5567,'UN',12,12,274.01,0.00,5.64,'2027-11-19',NULL,'2026-12-24 14:54:36','CREDITO',1,NULL,NULL),(13,'2',1,213,'UN',1,3,6433.66,0.00,5.64,'2026-12-25',NULL,'2026-12-25 14:17:49','CREDITO',1,NULL,NULL),(14,'2',1,213,'UN',2,3,6433.66,0.00,5.64,'2027-01-24',NULL,'2026-12-25 14:17:49','CREDITO',1,NULL,NULL),(15,'2',1,213,'UN',3,3,6433.66,0.00,5.64,'2027-02-23',NULL,'2026-12-25 14:17:49','CREDITO',1,NULL,NULL),(16,'3',1,343,'un',1,3,41.70,0.00,5.64,'2026-12-27',NULL,'2026-12-28 00:01:12','CREDITO',1,NULL,NULL),(17,'3',1,343,'un',2,3,41.70,0.00,5.64,'2027-01-26',NULL,'2026-12-28 00:01:12','CREDITO',1,NULL,NULL),(18,'3',1,343,'un',3,3,41.70,0.00,5.64,'2027-02-25',NULL,'2026-12-28 00:01:12','CREDITO',1,NULL,NULL),(19,'4',2,6565,'b1',1,4,87.36,0.00,5.64,'2026-12-27',NULL,'2026-12-28 00:05:19','CREDITO',1,NULL,NULL),(20,'4',2,6565,'b1',2,4,87.36,0.00,5.64,'2027-01-26',NULL,'2026-12-28 00:05:19','CREDITO',1,NULL,NULL),(21,'4',2,6565,'b1',3,4,87.36,0.00,5.64,'2027-02-25',NULL,'2026-12-28 00:05:19','CREDITO',1,NULL,NULL),(22,'4',2,6565,'b1',4,4,87.36,0.00,5.64,'2027-03-27',NULL,'2026-12-28 00:05:19','CREDITO',1,NULL,NULL),(23,'5',4,4545,'UN',1,1,1672.21,0.00,0.00,'2026-12-28',NULL,'2026-12-28 00:20:14','DINHEIRO',1,NULL,NULL);
 /*!40000 ALTER TABLE `contas_pagar` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -293,7 +293,7 @@ CREATE TABLE `contas_receber` (
   CONSTRAINT `chk_cr_total_parcelas` CHECK ((`total_parcelas` >= 1)),
   CONSTRAINT `chk_cr_valor_pago` CHECK ((`valor_pago` >= 0)),
   CONSTRAINT `chk_cr_valor_parcela` CHECK ((`valor_parcela` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -302,7 +302,7 @@ CREATE TABLE `contas_receber` (
 
 LOCK TABLES `contas_receber` WRITE;
 /*!40000 ALTER TABLE `contas_receber` DISABLE KEYS */;
-INSERT INTO `contas_receber` VALUES (1,'PED-1798124680790',1,1,'UB ',1,3,133.29,0.00,5.64,'2026-12-24',NULL,'2026-12-24 15:05:21','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(2,'PED-1798124680790',1,1,'UB ',2,3,133.29,0.00,5.64,'2027-01-23',NULL,'2026-12-24 15:05:21','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(3,'PED-1798124680790',1,1,'UB ',3,3,133.29,0.00,5.64,'2027-02-22',NULL,'2026-12-24 15:05:21','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL);
+INSERT INTO `contas_receber` VALUES (3,'PED-1798124680790',1,1,'UB ',3,3,133.29,0.00,5.64,'2027-02-22',NULL,'2026-12-24 15:05:21','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(4,'PED-1798417825866',2,2,'UB ',1,12,2.54,0.00,5.64,'2026-12-27',NULL,'2026-12-28 00:31:19','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(5,'PED-1798417825866',2,2,'UB ',2,12,2.54,0.00,5.64,'2027-01-26',NULL,'2026-12-28 00:31:19','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(6,'PED-1798417825866',2,2,'UB ',3,12,2.54,0.00,5.64,'2027-02-25',NULL,'2026-12-28 00:31:19','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(7,'PED-1798417825866',2,2,'UB ',4,12,2.54,0.00,5.64,'2027-03-27',NULL,'2026-12-28 00:31:19','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(8,'PED-1798417825866',2,2,'UB ',5,12,2.54,0.00,5.64,'2027-04-26',NULL,'2026-12-28 00:31:19','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(9,'PED-1798417825866',2,2,'UB ',6,12,2.54,0.00,5.64,'2027-05-26',NULL,'2026-12-28 00:31:19','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(10,'PED-1798417825866',2,2,'UB ',7,12,2.54,0.00,5.64,'2027-06-25',NULL,'2026-12-28 00:31:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(11,'PED-1798417825866',2,2,'UB ',8,12,2.54,0.00,5.64,'2027-07-25',NULL,'2026-12-28 00:31:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(12,'PED-1798417825866',2,2,'UB ',9,12,2.54,0.00,5.64,'2027-08-24',NULL,'2026-12-28 00:31:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(13,'PED-1798417825866',2,2,'UB ',10,12,2.54,0.00,5.64,'2027-09-23',NULL,'2026-12-28 00:31:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(14,'PED-1798417825866',2,2,'UB ',11,12,2.54,0.00,5.64,'2027-10-23',NULL,'2026-12-28 00:31:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(15,'PED-1798417825866',2,2,'UB ',12,12,2.54,0.00,5.64,'2027-11-22',NULL,'2026-12-28 00:31:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(16,'PED-1798418041226',1,3,'UB ',1,12,3.88,0.00,5.64,'2026-12-27',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(17,'PED-1798418041226',1,3,'UB ',2,12,3.88,0.00,5.64,'2027-01-26',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(18,'PED-1798418041226',1,3,'UB ',3,12,3.88,0.00,5.64,'2027-02-25',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(19,'PED-1798418041226',1,3,'UB ',4,12,3.88,0.00,5.64,'2027-03-27',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(20,'PED-1798418041226',1,3,'UB ',5,12,3.88,0.00,5.64,'2027-04-26',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(21,'PED-1798418041226',1,3,'UB ',6,12,3.88,0.00,5.64,'2027-05-26',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(22,'PED-1798418041226',1,3,'UB ',7,12,3.88,0.00,5.64,'2027-06-25',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(23,'PED-1798418041226',1,3,'UB ',8,12,3.88,0.00,5.64,'2027-07-25',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(24,'PED-1798418041226',1,3,'UB ',9,12,3.88,0.00,5.64,'2027-08-24',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(25,'PED-1798418041226',1,3,'UB ',10,12,3.88,0.00,5.64,'2027-09-23',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(26,'PED-1798418041226',1,3,'UB ',11,12,3.88,0.00,5.64,'2027-10-23',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(27,'PED-1798418041226',1,3,'UB ',12,12,3.88,0.00,5.64,'2027-11-22',NULL,'2026-12-28 00:35:20','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(28,'PED-1798418390191',1,4,'UB ',1,1,30.36,0.00,0.00,'2026-12-27',NULL,'2026-12-28 00:40:29','DINHEIRO',NULL,NULL,NULL,NULL,NULL,1,NULL,NULL),(29,'PED-1798418620300',2,5,'UB ',1,3,14.03,0.00,5.64,'2026-12-27',NULL,'2026-12-28 00:44:33','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(30,'PED-1798418620300',2,5,'UB ',2,3,14.03,0.00,5.64,'2027-01-26',NULL,'2026-12-28 00:44:33','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL),(31,'PED-1798418620300',2,5,'UB ',3,3,14.03,0.00,5.64,'2027-02-25',NULL,'2026-12-28 00:44:33','CREDITO','VISA',NULL,NULL,NULL,NULL,1,NULL,NULL);
 /*!40000 ALTER TABLE `contas_receber` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -324,7 +324,7 @@ CREATE TABLE `entrada` (
   PRIMARY KEY (`id`),
   KEY `fk_entrada_fornecedor` (`fornecedor_id`),
   CONSTRAINT `fk_entrada_fornecedor` FOREIGN KEY (`fornecedor_id`) REFERENCES `fornecedor` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -333,7 +333,7 @@ CREATE TABLE `entrada` (
 
 LOCK TABLES `entrada` WRITE;
 /*!40000 ALTER TABLE `entrada` DISABLE KEYS */;
-INSERT INTO `entrada` VALUES (1,'5567','UN','23242343','2026-12-24',1,1);
+INSERT INTO `entrada` VALUES (1,'5567','UN','23242343','2026-12-24',1,1),(2,'213','UN','243242','2026-12-25',1,1),(3,'343','un','2432432','2026-12-28',1,1),(4,'6565','b1','32432432','2026-12-28',2,1),(5,'4545','UN','34343','2026-12-28',4,1);
 /*!40000 ALTER TABLE `entrada` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -365,7 +365,7 @@ CREATE TABLE `entrada_impostos` (
   KEY `fk_entrada_impostos_transportadora` (`transportadora_id`),
   CONSTRAINT `fk_entrada_impostos_entrada` FOREIGN KEY (`entrada_id`) REFERENCES `entrada` (`id`),
   CONSTRAINT `fk_entrada_impostos_transportadora` FOREIGN KEY (`transportadora_id`) REFERENCES `fornecedor` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -374,7 +374,7 @@ CREATE TABLE `entrada_impostos` (
 
 LOCK TABLES `entrada_impostos` WRITE;
 /*!40000 ALTER TABLE `entrada_impostos` DISABLE KEYS */;
-INSERT INTO `entrada_impostos` VALUES (1,1,NULL,NULL,3257.80,553.79,0.00,0.00,3257.80,14.98,0.00,0.00,0.00,0.00,3272.78);
+INSERT INTO `entrada_impostos` VALUES (1,1,NULL,NULL,3257.80,553.79,0.00,0.00,3257.80,14.98,0.00,0.00,0.00,0.00,3272.78),(2,2,NULL,NULL,0.00,0.00,0.00,0.00,19210.68,0.00,0.00,0.00,0.00,0.00,19210.68),(3,3,NULL,NULL,0.00,0.00,0.00,0.00,124.50,0.00,0.00,0.00,0.00,0.00,124.50),(4,4,NULL,NULL,0.00,0.00,0.00,0.00,347.80,0.00,0.00,0.00,0.00,0.00,347.80),(5,5,NULL,NULL,1641.36,279.02,0.00,0.00,1641.36,16.98,13.87,0.00,0.00,0.00,1672.21);
 /*!40000 ALTER TABLE `entrada_impostos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -394,7 +394,7 @@ CREATE TABLE `entrada_movimento` (
   PRIMARY KEY (`id`),
   KEY `fk_entrada_movimento_entrada` (`entrada_id`),
   CONSTRAINT `fk_entrada_movimento_entrada` FOREIGN KEY (`entrada_id`) REFERENCES `entrada` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -403,7 +403,7 @@ CREATE TABLE `entrada_movimento` (
 
 LOCK TABLES `entrada_movimento` WRITE;
 /*!40000 ALTER TABLE `entrada_movimento` DISABLE KEYS */;
-INSERT INTO `entrada_movimento` VALUES (1,1,1,'ENTRADA','2026-12-24 11:54:36');
+INSERT INTO `entrada_movimento` VALUES (1,1,1,'ENTRADA','2026-12-24 11:54:36'),(2,2,1,'ENTRADA','2026-12-25 11:17:48'),(3,3,1,'ENTRADA','2026-12-27 21:01:12'),(4,4,1,'ENTRADA','2026-12-27 21:05:19'),(5,5,1,'ENTRADA','2026-12-27 21:20:13');
 /*!40000 ALTER TABLE `entrada_movimento` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -426,7 +426,7 @@ CREATE TABLE `entrada_produtos` (
   KEY `fk_entrada_produtos_produto` (`produto_id`),
   CONSTRAINT `fk_entrada_produtos_entrada` FOREIGN KEY (`entrada_id`) REFERENCES `entrada` (`id`),
   CONSTRAINT `fk_entrada_produtos_produto` FOREIGN KEY (`produto_id`) REFERENCES `produto` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -435,7 +435,7 @@ CREATE TABLE `entrada_produtos` (
 
 LOCK TABLES `entrada_produtos` WRITE;
 /*!40000 ALTER TABLE `entrada_produtos` DISABLE KEYS */;
-INSERT INTO `entrada_produtos` VALUES (1,1,1,10,325.78,398.00);
+INSERT INTO `entrada_produtos` VALUES (1,1,1,10,325.78,398.00),(2,2,2,12,1600.89,1800.71),(3,3,11,10,12.45,16.80),(4,4,12,10,34.78,41.90),(5,5,13,12,136.78,145.89);
 /*!40000 ALTER TABLE `entrada_produtos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -485,7 +485,7 @@ CREATE TABLE `fornecedor` (
   PRIMARY KEY (`id`),
   KEY `fk_fornecedor_cadastro_base` (`cadastro_base_id`),
   CONSTRAINT `fk_fornecedor_cadastro_base` FOREIGN KEY (`cadastro_base_id`) REFERENCES `cadastro_base` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -494,7 +494,7 @@ CREATE TABLE `fornecedor` (
 
 LOCK TABLES `fornecedor` WRITE;
 /*!40000 ALTER TABLE `fornecedor` DISABLE KEYS */;
-INSERT INTO `fornecedor` VALUES (1,1);
+INSERT INTO `fornecedor` VALUES (1,1),(3,2),(2,3),(4,7),(5,8);
 /*!40000 ALTER TABLE `fornecedor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -512,7 +512,7 @@ CREATE TABLE `imagem_introducao` (
   `caminho` varchar(500) NOT NULL,
   `data_cadastro` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -521,7 +521,7 @@ CREATE TABLE `imagem_introducao` (
 
 LOCK TABLES `imagem_introducao` WRITE;
 /*!40000 ALTER TABLE `imagem_introducao` DISABLE KEYS */;
-INSERT INTO `imagem_introducao` VALUES (1,'recreio10.jpg','dd6a73c5-42d9-433c-9658-71935c6f1f16.jpg','/imagem_introducao/dd6a73c5-42d9-433c-9658-71935c6f1f16.jpg','2026-12-24 12:06:43'),(2,'chuveiro Lorenzeti tradicao.webp','e9a1fa74-7706-49b8-942a-7323378eea3f.webp','/imagem_introducao/e9a1fa74-7706-49b8-942a-7323378eea3f.webp','2026-12-24 12:06:58'),(3,'papainoel.jpeg','43b21ae4-a16c-4342-ba9c-0cf813a07d39.jpeg','/imagem_introducao/43b21ae4-a16c-4342-ba9c-0cf813a07d39.jpeg','2026-12-24 12:07:13');
+INSERT INTO `imagem_introducao` VALUES (19,'TelaFundo.png','fcc826a6-63c6-42cc-8898-a5245662ecd2.png','/imagem_introducao/fcc826a6-63c6-42cc-8898-a5245662ecd2.png','2026-12-27 21:33:01'),(21,'Alface-Crespa-1-1.jpg.webp','6179c2dd-fc0e-4da3-bae9-c982df37657e.webp','/imagem_introducao/6179c2dd-fc0e-4da3-bae9-c982df37657e.webp','2026-12-27 21:33:19'),(22,'alfaceamericana.jpeg','0c05d0bf-ad91-4e97-91d6-6d274f991b33.jpeg','/imagem_introducao/0c05d0bf-ad91-4e97-91d6-6d274f991b33.jpeg','2026-12-27 21:33:32'),(23,'recreio10.jpg','914a2af1-c48b-4873-9a64-c407433b9ac8.jpg','/imagem_introducao/914a2af1-c48b-4873-9a64-c407433b9ac8.jpg','2026-12-27 21:33:43');
 /*!40000 ALTER TABLE `imagem_introducao` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -541,7 +541,7 @@ CREATE TABLE `imagem_produto` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `produto_id` (`produto_id`),
   CONSTRAINT `fk_imagem_produto` FOREIGN KEY (`produto_id`) REFERENCES `produto` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -550,7 +550,7 @@ CREATE TABLE `imagem_produto` (
 
 LOCK TABLES `imagem_produto` WRITE;
 /*!40000 ALTER TABLE `imagem_produto` DISABLE KEYS */;
-INSERT INTO `imagem_produto` VALUES (1,1,'prod_1_3c2a3105.webp','/imagem_produto/prod_1_3c2a3105.webp','2026-12-24 12:04:23');
+INSERT INTO `imagem_produto` VALUES (1,1,'prod_1_240e1831.webp','/imagem_produto/prod_1_240e1831.webp','2026-12-27 21:06:33'),(2,2,'prod_2_fb89ec21.webp','/imagem_produto/prod_2_fb89ec21.webp','2026-12-27 21:06:56'),(4,11,'prod_11_7a4739e6.webp','/imagem_produto/prod_11_7a4739e6.webp','2026-12-27 21:07:36'),(5,12,'prod_12_5dadea2c.webp','/imagem_produto/prod_12_5dadea2c.webp','2026-12-27 21:08:17'),(6,14,'prod_14_475e5416.jpeg','/imagem_produto/prod_14_475e5416.jpeg','2026-12-27 21:26:50');
 /*!40000 ALTER TABLE `imagem_produto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -571,7 +571,7 @@ CREATE TABLE `lixeira_geral` (
   `dados_json` longtext NOT NULL,
   `data_exclusao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -580,7 +580,7 @@ CREATE TABLE `lixeira_geral` (
 
 LOCK TABLES `lixeira_geral` WRITE;
 /*!40000 ALTER TABLE `lixeira_geral` DISABLE KEYS */;
-INSERT INTO `lixeira_geral` VALUES (1,'CONTAS_PAGAR',1,'NF 5567 / UN (Parc. 1/12)','Lorenzetti S.A. Indústrias Brasileiras Eletrometalúrgicas',274.01,'{\"dataCancelamento\":null,\"dataLancamento\":\"2026-12-24T11:54:36\",\"dataPagamento\":\"2026-12-24T12:15:32\",\"dataVencimento\":\"2026-12-24\",\"formaPagamento\":\"CREDITO\",\"fornecedorId\":1,\"inpcAnualAplicado\":5.64,\"motivoCancelamento\":null,\"numeroEntrada\":\"1\",\"numeroNotaFiscal\":5567,\"numeroParcela\":1,\"serie\":\"UN\",\"status\":1,\"totalParcelas\":12,\"valorPago\":274.01,\"valorParcela\":274.01}','2026-12-24 12:15:51');
+INSERT INTO `lixeira_geral` VALUES (1,'CONTAS_PAGAR',1,'NF 5567 / UN (Parc. 1/12)','Lorenzetti S.A. Indústrias Brasileiras Eletrometalúrgicas',274.01,'{\"dataCancelamento\":null,\"dataLancamento\":\"2026-12-24T11:54:36\",\"dataPagamento\":\"2026-12-24T12:15:32\",\"dataVencimento\":\"2026-12-24\",\"formaPagamento\":\"CREDITO\",\"fornecedorId\":1,\"inpcAnualAplicado\":5.64,\"motivoCancelamento\":null,\"numeroEntrada\":\"1\",\"numeroNotaFiscal\":5567,\"numeroParcela\":1,\"serie\":\"UN\",\"status\":1,\"totalParcelas\":12,\"valorPago\":274.01,\"valorParcela\":274.01}','2026-12-24 12:15:51'),(2,'CONTAS_RECEBER',1,'NF 1 / UB  (Parc. 1/3)','Stefani Breda',133.29,'{\"cartaoAutorizacao\":null,\"cartaoBandeira\":\"VISA\",\"cartaoFinal\":null,\"cartaoNsu\":null,\"chavePix\":null,\"clienteId\":1,\"dataDevolucao\":null,\"dataLancamento\":\"2026-12-24T12:05:21\",\"dataPagamento\":\"2026-12-25T12:25:35\",\"dataVencimento\":\"2026-12-24\",\"formaPagamento\":\"CREDITO\",\"inpcAnualAplicado\":5.64,\"motivoDevolucao\":null,\"numeroNotaFiscal\":1,\"numeroParcela\":1,\"numeroPedido\":\"PED-1798124680790\",\"serie\":\"UB \",\"status\":1,\"totalParcelas\":3,\"valorPago\":133.29,\"valorParcela\":133.29}','2026-12-25 13:09:48'),(3,'CONTAS_RECEBER',2,'NF 1 / UB  (Parc. 2/3)','Stefani Breda',133.29,'{\"cartaoAutorizacao\":null,\"cartaoBandeira\":\"VISA\",\"cartaoFinal\":null,\"cartaoNsu\":null,\"chavePix\":null,\"clienteId\":1,\"dataDevolucao\":null,\"dataLancamento\":\"2026-12-24T12:05:21\",\"dataPagamento\":\"2026-12-25T14:46:16\",\"dataVencimento\":\"2027-01-23\",\"formaPagamento\":\"CREDITO\",\"inpcAnualAplicado\":5.64,\"motivoDevolucao\":null,\"numeroNotaFiscal\":1,\"numeroParcela\":2,\"numeroPedido\":\"PED-1798124680790\",\"serie\":\"UB \",\"status\":1,\"totalParcelas\":3,\"valorPago\":133.29,\"valorParcela\":133.29}','2026-12-25 14:46:30');
 /*!40000 ALTER TABLE `lixeira_geral` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -599,7 +599,7 @@ CREATE TABLE `log_sistema` (
   `detalhe` varchar(255) DEFAULT NULL,
   `sucesso` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -608,7 +608,7 @@ CREATE TABLE `log_sistema` (
 
 LOCK TABLES `log_sistema` WRITE;
 /*!40000 ALTER TABLE `log_sistema` DISABLE KEYS */;
-INSERT INTO `log_sistema` VALUES (1,'2026-12-24 11:54:36','jose','ENTRADA','Entrada registrada - NF 5567',1),(2,'2026-12-24 12:05:21','jose','FATURAMENTO','Venda faturada - Pedido PED-1798124680790',1);
+INSERT INTO `log_sistema` VALUES (4,'2026-12-27 21:01:12','jose','ENTRADA','Entrada registrada - NF 343',1),(5,'2026-12-27 21:05:19','jose','ENTRADA','Entrada registrada - NF 6565',1),(6,'2026-12-27 21:20:13','jose','ENTRADA','Entrada registrada - NF 4545',1),(7,'2026-12-27 21:31:19','jose','FATURAMENTO','Venda faturada - Pedido PED-1798417825866',1),(8,'2026-12-27 21:35:20','jose','FATURAMENTO','Venda faturada - Pedido PED-1798418041226',1),(9,'2026-12-27 21:40:29','jose','FATURAMENTO','Venda faturada - Pedido PED-1798418390191',1),(10,'2026-12-27 21:44:33','vilmar','FATURAMENTO','Venda faturada - Pedido PED-1798418620300',1);
 /*!40000 ALTER TABLE `log_sistema` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -651,7 +651,7 @@ CREATE TABLE `origemsistema` (
 
 LOCK TABLES `origemsistema` WRITE;
 /*!40000 ALTER TABLE `origemsistema` DISABLE KEYS */;
-INSERT INTO `origemsistema` VALUES (1,'Manaca Materiais de Construção Ltda','75103739000128','','','','82840160','Rua Sebastião Alves Ferreira','32','','Bairro Alto','Curitiba','PR','BRASIL','BRL','pt-BR','1','UB ',1,1);
+INSERT INTO `origemsistema` VALUES (1,'Manaca Materiais de Construção Ltda','75103739000128','','','','82840160','Rua Sebastião Alves Ferreira','32','','Bairro Alto','Curitiba','PR','BRASIL','BRL','pt-BR','5','UB ',1,1);
 /*!40000 ALTER TABLE `origemsistema` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -680,7 +680,7 @@ CREATE TABLE `produto` (
   KEY `fk_categoria_produto` (`categoria_id`),
   CONSTRAINT `fk_categoria_produto` FOREIGN KEY (`categoria_id`) REFERENCES `categoria_produto` (`id`),
   CONSTRAINT `fk_produto_fornecedor` FOREIGN KEY (`fornecedor_id`) REFERENCES `fornecedor` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -689,7 +689,7 @@ CREATE TABLE `produto` (
 
 LOCK TABLES `produto` WRITE;
 /*!40000 ALTER TABLE `produto` DISABLE KEYS */;
-INSERT INTO `produto` VALUES (1,'Chuveiro Elétrico Tradição 4 Temperaturas 5500W 127V Cromado Lorenzetti','43443',1,9,0,325.78,398.00,'2026-12-24',10,9);
+INSERT INTO `produto` VALUES (1,'Chuveiro Elétrico Tradição 4 Temperaturas 5500W 127V Cromado Lorenzetti xxxxx','43443',1,9,0,325.78,434.00,'2026-12-24',10,9),(2,'Aquecedor LZ 1600 N','34345',1,9,0,1600.89,1714.56,'2026-12-25',12,12),(11,'alface','e33232',5,2,0,12.45,16.80,'2026-12-27',10,7),(12,'zinpass','3243243243',2,1,0,34.78,41.90,'2026-12-27',10,9),(13,'EndCoff - Pastilhas','7896004702346',4,1,0,136.78,145.89,'2026-12-27',12,12),(14,'Beterraba  da Terra','34343',5,2,0,10.78,13.56,'2026-12-27',14,11);
 /*!40000 ALTER TABLE `produto` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -718,6 +718,7 @@ CREATE TABLE `produto_farmacia` (
 
 LOCK TABLES `produto_farmacia` WRITE;
 /*!40000 ALTER TABLE `produto_farmacia` DISABLE KEYS */;
+INSERT INTO `produto_farmacia` VALUES (12,'3223-1','2323','MIP','2323',2323.00),(13,'4343','43','MIP','434',434.00);
 /*!40000 ALTER TABLE `produto_farmacia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -735,7 +736,7 @@ CREATE TABLE `usuario` (
   `perfil` varchar(20) NOT NULL,
   `tipo` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -744,7 +745,7 @@ CREATE TABLE `usuario` (
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
-INSERT INTO `usuario` VALUES (1,'jose','$2a$10$R5eYlXDMNTmio8SElW/E2.zH53Tbnh/E2O5M2yMtey5cWBmXLmJPi','adm',0);
+INSERT INTO `usuario` VALUES (1,'jose','$2a$10$R5eYlXDMNTmio8SElW/E2.zH53Tbnh/E2O5M2yMtey5cWBmXLmJPi','adm',0),(2,'vilmar','$2a$10$Wgn3WM2LbfRrva7XWeShDOzF1JpGDoOPRfRlHlYV1qPlTvrw993nK','adm',0);
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -761,4 +762,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-24 12:28:06
+-- Dump completed on 2026-12-27 21:58:16
