@@ -53,9 +53,9 @@ async function carregarProdutosPDV() {
             method: "GET",
             headers: { "Authorization": `Bearer ${token}` }
         });
-        if (response.ok) {
-            listaProdutosGlobal = await response.json();
-
+		if (response.ok) {
+		           const todosProdutos = await response.json();
+		           listaProdutosGlobal = todosProdutos.filter(p => Number(p.estoqueAtual || 0) > 0);
             // 🎛️ DIRECIONAMENTO INTELIGENTE DE BOTÃO
             if (modoVisualizacaoArvore === "categoria") {
                 // Se o operador clicou no botão por categoria, monta as pastas colapsáveis

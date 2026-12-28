@@ -2103,24 +2103,27 @@ window.renderizarListaApv = function() {
         const vendaFmt = (typeof formatarMoedaSistema === "function") ? formatarMoedaSistema(vendaAtual) : `R$ ${vendaAtual.toFixed(2)}`;
         const valorDigitado = novosPrecosApv[p.id] !== undefined ? novosPrecosApv[p.id] : "";
 
-        const tr = document.createElement("tr");
-        tr.style.borderBottom = "1px solid #22382a";
-        tr.innerHTML = `
-	            <td style="padding: 10px 8px;">
-	                <strong>${p.nome}</strong>
-	                <div style="font-size: 11px; color: #9eb3a4;">${dic.apv_cod || "Cód:"} ${p.codigoBarras || "S/N"} | ${dic.arv_estoque || "Estoque:"} ${p.estoqueAtual} Un.</div>
-	            </td>
-	            <td style="padding: 10px 8px; text-align: center; color: #ffaa66;">${custoFmt}</td>
-	            <td style="padding: 10px 8px; text-align: center; color: #4af37a; font-weight: bold;">${vendaFmt}</td>
-	            <td style="padding: 10px 8px; text-align: center;">
-	                <input type="number" step="0.01" min="0.01"
-	                    value="${valorDigitado}"
-	                    placeholder="0,00"
-	                    oninput="registrarDigitacaoApv(${p.id}, this.value)"
-	                    style="width: 120px; padding: 6px 8px; border-radius: 5px; border: 1px solid #f59e0b; background: #0c140f; color: #facc15; font-weight: bold; text-align: right;">
-	            </td>
-	        `;
-        tbody.appendChild(tr);
+		const tr = document.createElement("tr");
+		        tr.style.borderBottom = "1px solid #22382a";
+		        tr.innerHTML = `
+		            <td style="padding: 10px 8px;">
+		                <strong>${p.nome}</strong>
+		                <div style="font-size: 12px; color: #9eb3a4; margin-top: 3px;">
+		                    ${dic.apv_cod || "Cód:"} ${p.codigoBarras || "S/N"} &nbsp;|&nbsp;
+		                    <span style="color: #38bdf8; font-size: 13.5px; font-weight: bold;">📦 ${dic.arv_estoque || "Estoque:"} ${p.estoqueAtual} Un.</span>
+		                </div>
+		            </td>
+		            <td style="padding: 10px 8px; text-align: center; color: #ffaa66;">${custoFmt}</td>
+		            <td style="padding: 10px 8px; text-align: center; color: #4af37a; font-weight: bold;">${vendaFmt}</td>
+		            <td style="padding: 10px 8px; text-align: center;">
+		                <input type="number" step="0.01" min="0.01"
+		                    value="${valorDigitado}"
+		                    placeholder="0,00"
+		                    oninput="registrarDigitacaoApv(${p.id}, this.value)"
+		                    style="width: 120px; padding: 6px 8px; border-radius: 5px; border: 1px solid #f59e0b; background: #0c140f; color: #facc15; font-weight: bold; text-align: right;">
+		            </td>
+		        `;
+       tbody.appendChild(tr);
     });
 };
 	
